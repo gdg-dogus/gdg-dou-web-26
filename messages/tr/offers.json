@@ -4,5 +4,35 @@
     "description": "Öğrencilere ücretsiz veya indirimli sunulan araçlar ve nasıl alınacakları."
   },
   "title": "Öğrenci teklifleri",
-  "intro": "Öğrenci e-postanla ücretsiz alabileceğin araçlar ve nasıl alacağın."
+  "intro": "Öğrenci e-postanla ücretsiz alabileceğin araçlar ve nasıl alacağın.",
+  "eyebrow": "Öğrencilere özel fırsatlar",
+  "listTitle": "Öğrenci tekliflerini keşfet",
+  "searchLabel": "Tekliflerde ara",
+  "searchPlaceholder": "Ad, kategori veya etiket ara",
+  "filterLabel": "Kategoriye göre filtrele",
+  "allCategories": "Tüm kategoriler",
+  "resultCount": "{count, plural, =0 {Sonuç yok} one {# teklif} other {# teklif}}",
+  "categories": {
+    "developer_tools": "Geliştirici araçları",
+    "productivity": "Verimlilik",
+    "design": "Tasarım",
+    "cloud": "Bulut",
+    "lifestyle": "Yaşam tarzı"
+  },
+  "logoAlt": "{name} logosu",
+  "details": "Teklif ayrıntıları ve nasıl alınır",
+  "claim": "Teklifi görüntüle",
+  "empty": {
+    "title": "Eşleşen teklif bulunamadı",
+    "description": "Başka bir arama terimi deneyin veya farklı bir kategori seçin.",
+    "clear": "Aramayı ve filtreyi temizle"
+  },
+  "discovery": {
+    "eyebrow": "Keşfet, dene, üret",
+    "title": "Bir sonraki fikrin burada başlayabilir.",
+    "description": "İhtiyacına göre fırsatları keşfet; tasarım araçlarından bulut kredilerine kadar öğrencilere sunulan seçeneklere göz at.",
+    "events": "Etkinlikleri keşfet",
+    "projects": "Projeleri incele",
+    "blog": "Yazıları oku"
+  }
 }
