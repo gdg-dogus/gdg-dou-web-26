@@ -19,20 +19,19 @@
     "cloud": "Bulut",
     "lifestyle": "Yaşam tarzı"
   },
-  "logoAlt": "{name} logosu",
   "details": "Teklif ayrıntıları ve nasıl alınır",
   "claim": "Teklifi görüntüle",
+  "claimLabel": "{name} teklifini görüntüle (yeni sekmede açılır)",
   "empty": {
     "title": "Eşleşen teklif bulunamadı",
-    "description": "Başka bir arama terimi deneyin veya farklı bir kategori seçin.",
+    "description": "Başka bir arama terimi dene ya da farklı bir kategori seç.",
     "clear": "Aramayı ve filtreyi temizle"
   },
   "discovery": {
-    "eyebrow": "Keşfet, dene, üret",
-    "title": "Bir sonraki fikrin burada başlayabilir.",
-    "description": "İhtiyacına göre fırsatları keşfet; tasarım araçlarından bulut kredilerine kadar öğrencilere sunulan seçeneklere göz at.",
-    "events": "Etkinlikleri keşfet",
-    "projects": "Projeleri incele",
-    "blog": "Yazıları oku"
+    "eyebrow": "Listeyi birlikte büyütelim",
+    "title": "Listede olmayan bir fırsat mı biliyorsun?",
+    "description": "Öğrencilere sunulan başka bir araç ya da indirim biliyorsan WhatsApp topluluğunda paylaş. Kontrol edip listeye ekleyelim.",
+    "whatsapp": "WhatsApp'ta paylaş",
+    "events": "Etkinlikleri keşfet"
   }
 }

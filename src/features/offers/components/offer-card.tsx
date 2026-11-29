@@ -1,23 +1,12 @@
 import { ExternalLink } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { accents } from "@/components/accents";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import type { OfferView } from "@/features/offers/data";
+import { asset, cn } from "@/lib/utils";
 
-export type OfferView = {
-  id: string;
-  name: string;
-  category: "developer_tools" | "productivity" | "design" | "cloud" | "lifestyle";
-  url: string;
-  logo: string;
-  logoDark?: string;
-  summary: string;
-  description: string;
-  steps: string[];
-  tags: string[];
-};
-
+/** Logo kutusunun sırayla dönen renkleri; başlık okunaklı kalsın diye renk sadece burada. */
 const tones = [
   { wash: "bg-g-blue/10", border: "border-g-blue/30" },
   { wash: "bg-g-red/10", border: "border-g-red/30" },
@@ -27,50 +16,41 @@ const tones = [
 
 export function OfferCard({ offer, index }: { offer: OfferView; index: number }) {
   const t = useTranslations("offers");
-  const accent = accents[index % accents.length];
   const tone = tones[index % tones.length];
 
   return (
     <article className="flex min-w-0 flex-col rounded-3xl border bg-card p-5 sm:p-6">
       <div className="flex items-start justify-between gap-3">
+        {/* Logo süs amaçlı: teklifin adı hemen altındaki başlıkta okunuyor. */}
         <div
-          className={`grid size-14 place-items-center rounded-2xl border ${tone.border} ${tone.wash}`}
+          className={cn(
+            "grid size-14 place-items-center rounded-2xl border",
+            tone.border,
+            tone.wash,
+          )}
         >
+          <Image
+            src={asset(offer.logo)}
+            alt=""
+            width={36}
+            height={36}
+            className={cn("size-9 object-contain", offer.logoDark && "dark:hidden")}
+          />
           {offer.logoDark ? (
-            <>
-              <Image
-                src={offer.logo}
-                alt={t("logoAlt", { name: offer.name })}
-                width={36}
-                height={36}
-                unoptimized
-                className="size-9 object-contain dark:hidden"
-              />
-              <Image
-                src={offer.logoDark}
-                alt=""
-                width={36}
-                height={36}
-                unoptimized
-                className="hidden size-9 object-contain dark:block"
-              />
-            </>
-          ) : (
             <Image
-              src={offer.logo}
-              alt={t("logoAlt", { name: offer.name })}
+              src={asset(offer.logoDark)}
+              alt=""
               width={36}
               height={36}
-              unoptimized
-              className="size-9 object-contain"
+              className="hidden size-9 object-contain dark:block"
             />
-          )}
+          ) : null}
         </div>
         <Badge variant="secondary" className="max-w-[60%] text-right">
           {t(`categories.${offer.category}`)}
         </Badge>
       </div>
-      <h2 className={`mt-5 font-semibold text-xl ${accent.text}`}>{offer.name}</h2>
+      <h3 className="mt-5 font-semibold text-xl">{offer.name}</h3>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{offer.summary}</p>
       <div className="mt-4 flex flex-wrap gap-2">
         {offer.tags.map((tag) => (
@@ -91,7 +71,12 @@ export function OfferCard({ offer, index }: { offer: OfferView; index: number })
         </ol>
       </details>
       <Button asChild variant="outline" className="mt-5 w-full">
-        <a href={offer.url} target="_blank" rel="noopener noreferrer">
+        <a
+          href={offer.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={t("claimLabel", { name: offer.name })}
+        >
           {t("claim")}
           <ExternalLink aria-hidden="true" />
         </a>

@@ -19,20 +19,19 @@
     "cloud": "Cloud",
     "lifestyle": "Lifestyle"
   },
-  "logoAlt": "{name} logo",
   "details": "Offer details and how to claim",
   "claim": "View offer",
+  "claimLabel": "View the {name} offer (opens in a new tab)",
   "empty": {
     "title": "No matching offers found",
     "description": "Try another search term or choose a different category.",
     "clear": "Clear search and filter"
   },
   "discovery": {
-    "eyebrow": "Explore, try, create",
-    "title": "Your next idea could start here.",
-    "description": "Explore offers for your needs, from design tools to cloud credits, and see what is available to students.",
-    "events": "Explore events",
-    "projects": "View projects",
-    "blog": "Read articles"
+    "eyebrow": "Help us grow the list",
+    "title": "Know an offer that's missing?",
+    "description": "If you know another tool or discount for students, share it in our WhatsApp community. We'll check it and add it to the list.",
+    "whatsapp": "Share on WhatsApp",
+    "events": "Explore events"
   }
 }

@@ -7,18 +7,18 @@
   "logoDark": "https://upload.wikimedia.org/wikipedia/commons/2/24/Github_logo_svg.svg",
   "order": 0,
   "summary": {
-    "tr": "Geliştirici öğrenciler için onlarca developer aracına GitHub Student Pack ile ücretsiz erişin.",
+    "tr": "GitHub Student Pack ile onlarca geliştirici aracına ücretsiz eriş.",
     "en": "Access dozens of developer tools for free with the GitHub Student Pack."
   },
   "description": {
-    "tr": "Github Student Developer Pack öğrenci developerlar için en iyi araçları bedavaya sunmaktadır. Github Copilot Pro, JetBrains IDE'leri , Namecheap Domain'leri, DigitalOcean kredileri ve daha fazlasını bedavaya içermektedir.",
+    "tr": "GitHub Student Developer Pack, öğrenci geliştiriciler için en iyi araçları ücretsiz sunar. GitHub Copilot Pro, JetBrains IDE'leri, Namecheap alan adları, DigitalOcean kredileri ve daha fazlası pakete dahil.",
     "en": "The GitHub Student Developer Pack offers the best tools for student developers for free. It includes GitHub Copilot Pro, JetBrains IDEs, Namecheap domains, DigitalOcean credits, and much more."
   },
   "steps": {
     "tr": [
-      "education.github.com/pack adresine gidin.",
-      "\"Sign up for Student Developer Pack\" seçeneğine tıklayın.",
-      "Üniversite e-posta adresiniz veya öğrenci kimliğiniz ile öğrenci statünüzü doğrulayın."
+      "education.github.com/pack adresine git.",
+      "\"Sign up for Student Developer Pack\" seçeneğine tıkla.",
+      "Üniversite e-posta adresin ya da öğrenci kimliğinle öğrenci statünü doğrula."
     ],
     "en": [
       "Go to education.github.com/pack.",

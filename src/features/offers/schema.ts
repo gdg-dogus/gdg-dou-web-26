@@ -8,6 +8,7 @@ export const offerCategories = [
   "cloud",
   "lifestyle",
 ] as const;
+export type OfferCategory = (typeof offerCategories)[number];
 
 /** content/offers/<id>.json */
 export const offerSchema = z
