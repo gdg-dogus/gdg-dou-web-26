@@ -21,7 +21,10 @@ export default async function OffersPage({ params }: Props) {
 
   return (
     <>
-      <OffersHero />
+      <OffersHero
+        offerCount={offers.length}
+        categoryCount={new Set(offers.map((o) => o.category)).size}
+      />
       <OffersBrowser offers={offers} locale={locale} />
       <OffersDiscovery />
     </>

@@ -5,50 +5,48 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { OfferView } from "@/features/offers/data";
 import { asset, cn } from "@/lib/utils";
+import { offerCategoryStyles } from "../category";
 
-/** Logo kutusunun sırayla dönen renkleri; başlık okunaklı kalsın diye renk sadece burada. */
-const tones = [
-  { wash: "bg-g-blue/10", border: "border-g-blue/30" },
-  { wash: "bg-g-red/10", border: "border-g-red/30" },
-  { wash: "bg-g-yellow/10", border: "border-g-yellow/40" },
-  { wash: "bg-g-green/10", border: "border-g-green/30" },
-] as const;
+/**
+ * Logolar 144×44'lük alana kendi oranlarıyla sığar ve sola yaslanır; geniş logolar (ör. Azure)
+ * yatayda uzar. width/height bu alanla aynı olmalı, yoksa next/image boyut uyarısı verir.
+ */
+const logo = { width: 144, height: 44, className: "h-11 w-36 object-contain object-left" };
 
-export function OfferCard({ offer, index }: { offer: OfferView; index: number }) {
+export function OfferCard({ offer }: { offer: OfferView }) {
   const t = useTranslations("offers");
-  const tone = tones[index % tones.length];
+  const style = offerCategoryStyles[offer.category];
+  const Icon = style.icon;
 
   return (
     <article className="flex min-w-0 flex-col rounded-3xl border bg-card p-5 sm:p-6">
       <div className="flex items-start justify-between gap-3">
         {/* Logo süs amaçlı: teklifin adı hemen altındaki başlıkta okunuyor. */}
-        <div
+        <Image
+          src={asset(offer.logo)}
+          alt=""
+          width={logo.width}
+          height={logo.height}
+          className={cn(logo.className, offer.logoDark && "dark:hidden")}
+        />
+        {offer.logoDark ? (
+          <Image
+            src={asset(offer.logoDark)}
+            alt=""
+            width={logo.width}
+            height={logo.height}
+            className={cn(logo.className, "hidden dark:block")}
+          />
+        ) : null}
+        <span
           className={cn(
-            "grid size-14 place-items-center rounded-2xl border",
-            tone.border,
-            tone.wash,
+            "inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 font-medium text-xs",
+            style.soft,
           )}
         >
-          <Image
-            src={asset(offer.logo)}
-            alt=""
-            width={36}
-            height={36}
-            className={cn("size-9 object-contain", offer.logoDark && "dark:hidden")}
-          />
-          {offer.logoDark ? (
-            <Image
-              src={asset(offer.logoDark)}
-              alt=""
-              width={36}
-              height={36}
-              className="hidden size-9 object-contain dark:block"
-            />
-          ) : null}
-        </div>
-        <Badge variant="secondary" className="max-w-[60%] text-right">
+          <Icon aria-hidden className={cn("size-3.5", style.text)} />
           {t(`categories.${offer.category}`)}
-        </Badge>
+        </span>
       </div>
       <h3 className="mt-5 font-semibold text-xl">{offer.name}</h3>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{offer.summary}</p>
