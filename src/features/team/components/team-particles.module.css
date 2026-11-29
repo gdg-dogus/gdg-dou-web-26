@@ -1,0 +1,248 @@
+.page {
+  position: relative;
+  isolation: isolate;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+.content > header h1,
+.teamTitle {
+  text-shadow: 0 2px 18px color-mix(in srgb, var(--background) 92%, transparent);
+}
+
+.content > header p,
+.teamDescription {
+  text-shadow: 0 1px 12px color-mix(in srgb, var(--background) 94%, transparent);
+}
+
+.emptyState {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--border) 82%, var(--g-blue) 18%);
+  border-radius: 1.25rem;
+  background: color-mix(in srgb, var(--card) 86%, transparent);
+  box-shadow:
+    0 8px 24px color-mix(in srgb, var(--foreground) 7%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--foreground) 8%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.emptyState::before {
+  position: absolute;
+  inset-block: 1rem;
+  inset-inline-start: 0;
+  width: 3px;
+  border-radius: 0 9999px 9999px 0;
+  background: linear-gradient(to bottom, var(--g-blue), var(--g-green));
+  content: "";
+  opacity: 0.8;
+}
+
+.particles {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aurora {
+  position: absolute;
+  z-index: 0;
+  display: block;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.auroraCool {
+  top: -8%;
+  left: -19%;
+  width: min(88vw, 70rem);
+  height: min(78vw, 58rem);
+  opacity: 0.3;
+  background:
+    radial-gradient(
+      ellipse at 34% 43%,
+      color-mix(in srgb, var(--g-blue) 26%, transparent) 0%,
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse at 70% 58%,
+      color-mix(in srgb, var(--g-blue) 60%, var(--g-red) 40%) 0%,
+      transparent 76%
+    );
+  filter: blur(72px);
+  animation: auroraCoolFlow 58s ease-in-out infinite alternate;
+}
+
+.auroraWarm {
+  top: 24%;
+  right: -22%;
+  width: min(82vw, 66rem);
+  height: min(76vw, 56rem);
+  opacity: 0.23;
+  background:
+    radial-gradient(
+      ellipse at 70% 35%,
+      color-mix(in srgb, var(--g-red) 17%, transparent) 0%,
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse at 36% 68%,
+      color-mix(in srgb, var(--g-yellow) 18%, transparent) 0%,
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse at 76% 74%,
+      color-mix(in srgb, var(--g-green) 15%, transparent) 0%,
+      transparent 75%
+    );
+  filter: blur(76px);
+  animation: auroraWarmFlow 72s ease-in-out infinite alternate;
+}
+
+.particle {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  border-radius: 9999px;
+  opacity: 0.42;
+  background: currentColor;
+  box-shadow: 0 0 8px 1px currentColor;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.blue {
+  color: var(--g-blue);
+}
+
+.red {
+  color: var(--g-red);
+}
+
+.yellow {
+  color: var(--g-yellow);
+}
+
+.green {
+  color: var(--g-green);
+}
+
+.northEast {
+  animation-name: driftNorthEast;
+}
+
+.southWest {
+  animation-name: driftSouthWest;
+}
+
+.eastSouth {
+  animation-name: driftEastSouth;
+}
+
+.westNorth {
+  animation-name: driftWestNorth;
+}
+
+@keyframes auroraCoolFlow {
+  0% {
+    transform: translate3d(-2%, 0, 0) rotate(-5deg) scale(0.96);
+  }
+  100% {
+    transform: translate3d(5%, 4%, 0) rotate(5deg) scale(1.04);
+  }
+}
+
+@keyframes auroraWarmFlow {
+  0% {
+    transform: translate3d(2%, -2%, 0) rotate(4deg) scale(1.02);
+  }
+  100% {
+    transform: translate3d(-5%, 3%, 0) rotate(-5deg) scale(0.96);
+  }
+}
+
+@keyframes driftNorthEast {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.68;
+    transform: translate3d(20px, -32px, 0);
+  }
+}
+
+@keyframes driftSouthWest {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.65;
+    transform: translate3d(-24px, 30px, 0);
+  }
+}
+
+@keyframes driftEastSouth {
+  0%,
+  100% {
+    opacity: 0.26;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.62;
+    transform: translate3d(30px, 18px, 0);
+  }
+}
+
+@keyframes driftWestNorth {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.66;
+    transform: translate3d(-28px, -22px, 0);
+  }
+}
+
+@media (max-width: 640px) {
+  .auroraCool,
+  .auroraWarm {
+    width: 112vw;
+    height: 100vw;
+    filter: blur(46px);
+  }
+
+  .auroraCool {
+    left: -34%;
+    opacity: 0.24;
+  }
+
+  .auroraWarm {
+    right: -36%;
+    opacity: 0.17;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora {
+    animation: none;
+    transform: none;
+  }
+
+  .particle {
+    animation: none;
+    opacity: 0.38;
+    transform: none;
+  }
+}
