@@ -13,6 +13,7 @@ export type OfferView = {
   logoDark?: string;
   summary: string;
   description: string;
+  note?: string;
   steps: string[];
   tags: string[];
 };
@@ -31,6 +32,7 @@ export function toOfferView(o: Offer, locale: Locale): OfferView {
     logoDark: o.logoDark,
     summary: localize(o.summary, locale),
     description: localize(o.description, locale),
+    note: o.note ? localize(o.note, locale) : undefined,
     steps: localize(o.steps, locale),
     tags: o.tags ? localize(o.tags, locale) : [],
   };

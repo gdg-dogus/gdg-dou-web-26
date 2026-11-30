@@ -44,6 +44,7 @@ export function OffersBrowser({ offers, locale }: { offers: OfferView[]; locale:
         t(`categories.${offer.category}`),
         offer.summary,
         offer.description,
+        offer.note ?? "",
         ...offer.tags,
       ]
         .join(" ")

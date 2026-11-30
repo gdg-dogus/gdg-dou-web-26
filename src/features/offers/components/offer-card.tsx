@@ -1,4 +1,4 @@
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Info } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
@@ -50,6 +50,12 @@ export function OfferCard({ offer }: { offer: OfferView }) {
       </div>
       <h3 className="mt-5 font-semibold text-xl">{offer.name}</h3>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{offer.summary}</p>
+      {offer.note ? (
+        <p className="mt-3 flex gap-2 rounded-2xl bg-muted px-3 py-2.5 text-xs leading-relaxed">
+          <Info aria-hidden className="mt-px size-3.5 shrink-0 text-muted-foreground" />
+          {offer.note}
+        </p>
+      ) : null}
       <div className="mt-4 flex flex-wrap gap-2">
         {offer.tags.map((tag) => (
           <Badge key={tag} variant="outline" className="font-normal text-muted-foreground">

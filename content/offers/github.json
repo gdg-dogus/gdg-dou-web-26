@@ -11,8 +11,12 @@
     "en": "Access dozens of developer tools for free with the GitHub Student Pack."
   },
   "description": {
-    "tr": "GitHub Student Developer Pack, öğrenci geliştiriciler için en iyi araçları ücretsiz sunar. GitHub Copilot Pro, JetBrains IDE'leri, Namecheap alan adları, DigitalOcean kredileri ve daha fazlası pakete dahil.",
-    "en": "The GitHub Student Developer Pack offers the best tools for student developers for free. It includes GitHub Copilot Pro, JetBrains IDEs, Namecheap domains, DigitalOcean credits, and much more."
+    "tr": "GitHub Student Developer Pack, öğrenci geliştiriciler için onlarca aracı ücretsiz sunar: GitHub Copilot, JetBrains IDE'leri, Namecheap alan adları, DigitalOcean kredileri ve daha fazlası.",
+    "en": "The GitHub Student Developer Pack gives student developers dozens of tools for free: GitHub Copilot, JetBrains IDEs, Namecheap domains, DigitalOcean credits and much more."
+  },
+  "note": {
+    "tr": "Copilot öğrencilere Copilot Student planıyla ücretsiz. Bu planda model otomatik seçiliyor ve kullanım AI kredisiyle sınırlı.",
+    "en": "Copilot is free for students through the Copilot Student plan, which picks the model automatically and limits usage with AI credits."
   },
   "steps": {
     "tr": [

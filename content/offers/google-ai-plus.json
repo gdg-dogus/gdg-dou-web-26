@@ -1,0 +1,36 @@
+{
+  "id": "google-ai-plus",
+  "name": "Google AI Plus",
+  "category": "ai",
+  "url": "https://gemini.google/tr/students/",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Google_Gemini_icon_2025.svg",
+  "order": 1,
+  "summary": {
+    "tr": "Gemini'nin gelişmiş özelliklerini içeren Google AI Plus planı öğrencilere 1 yıl ücretsiz.",
+    "en": "The Google AI Plus plan, with Gemini's advanced features, is free for students for one year."
+  },
+  "description": {
+    "tr": "Gemini'yi kendi ders materyallerinle çalışmak, çalışma not defterleri hazırlamak ve konuları görselleştirerek öğrenmek için kullanabilirsin. 18 yaş ve üzeri üniversite öğrencileri 12 ay ücretsiz yararlanır. 2025'teki AI Pro teklifinin süresi dolan öğrenciler de başvurabilir.",
+    "en": "Use Gemini to study with your own course materials, build study notebooks and learn topics through visualizations. University students aged 18 and over get 12 months for free. Students whose 2025 AI Pro offer has ended can also apply."
+  },
+  "note": {
+    "tr": "Son gün 31 Aralık 2026. Ücretsiz yıl bitince plan aylık 199,99 TL'den yenilenir; istemiyorsan önceden iptal et.",
+    "en": "Redeem by December 31, 2026. After the free year the plan renews at ₺199.99 a month unless you cancel."
+  },
+  "steps": {
+    "tr": [
+      "gemini.google/tr/students adresine git.",
+      "\"Öğrenci Planını Ücretsiz Kullanın\" seçeneğine tıkla ve Google hesabınla giriş yap.",
+      "Öğrenci olduğunu SheerID üzerinden doğrula."
+    ],
+    "en": [
+      "Go to gemini.google/students.",
+      "Click the button to claim the free student plan and sign in with your Google account.",
+      "Verify your student status through SheerID."
+    ]
+  },
+  "tags": {
+    "tr": ["Gemini", "Yapay Zeka", "Google"],
+    "en": ["Gemini", "AI", "Google"]
+  }
+}

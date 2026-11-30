@@ -1,4 +1,4 @@
-import { Cloud, Code, ListChecks, type LucideIcon, Palette, Sparkles } from "lucide-react";
+import { Cloud, Code, Heart, ListChecks, type LucideIcon, Palette, Sparkles } from "lucide-react";
 import type { OfferCategory } from "./schema";
 
 /**
@@ -42,6 +42,14 @@ export const offerCategoryStyles: Record<
     ring: "border-muted-foreground",
     text: "text-muted-foreground",
     soft: "bg-muted",
+    icon: Heart,
+  },
+  // Google'ın dört rengi beşten fazla kategoriye yetmiyor; ikon farkı ayırt ettiriyor.
+  ai: {
+    fill: "bg-g-blue",
+    ring: "border-g-blue",
+    text: "text-g-blue",
+    soft: "bg-g-blue/10",
     icon: Sparkles,
   },
 };

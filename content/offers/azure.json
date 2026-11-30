@@ -4,7 +4,7 @@
   "category": "cloud",
   "url": "https://azure.microsoft.com/en-us/free/students/",
   "logo": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Microsoft_Azure_Logo.svg",
-  "order": 4,
+  "order": 6,
   "summary": {
     "tr": "Öğrenciler için ücretsiz Azure kredileri ve geliştirici araçlarıyla projelerini bulutta geliştir.",
     "en": "Build your projects in the cloud with free Azure credits and developer tools for students."
