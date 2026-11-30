@@ -7,7 +7,9 @@ export const offerCategories = [
   "design",
   "cloud",
   "lifestyle",
+  "ai",
 ] as const;
+export type OfferCategory = (typeof offerCategories)[number];
 
 /** content/offers/<id>.json */
 export const offerSchema = z
@@ -22,6 +24,8 @@ export const offerSchema = z
     order: z.number().int().default(100),
     summary: localizedString,
     description: localizedString,
+    /** Kartta öne çıkan kısa uyarı: son tarih, şart, sınır gibi. Ziyaretçiye yazılır. */
+    note: localizedString.optional(),
     /** Teklifi almak için adımlar */
     steps: localizedList,
     tags: localizedList.optional(),

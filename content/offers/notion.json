@@ -4,21 +4,21 @@
   "category": "productivity",
   "url": "https://www.notion.so/product/notion-for-education",
   "logo": "https://upload.wikimedia.org/wikipedia/commons/4/45/Notion_app_logo.png",
-  "order": 2,
+  "order": 4,
   "summary": {
-    "tr": "Notlarınız, projeleriniz ve diğer tüm işleriniz için Notion Plus planı öğrencilere bedava.",
+    "tr": "Notların, projelerin ve diğer tüm işlerin için Notion Plus planı öğrencilere ücretsiz.",
     "en": "The Notion Plus plan is free for students for notes, projects, and everything else you manage."
   },
   "description": {
-    "tr": "Notion düşüncelerinizi toplamak, ders notlarınızı almak ve planlama yapmak için kullanıcılarına ortak bir alan sağlar. Notion Plus planı ise tüm özellikleri ile beraber öğrencilere ücretsiz sunulmaktadır.",
+    "tr": "Notion; fikirlerini toplamak, ders notu almak ve plan yapmak için ortak bir çalışma alanı sunar. Notion Plus planı tüm özellikleriyle öğrencilere ücretsiz.",
     "en": "Notion gives users a shared space to collect thoughts, take class notes, and plan work. The Notion Plus plan is offered free to students with all its features."
   },
   "steps": {
     "tr": [
-      "Notion'a okul e-postanızla kaydolun veya hesabınızın e-postasını değiştirin.",
-      "\"Settings & Members\" > \"Upgrade\" bölümüne gidin.",
-      "\"Students & Educators\" kısmına inin ve \"Get free education plan\" seçeneğine tıklayın.",
-      "Notion Plus planının tüm özelliklerinden yararlanın."
+      "Notion'a okul e-postanla kaydol ya da hesabının e-postasını değiştir.",
+      "\"Settings & Members\" > \"Upgrade\" bölümüne git.",
+      "\"Students & Educators\" kısmına in ve \"Get free education plan\" seçeneğine tıkla.",
+      "Notion Plus planının tüm özelliklerinden yararlan."
     ],
     "en": [
       "Sign up for Notion with your school email or change your account email.",

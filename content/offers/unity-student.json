@@ -1,0 +1,37 @@
+{
+  "id": "unity-student",
+  "name": "Unity Student",
+  "category": "developer_tools",
+  "url": "https://unity.com/products/unity-student",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Unity_Logo_Black.svg",
+  "logoDark": "/images/offers/unity-white.svg",
+  "order": 7,
+  "summary": {
+    "tr": "Unity Pro Editor öğrencilere ücretsiz; ticari projelerde de kullanılabiliyor.",
+    "en": "Unity Pro Editor is free for students and can be used for commercial projects too."
+  },
+  "description": {
+    "tr": "Unity Student planı Unity Pro Editor'ün güncel sürümünü, Odin Inspector eğitim lisansını, Synty asset paketini ve Unity Cloud erişimini içerir. Plan bir yıl geçerlidir ve öğrenciliğin sürdükçe yenilenebilir.",
+    "en": "The Unity Student plan includes the latest Unity Pro Editor, an Odin Inspector education license, a Synty asset bundle and access to Unity Cloud. The plan is valid for one year and can be renewed while you are a student."
+  },
+  "note": {
+    "tr": "Doğrulama GitHub üzerinden yapılıyor ve birkaç haftayı bulabiliyor. Onaylanınca GitHub Student Pack da açılıyor.",
+    "en": "Verification goes through GitHub and can take a few weeks. Once approved, you also get the GitHub Student Pack."
+  },
+  "steps": {
+    "tr": [
+      "unity.com/products/unity-student adresine git.",
+      "Unity ID ile giriş yap ve öğrenci planına başvur.",
+      "Öğrenci olduğunu GitHub üzerinden doğrula."
+    ],
+    "en": [
+      "Go to unity.com/products/unity-student.",
+      "Sign in with your Unity ID and apply for the student plan.",
+      "Verify your student status through GitHub."
+    ]
+  },
+  "tags": {
+    "tr": ["Oyun Geliştirme", "Unity Pro", "3D"],
+    "en": ["Game Development", "Unity Pro", "3D"]
+  }
+}

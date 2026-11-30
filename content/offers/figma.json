@@ -4,7 +4,7 @@
   "category": "design",
   "url": "https://www.figma.com/education/",
   "logo": "https://upload.wikimedia.org/wikipedia/commons/3/33/Figma-logo.svg",
-  "order": 3,
+  "order": 5,
   "summary": {
     "tr": "İşbirliği için arayüz tasarım aracı. Profesyonel plan öğrenciler için ücretsiz.",
     "en": "A collaborative interface design tool. The professional plan is free for students."
@@ -15,9 +15,9 @@
   },
   "steps": {
     "tr": [
-      "Bir Figma hesabı oluşturun.",
-      "figma.com/education adresine gidin.",
-      "\"Get verified\" seçeneğine tıklayın ve öğrenci statünüzü doğrulamak için adımları izleyin."
+      "Bir Figma hesabı oluştur.",
+      "figma.com/education adresine git.",
+      "\"Get verified\" seçeneğine tıkla ve öğrenci statünü doğrulamak için adımları izle."
     ],
     "en": [
       "Create a Figma account.",

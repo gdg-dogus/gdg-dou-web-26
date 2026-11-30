@@ -4,5 +4,36 @@
     "description": "Öğrencilere ücretsiz veya indirimli sunulan araçlar ve nasıl alınacakları."
   },
   "title": "Öğrenci teklifleri",
-  "intro": "Öğrenci e-postanla ücretsiz alabileceğin araçlar ve nasıl alacağın."
+  "intro": "Öğrenci e-postanla ücretsiz alabileceğin araçlar ve nasıl alacağın.",
+  "summary": "{categories} kategoride {offers} teklif",
+  "listTitle": "Öğrenci tekliflerini keşfet",
+  "searchLabel": "Tekliflerde ara",
+  "searchPlaceholder": "Ad, kategori veya etiket ara",
+  "clearSearch": "Aramayı temizle",
+  "filterLabel": "Kategoriye göre filtrele",
+  "allCategories": "Tüm kategoriler",
+  "resultCount": "{count, plural, =0 {Sonuç yok} one {# teklif} other {# teklif}}",
+  "categories": {
+    "developer_tools": "Geliştirici araçları",
+    "productivity": "Verimlilik",
+    "design": "Tasarım",
+    "cloud": "Bulut",
+    "lifestyle": "Yaşam tarzı",
+    "ai": "Yapay zekâ"
+  },
+  "details": "Teklif ayrıntıları ve nasıl alınır",
+  "claim": "Teklifi görüntüle",
+  "claimLabel": "{name} teklifini görüntüle (yeni sekmede açılır)",
+  "empty": {
+    "title": "Eşleşen teklif bulunamadı",
+    "description": "Başka bir arama terimi dene ya da farklı bir kategori seç.",
+    "clear": "Aramayı ve filtreyi temizle"
+  },
+  "discovery": {
+    "eyebrow": "Listeyi birlikte büyütelim",
+    "title": "Listede olmayan bir fırsat mı biliyorsun?",
+    "description": "Öğrencilere sunulan başka bir araç ya da indirim biliyorsan WhatsApp topluluğunda paylaş. Kontrol edip listeye ekleyelim.",
+    "whatsapp": "WhatsApp'ta paylaş",
+    "events": "Etkinlikleri keşfet"
+  }
 }
