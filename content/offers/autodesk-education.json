@@ -1,0 +1,22 @@
+{
+  "id": "autodesk-education",
+  "name": "Autodesk Education",
+  "category": "design",
+  "url": "https://www.autodesk.com/education/edu-software/overview",
+  "logo": "inline:autodesk-education",
+  "order": 10,
+  "summary": {"tr": "Fusion, AutoCAD ve diğerleri 1 yıl ücretsiz.", "en": "Fusion, AutoCAD, and more free for one year."},
+  "description": {
+    "tr": "Uygunluğu onaylanan öğrenciler Autodesk Education ürünlerine bir yıl ücretsiz erişebilir. Eğitim erişimi uygunluk devam ettiği sürece yıllık yenilenebilir.",
+    "en": "Verified eligible students can access Autodesk Education products free for one year. Educational access can be renewed annually while eligibility continues."
+  },
+  "note": {
+    "tr": "Yıllık yenileniyor, SheerID ile doğrulama. Mühendislik ve mimarlık öğrencileri için.",
+    "en": "Renewable yearly, with SheerID verification. Intended for engineering and architecture students."
+  },
+  "steps": {
+    "tr": ["Autodesk Education sayfasında uygunluğunuzu kontrol edin.", "SheerID üzerinden öğrenci olduğunuzu doğrulayın.", "İhtiyacınız olan eğitim yazılımını seçin."],
+    "en": ["Check your eligibility on the Autodesk Education page.", "Verify your student status through SheerID.", "Choose the educational software you need."]
+  },
+  "tags": {"tr": ["Fusion", "AutoCAD", "Tasarım"], "en": ["Fusion", "AutoCAD", "Design"]}
+}

@@ -1,0 +1,22 @@
+{
+  "id": "unity-student",
+  "name": "Unity Student",
+  "category": "developer_tools",
+  "url": "https://unity.com/products/unity-student",
+  "logo": "inline:unity-student",
+  "order": 8,
+  "summary": {"tr": "Ücretsiz Unity Pro Editor, Synty asset paketi; ticari kullanım serbest.", "en": "Free Unity Pro Editor and Synty asset bundle; commercial use is permitted."},
+  "description": {
+    "tr": "Unity Student planı Unity Pro Editor ve Synty asset paketini içerir. Plan bir yıl geçerlidir ve öğrenci uygunluğu devam ettiği sürece yenilenebilir. Ticari projeler Unity Student Plan lisans koşullarına tabidir.",
+    "en": "The Unity Student plan includes the Unity Pro Editor and a Synty asset bundle. It is valid for one year and can be renewed while student eligibility continues. Commercial projects are subject to the Unity Student Plan license terms."
+  },
+  "note": {
+    "tr": "Her yıl yenileniyor. Projelerimizin ikisi (Mazeroll, Merge Square) Unity oyunu, o yüzden çok uygun. Ticari kullanım Unity'nin öğrenci planı koşullarına tabidir.",
+    "en": "Renewable yearly. Two of our projects (Mazeroll and Merge Square) are Unity games, so this is a great fit. Commercial use is subject to Unity's Student plan terms."
+  },
+  "steps": {
+    "tr": ["Unity Student plan sayfasında öğrenci başvurusunu başlatın.", "SheerID üzerinden öğrenci durumunuzu doğrulayın.", "Planı etkinleştirmeden önce kullanım koşullarını inceleyin."],
+    "en": ["Start a student application on the Unity Student plan page.", "Verify your student status through SheerID.", "Review the usage terms before activating the plan."]
+  },
+  "tags": {"tr": ["Unity Pro", "Oyun geliştirme", "Synty"], "en": ["Unity Pro", "Game development", "Synty"]}
+}

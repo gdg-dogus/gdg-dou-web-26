@@ -1,0 +1,22 @@
+{
+  "id": "office-365-education",
+  "name": "Office 365 Education",
+  "category": "productivity",
+  "url": "https://www.microsoft.com/education/products/office",
+  "logo": "inline:office-365-education",
+  "order": 9,
+  "summary": {"tr": "Word, Excel, PowerPoint, Teams, OneDrive.", "en": "Word, Excel, PowerPoint, Teams, and OneDrive."},
+  "description": {
+    "tr": "Eğitim kurumunun uygunluğu ve lisans kapsamı Microsoft tarafından doğrulanır. Doğuş üniversite e-postasıyla öğrenci erişiminin açık olup olmadığını kontrol edin.",
+    "en": "Microsoft verifies the institution's eligibility and license coverage. Check whether student access is enabled for Doğuş university email accounts."
+  },
+  "note": {
+    "tr": "Okul e-postasıyla erişim deneme değildir. Doğuş'un üniversite e-postası Microsoft tabanlıysa öğrenciler için zaten açık olabilir; kontrol edilmeli.",
+    "en": "Access with a school email is not a trial. If Doğuş university email is Microsoft-based, student access may already be enabled; check first."
+  },
+  "steps": {
+    "tr": ["Microsoft 365 Education sayfasını açın.", "Üniversite e-postanızla uygunluğu kontrol edin.", "Kurum lisansında öğrenci erişiminin bulunup bulunmadığını doğrulayın."],
+    "en": ["Open the Microsoft 365 Education page.", "Check eligibility with your university email.", "Confirm whether the institution's license includes student access."]
+  },
+  "tags": {"tr": ["Office", "Eğitim", "Verimlilik"], "en": ["Office", "Education", "Productivity"]}
+}

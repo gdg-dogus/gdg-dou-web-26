@@ -4,7 +4,7 @@ import { Search } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { offerCategories } from "@/features/offers/schema";
+import { offerCategories, type OfferCategory } from "@/features/offers/schema";
 import type { Locale } from "@/i18n/routing";
 import { OfferCard, type OfferView } from "./offer-card";
 
@@ -16,7 +16,7 @@ export function OffersBrowser({ offers, locale }: { offers: OfferView[]; locale:
     const term = query.trim().toLocaleLowerCase(locale);
     return offers.filter((offer) => {
       const matchesCategory = category === "all" || offer.category === category;
-      const searchable = [offer.name, offer.summary, offer.description, ...offer.tags]
+      const searchable = [offer.name, offer.summary, offer.description, offer.note ?? "", ...offer.tags]
         .join(" ")
         .toLocaleLowerCase(locale);
       return matchesCategory && (!term || searchable.includes(term));
@@ -42,11 +42,11 @@ export function OffersBrowser({ offers, locale }: { offers: OfferView[]; locale:
         </label>
         <fieldset className="mt-3 flex w-full min-w-0 flex-wrap gap-2 border-0 p-0">
           <legend className="sr-only">{t("filterLabel")}</legend>
-          <FilterButton active={category === "all"} onClick={() => setCategory("all")}>
+          <FilterButton category="all" active={category === "all"} onClick={() => setCategory("all")}>
             {t("allCategories")}
           </FilterButton>
           {offerCategories.map((item) => (
-            <FilterButton key={item} active={category === item} onClick={() => setCategory(item)}>
+            <FilterButton key={item} category={item} active={category === item} onClick={() => setCategory(item)}>
               {t(`categories.${item}`)}
             </FilterButton>
           ))}
@@ -82,19 +82,28 @@ export function OffersBrowser({ offers, locale }: { offers: OfferView[]; locale:
 }
 
 function FilterButton({
+  category,
   active,
   onClick,
   children,
 }: {
+  category: "all" | OfferCategory;
   active: boolean;
   onClick: () => void;
   children: React.ReactNode;
 }) {
+  const tone = category === "developer_tools" ? "#4285f4"
+    : category === "design" || category === "lifestyle" ? "#34a853"
+    : category === "cloud" ? "#fbbc04"
+    : category === "ai" ? "#4285f4"
+    : "#ea4335";
   return (
     <Button
       type="button"
       size="sm"
-      variant={active ? "secondary" : "outline"}
+      variant="outline"
+      className="rounded-full transition hover:-translate-y-0.5 hover:shadow-md"
+      style={{ borderColor: `${tone}80`, color: active ? "#fff" : tone, backgroundColor: active ? tone : `${tone}18` }}
       aria-pressed={active}
       onClick={onClick}
     >

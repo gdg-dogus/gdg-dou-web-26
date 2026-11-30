@@ -1,0 +1,22 @@
+{
+  "id": "google-ai-plus",
+  "name": "Google AI Plus",
+  "category": "ai",
+  "url": "https://one.google.com/offer/studentoffer8?hl=tr-TR",
+  "logo": "inline:google-ai-plus",
+  "order": 6,
+  "summary": {"tr": "Gemini (AI Plus) 1 yıl ücretsiz.", "en": "Gemini (AI Plus) free for one year."},
+  "description": {
+    "tr": "Öğrenci teklifinden yararlanmak için SheerID üzerinden öğrencilik durumunu doğrulayın. Teklif 31 Aralık 2026'ya kadar kullanılmalıdır. 18 yaş ve üzeri öğrenciler içindir.",
+    "en": "Verify your student status through SheerID to redeem the student offer. The offer must be redeemed by December 31, 2026. For students aged 18 and over."
+  },
+  "note": {
+    "tr": "Son başvuru 31 Aralık 2026. Türkiye dahil; SheerID ile doğrulama, 18 yaş üstü. Sonrasında standart aylık ücretle yenilenir (görselde ₺199,99 olarak belirtilmiş). GDG için en alakalı tekliflerden biri; başvuru süresi dolmak üzere.",
+    "en": "Redeem by December 31, 2026. Turkey is included; SheerID verification and age 18+. Renews at the standard monthly price afterward (shown as ₺199.99 in the supplied image). One of the most relevant offers for GDG; the application period is nearing its end."
+  },
+  "steps": {
+    "tr": ["Google AI öğrenci teklifi sayfasını açın.", "SheerID üzerinden öğrencilik durumunuzu doğrulayın.", "Teklifi 31 Aralık 2026'dan önce kullanın."],
+    "en": ["Open the Google AI student offer page.", "Verify your student status through SheerID.", "Redeem the offer before December 31, 2026."]
+  },
+  "tags": {"tr": ["Gemini", "Yapay zekâ", "1 yıl ücretsiz"], "en": ["Gemini", "AI", "Free for 1 year"]}
+}

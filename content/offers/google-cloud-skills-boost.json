@@ -1,0 +1,22 @@
+{
+  "id": "google-cloud-skills-boost",
+  "name": "Google Cloud Skills Boost",
+  "category": "cloud",
+  "url": "https://cloud.google.com/edu/students",
+  "logo": "inline:google-cloud-skills",
+  "order": 7,
+  "summary": {"tr": "Yeni adı Google Skills. 200 ücretsiz lab kredisi, 1 yıl geçerli.", "en": "Now Google Skills. 200 free lab credits, valid for one year."},
+  "description": {
+    "tr": "Öğrenciler Google Skills kredileriyle bulut laboratuvarlarına ve öğrenme içeriklerine erişebilir. Krediler verildikten sonra bir yıl geçerlidir.",
+    "en": "Students can access cloud labs and learning content with Google Skills credits. Credits are valid for one year after they are issued."
+  },
+  "note": {
+    "tr": "Başvuru formuyla; onay 2 haftayı bulabiliyor. Etkinliklerdeki Google Cloud oturumlarıyla doğrudan bağlantılı.",
+    "en": "Apply using the request form; approval can take up to two weeks. Directly related to the Google Cloud sessions at our events."
+  },
+  "steps": {
+    "tr": ["Google Cloud for Education öğrenci sayfasını açın.", "Google Skills kredileri için başvuru formunu gönderin.", "Onay sürecinin iki haftaya kadar sürebileceğini göz önünde bulundurun."],
+    "en": ["Open the Google Cloud for Education student page.", "Submit the request form for Google Skills credits.", "Allow up to two weeks for approval."]
+  },
+  "tags": {"tr": ["Google Skills", "Bulut", "Lab kredisi"], "en": ["Google Skills", "Cloud", "Lab credits"]}
+}

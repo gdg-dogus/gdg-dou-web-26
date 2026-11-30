@@ -18,7 +18,29 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function OffersPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const offers = getOffers().map((offer) => ({
+  const displayOrder = [
+    "github",
+    "azure",
+    "figma",
+    "jetbrains",
+    "notion",
+    "spotify",
+    "google-ai-plus",
+    "google-cloud-skills-boost",
+    "unity-student",
+    "office-365-education",
+    "autodesk-education",
+    "aws-educate",
+  ];
+  const orderedOffers = getOffers().sort((a, b) => {
+    const aIndex = displayOrder.indexOf(a.id);
+    const bIndex = displayOrder.indexOf(b.id);
+    if (aIndex === -1 && bIndex === -1) return a.order - b.order;
+    if (aIndex === -1) return 1;
+    if (bIndex === -1) return -1;
+    return aIndex - bIndex;
+  });
+  const offers = orderedOffers.map((offer) => ({
     id: offer.id,
     name: offer.name,
     category: offer.category,
@@ -27,6 +49,7 @@ export default async function OffersPage({ params }: Props) {
     logoDark: offer.logoDark,
     summary: localize(offer.summary, locale),
     description: localize(offer.description, locale),
+    note: offer.note ? localize(offer.note, locale) : undefined,
     steps: localize(offer.steps, locale),
     tags: offer.tags ? localize(offer.tags, locale) : [],
   }));

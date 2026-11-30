@@ -1,0 +1,22 @@
+{
+  "id": "aws-educate",
+  "name": "AWS Educate",
+  "category": "cloud",
+  "url": "https://aws.amazon.com/education/awseducate/",
+  "logo": "inline:aws-educate",
+  "order": 11,
+  "summary": {"tr": "Ücretsiz bulut labları, kredi kartı gerekmiyor.", "en": "Free cloud labs; no credit card required."},
+  "description": {
+    "tr": "AWS Educate, bulut becerilerini öğrenmek ve uygulamalı lablarda denemek için ücretsiz içerikler sunar. AWS sayfasına göre kaydolmak için kredi kartı gerekmez.",
+    "en": "AWS Educate offers free learning content and hands-on labs for cloud skills. According to AWS, no credit card is required to register."
+  },
+  "note": {
+    "tr": "Kredi verilmesi garanti değil (2023'te kesildi), ama lablar ücretsiz.",
+    "en": "Credits are not guaranteed (the program ended in 2023), but the labs are free."
+  },
+  "steps": {
+    "tr": ["AWS Educate sayfasından kayıt olun.", "Ücretsiz lab ve eğitim içeriklerini seçin.", "AWS kredileri sunulup sunulmadığını ayrıca kontrol edin."],
+    "en": ["Register on the AWS Educate page.", "Choose free labs and learning content.", "Check separately whether AWS credits are offered."]
+  },
+  "tags": {"tr": ["AWS", "Bulut", "Lablar"], "en": ["AWS", "Cloud", "Labs"]}
+}

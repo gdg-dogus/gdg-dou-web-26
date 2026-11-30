@@ -5,6 +5,13 @@
   },
   "title": "Student offers",
   "intro": "Tools you can get for free with your student email, and how to claim them.",
+  "heroTitleStart": "Make More",
+  "heroTitleEnd": "Build. Explore.",
+  "heroIntroLead": "Explore tools available with your student email.",
+  "heroIntroRest": "Discover design, developer, and cloud offers to bring your next idea to life.",
+  "heroNoteTitle": "Being a student has its perks.",
+  "heroNoteBody": "Build, design, and learn. Turn your next idea into reality with offers made for you.",
+  "heroNoteFooter": "Your next step starts here",
   "eyebrow": "Offers for students",
   "listTitle": "Explore student offers",
   "searchLabel": "Search offers",
@@ -17,7 +24,8 @@
     "productivity": "Productivity",
     "design": "Design",
     "cloud": "Cloud",
-    "lifestyle": "Lifestyle"
+    "lifestyle": "Lifestyle",
+    "ai": "AI"
   },
   "logoAlt": "{name} logo",
   "details": "Offer details and how to claim",

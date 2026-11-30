@@ -5,6 +5,13 @@
   },
   "title": "Öğrenci teklifleri",
   "intro": "Öğrenci e-postanla ücretsiz alabileceğin araçlar ve nasıl alacağın.",
+  "heroTitleStart": "Daha Fazlasını",
+  "heroTitleEnd": "Üret. Keşfet.",
+  "heroIntroLead": "Öğrenci e-postanla erişebileceğin araçları keşfet.",
+  "heroIntroRest": "Fikrini hayata geçirecek tasarım, geliştirici ve bulut fırsatları bir arada.",
+  "heroNoteTitle": "Öğrenci olmak güzel şey.",
+  "heroNoteBody": "Geliştir, tasarla, öğren. Sana özel fırsatlarla bir sonraki fikrini gerçeğe dönüştür.",
+  "heroNoteFooter": "Gelecek burada başlıyor",
   "eyebrow": "Öğrencilere özel fırsatlar",
   "listTitle": "Öğrenci tekliflerini keşfet",
   "searchLabel": "Tekliflerde ara",
@@ -17,7 +24,8 @@
     "productivity": "Verimlilik",
     "design": "Tasarım",
     "cloud": "Bulut",
-    "lifestyle": "Yaşam tarzı"
+    "lifestyle": "Yaşam tarzı",
+    "ai": "Yapay zekâ"
   },
   "logoAlt": "{name} logosu",
   "details": "Teklif ayrıntıları ve nasıl alınır",
