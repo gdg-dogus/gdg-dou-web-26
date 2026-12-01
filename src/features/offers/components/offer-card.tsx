@@ -63,28 +63,32 @@ export function OfferCard({ offer }: { offer: OfferView }) {
           </Badge>
         ))}
       </div>
-      <details className="group mt-4 border-t pt-3 text-sm">
-        <summary className="cursor-pointer font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring">
-          {t("details")}
-        </summary>
-        <p className="mt-3 leading-relaxed text-muted-foreground">{offer.description}</p>
-        <ol className="mt-3 list-inside list-decimal space-y-2 text-muted-foreground">
-          {offer.steps.map((step) => (
-            <li key={step}>{step}</li>
-          ))}
-        </ol>
-      </details>
-      <Button asChild variant="outline" className="mt-5 w-full">
-        <a
-          href={offer.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={t("claimLabel", { name: offer.name })}
-        >
-          {t("claim")}
-          <ExternalLink aria-hidden="true" />
-        </a>
-      </Button>
+      {/* mt-auto: aynı satırdaki kartlarda ayrıntılar ve buton, içerik uzunluğundan bağımsız
+          olarak kartın dibinde aynı hizada durur. */}
+      <div className="mt-auto pt-4">
+        <details className="group border-t pt-3 text-sm">
+          <summary className="cursor-pointer font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            {t("details")}
+          </summary>
+          <p className="mt-3 leading-relaxed text-muted-foreground">{offer.description}</p>
+          <ol className="mt-3 list-inside list-decimal space-y-2 text-muted-foreground">
+            {offer.steps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+        </details>
+        <Button asChild variant="outline" className="mt-5 w-full">
+          <a
+            href={offer.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t("claimLabel", { name: offer.name })}
+          >
+            {t("claim")}
+            <ExternalLink aria-hidden="true" />
+          </a>
+        </Button>
+      </div>
     </article>
   );
 }
