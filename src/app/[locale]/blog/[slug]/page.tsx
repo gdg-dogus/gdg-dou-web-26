@@ -1,8 +1,9 @@
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Button } from "@/components/ui/button";
 import { Markdown } from "@/features/blog/components/markdown";
 import { CategoryLabel, PostMeta } from "@/features/blog/components/post-parts";
 import { PostRow } from "@/features/blog/components/post-row";
@@ -17,18 +18,20 @@ type Props = { params: Promise<{ locale: Locale; slug: string }> };
 
 export const dynamicParams = false;
 
-export function generateStaticParams() {
-  return getPosts(routing.defaultLocale).map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  return (await getPosts(routing.defaultLocale)).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
-  const post = getPost(slug, locale);
+  const post = await getPost(slug, locale);
   if (!post) return {};
   return {
     title: post.title,
     description: plainExcerpt(post),
     authors: [{ name: post.author }],
+    // Medium yazısının asıl adresi Medium'daki sayfası; arama motorları onu esas alsın.
+    alternates: post.externalUrl ? { canonical: post.externalUrl } : undefined,
     openGraph: {
       type: "article",
       title: post.title,
@@ -43,11 +46,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BlogPostPage({ params }: Props) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
-  const post = getPost(slug, locale);
+  const post = await getPost(slug, locale);
   if (!post) notFound();
 
   const t = await getTranslations("blog");
-  const related = getRelatedPosts(post, locale);
+  const related = await getRelatedPosts(post, locale);
   // Bu dilde çevirisi olmayan yazı diğer dilde gösterilir; ekran okuyucular doğru dilde okusun.
   const fallback = post.locale !== locale;
 
@@ -99,7 +102,7 @@ export default async function BlogPostPage({ params }: Props) {
             </p>
           ) : null}
           <div lang={fallback ? post.locale : undefined} className="text-lg">
-            <Markdown>{post.body}</Markdown>
+            <Markdown html={post.format === "html"}>{post.body}</Markdown>
           </div>
         </div>
 
@@ -116,7 +119,17 @@ export default async function BlogPostPage({ params }: Props) {
               </ul>
             </div>
           ) : null}
-          <ShareButton title={post.title} />
+          <div className="space-y-3">
+            {post.externalUrl ? (
+              <Button asChild size="lg" className="w-full">
+                <a href={post.externalUrl} target="_blank" rel="noopener">
+                  {t("post.medium")}
+                  <ArrowUpRight aria-hidden />
+                </a>
+              </Button>
+            ) : null}
+            <ShareButton title={post.title} />
+          </div>
         </aside>
       </div>
 

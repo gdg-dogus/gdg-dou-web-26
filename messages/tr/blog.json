@@ -20,7 +20,8 @@
   "post": {
     "tags": "Etiketler",
     "related": "Bunları da okuyabilirsin",
-    "fallback": "Bu yazının Türkçesi yok, orijinal dilinde gösteriliyor."
+    "fallback": "Bu yazının Türkçesi yok, orijinal dilinde gösteriliyor.",
+    "medium": "Medium'da oku"
   },
   "filterLabel": "Kategoriye göre süz",
   "allCategories": "Tümü",

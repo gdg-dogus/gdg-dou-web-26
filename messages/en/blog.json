@@ -20,7 +20,8 @@
   "post": {
     "tags": "Tags",
     "related": "Keep reading",
-    "fallback": "This post isn't available in English, so it's shown in its original language."
+    "fallback": "This post isn't available in English, so it's shown in its original language.",
+    "medium": "Read on Medium"
   },
   "filterLabel": "Filter by category",
   "allCategories": "All",

@@ -1,12 +1,15 @@
 import Image from "next/image";
 import ReactMarkdown, { type Components } from "react-markdown";
+import rehypeRaw from "rehype-raw";
+import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
 import { Link } from "@/i18n/navigation";
 import { asset } from "@/lib/utils";
 
 /**
  * Markdown'ı build sırasında HTML'e çevirir (Server Component, tarayıcıya JS gitmez).
- * Yazıdaki HTML etiketleri işlenmez, düz metin olarak kalır.
+ * Yazıdaki HTML etiketleri işlenmez, düz metin olarak kalır; sadece `html` verilince
+ * (Medium yazıları) HTML okunur ve güvenli etiketler dışındaki her şey atılır.
  * Her etiketin görünümü aşağıdaki `components` listesinden gelir; stil burada değişir.
  */
 const heading: Components["h2"] = ({ children }) => (
@@ -31,6 +34,11 @@ const components: Components = {
       {children}
     </blockquote>
   ),
+  figure: ({ children }) => <figure className="mt-6 [&>img]:mt-0">{children}</figure>,
+  figcaption: ({ children }) => (
+    <figcaption className="mt-2 text-center text-muted-foreground text-sm">{children}</figcaption>
+  ),
+  em: ({ children }) => <em className="italic">{children}</em>,
   hr: () => <hr className="my-12 border-border" />,
   a: ({ href = "", children }) => {
     // Uzun URL'ler link metni olarak yazılmışsa satıra sığmak için bölünebilsin (mobilde taşmasın).
@@ -78,11 +86,24 @@ const components: Components = {
   td: ({ children }) => <td className="border-b px-4 py-2.5">{children}</td>,
 };
 
-/** Bir blog yazısının gövdesi. Yazı sayfasında `<Markdown>{post.body}</Markdown>` şeklinde kullanılır. */
-export function Markdown({ children }: { children: string }) {
+/** Medium HTML'inde izin verilen etiketler: GitHub'ın güvenli listesi + görsel altyazısı. */
+const sanitizeSchema = {
+  ...defaultSchema,
+  tagNames: [...(defaultSchema.tagNames ?? []), "figure", "figcaption"],
+};
+
+/**
+ * Bir blog yazısının gövdesi. Yazı sayfasında `<Markdown>{post.body}</Markdown>` şeklinde kullanılır.
+ * Medium yazıları için `html` verilir: `<Markdown html>{post.body}</Markdown>`.
+ */
+export function Markdown({ children, html }: { children: string; html?: boolean }) {
   return (
     <div className="max-w-prose [&>:first-child]:mt-0">
-      <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        rehypePlugins={html ? [rehypeRaw, [rehypeSanitize, sanitizeSchema]] : []}
+        components={components}
+      >
         {children}
       </ReactMarkdown>
     </div>

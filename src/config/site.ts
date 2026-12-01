@@ -7,6 +7,8 @@ export const siteConfig = {
   repoUrl: "https://github.com/gdg-dogus",
   /** gdg.community.dev üzerindeki chapter numarası; etkinlikler buradan çekilir. */
   communityChapterId: 2744,
+  /** Blog sayfasına yazıları eklenen Medium hesapları; RSS akışları build sırasında okunur. */
+  mediumFeeds: ["@gdscdogus", "@muratcanates"],
   socials: {
     whatsapp: "https://chat.whatsapp.com/JL2FcOdXFxgGb72P6BxvP9",
     instagram: "https://www.instagram.com/gdgoncampusdou",

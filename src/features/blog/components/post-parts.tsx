@@ -84,6 +84,11 @@ export async function CategoryLabel({ post, className }: { post: Post; className
         <path d={shapePaths[style.shape]} />
       </svg>
       {t(post.category)}
+      {post.externalUrl ? (
+        <span className="rounded-full border px-2 py-0.5 font-normal text-muted-foreground text-xs">
+          Medium
+        </span>
+      ) : null}
     </p>
   );
 }

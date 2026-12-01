@@ -68,7 +68,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         }))}
       />
 
-      <LatestPosts posts={getPosts(locale).slice(0, 4)} />
+      <LatestPosts posts={(await getPosts(locale)).slice(0, 4)} />
 
       <JoinCta />
     </>
