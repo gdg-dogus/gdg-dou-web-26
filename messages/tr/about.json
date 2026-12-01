@@ -3,15 +3,9 @@
     "title": "Hakkımızda",
     "description": "GDG on Campus DOU topluluğu, ekipleri, etkinlikleri ve öğrencilere sunduğu deneyimler hakkında bilgi al."
   },
-  "eyebrow": "GDG on Campus DOU",
   "title": "Hakkımızda",
+  "statement": "Doğuş'ta <learn></learn> öğrenen, <share></share> paylaşan ve <build></build> birlikte üreten öğrencileriz.",
   "intro": "Doğuş Üniversitesi'nde Google teknolojilerine, yazılım geliştirmeye ve birlikte üretmeye ilgi duyan öğrencileri bir araya getiren teknoloji topluluğuyuz.",
-  "highlights": {
-    "label": "Topluluk odakları",
-    "teams": "Öğrenci ekipleri",
-    "projects": "Proje üretimi",
-    "events": "Teknoloji etkinlikleri"
-  },
   "stats": {
     "members": "Aktif üye",
     "events": "Etkinlik",
@@ -20,7 +14,7 @@
   },
   "who": {
     "eyebrow": "Biz kimiz?",
-    "title": "Öğrenen, paylaşan ve birlikte geliştiren bir öğrenci topluluğu.",
+    "title": "Kampüste kalıcı bir öğrenme kültürü kuruyoruz.",
     "body": "GDG on Campus DOU; atölyeler, teknoloji konuşmaları, çalışma grupları ve proje ekipleriyle öğrencilerin teknik becerilerini geliştirmesine destek olur. Amacımız, kampüs içinde sürdürülebilir bir öğrenme kültürü oluşturmak ve öğrencileri teknoloji ekosistemiyle buluşturmak.",
     "cards": {
       "learning": {

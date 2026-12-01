@@ -3,15 +3,9 @@
     "title": "About",
     "description": "Learn about the GDG on Campus DOU community, its teams, events, and the experiences it offers students."
   },
-  "eyebrow": "GDG on Campus DOU",
   "title": "About us",
+  "statement": "We're students at Doğuş who <learn></learn> learn, <share></share> share and <build></build> build together.",
   "intro": "We are a technology community at Doğuş University that brings together students interested in Google technologies, software development, and building together.",
-  "highlights": {
-    "label": "Community focus areas",
-    "teams": "Student teams",
-    "projects": "Project building",
-    "events": "Technology events"
-  },
   "stats": {
     "members": "Active members",
     "events": "Events",
@@ -20,7 +14,7 @@
   },
   "who": {
     "eyebrow": "Who are we?",
-    "title": "A student community that learns, shares, and builds together.",
+    "title": "We're building a lasting learning culture on campus.",
     "body": "GDG on Campus DOU helps students improve their technical skills through workshops, technology talks, study groups, and project teams. Our goal is to build a lasting learning culture on campus and connect students with the technology ecosystem.",
     "cards": {
       "learning": {
