@@ -32,14 +32,17 @@ function readPost(file: string): Post {
   };
 }
 
-/** İstenen dildeki yazılar; o dilde çevirisi olmayan yazı Türkçe gösterilir. En yeni önce. */
+/**
+ * İstenen dildeki yazılar, en yeni önce.
+ * O dilde çevirisi olmayan yazı diğer dilde gösterilir.
+ */
 export function getPosts(locale: Locale): Post[] {
-  const all = fs
+  const local = fs
     .readdirSync(BLOG_DIR)
     .filter((f) => f.endsWith(".md"))
     .map(readPost);
   const bySlug = new Map<string, Post>();
-  for (const p of all) {
+  for (const p of local) {
     const current = bySlug.get(p.slug);
     if (!current || p.locale === locale) bySlug.set(p.slug, p);
   }
@@ -48,4 +51,16 @@ export function getPosts(locale: Locale): Post[] {
 
 export function getPost(slug: string, locale: Locale) {
   return getPosts(locale).find((p) => p.slug === slug);
+}
+
+/** Özetteki Markdown işaretlerini (**, *, `) atar; meta açıklaması gibi düz metin gereken yerler için. */
+export function plainExcerpt(post: Post) {
+  return post.excerpt.replace(/[*_`]/g, "");
+}
+
+/** Yazının altında önerilecek diğer yazılar: önce aynı kategoridekiler, sonra en yeniler. */
+export function getRelatedPosts(post: Post, locale: Locale, limit = 3) {
+  const others = getPosts(locale).filter((p) => p.slug !== post.slug);
+  const same = others.filter((p) => p.category === post.category);
+  return [...same, ...others.filter((p) => p.category !== post.category)].slice(0, limit);
 }

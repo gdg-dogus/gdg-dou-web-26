@@ -33,8 +33,9 @@ const components: Components = {
   ),
   hr: () => <hr className="my-12 border-border" />,
   a: ({ href = "", children }) => {
+    // Uzun URL'ler link metni olarak yazılmışsa satıra sığmak için bölünebilsin (mobilde taşmasın).
     const className =
-      "rounded-sm font-medium text-primary underline underline-offset-4 hover:decoration-2";
+      "rounded-sm font-medium text-primary underline underline-offset-4 [overflow-wrap:anywhere] hover:decoration-2";
     // Site içi linkler dil önekini alsın; dış linkler ve #başlık linkleri olduğu gibi kalır.
     if (href.startsWith("/") && !href.startsWith("/images/")) {
       return (

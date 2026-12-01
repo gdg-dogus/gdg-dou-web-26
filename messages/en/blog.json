@@ -4,5 +4,25 @@
     "description": "Posts on Google technologies and software development from community members."
   },
   "title": "Blog",
-  "intro": "Writing from our members on Google technologies and software development."
+  "intro": "Writing from our members on Google technologies and software development.",
+  "read": "Read the post",
+  "all": "All posts",
+  "more": "More posts",
+  "reading": "{minutes} min read",
+  "empty": "No posts yet. The first ones will be here soon.",
+  "categories": {
+    "ai": "AI",
+    "cloud": "Cloud",
+    "development": "Development",
+    "design": "Design",
+    "community": "Community"
+  },
+  "post": {
+    "tags": "Tags",
+    "related": "Keep reading",
+    "fallback": "This post isn't available in English, so it's shown in its original language."
+  },
+  "filterLabel": "Filter by category",
+  "allCategories": "All",
+  "resultCount": "{count, plural, =0 {No posts} one {# post} other {# posts}}"
 }

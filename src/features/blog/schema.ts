@@ -16,3 +16,4 @@ export const postFrontmatterSchema = z
   .strict();
 
 export type PostFrontmatter = z.infer<typeof postFrontmatterSchema>;
+export type BlogCategory = (typeof blogCategories)[number];

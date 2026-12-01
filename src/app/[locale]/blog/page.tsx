@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { PageHeader } from "@/components/page-header";
-import { UnderConstruction } from "@/components/under-construction";
+import { FeaturedPost } from "@/features/blog/components/featured-post";
+import { PostFilter } from "@/features/blog/components/post-filter";
+import { PostRow } from "@/features/blog/components/post-row";
 import { getPosts } from "@/features/blog/data";
 import type { Locale } from "@/i18n/routing";
 
@@ -13,29 +14,36 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: t("title"), description: t("description") };
 }
 
-// TODO: Blog listesi, yazı detay sayfası (blog/[slug]) ve Medium entegrasyonu.
-// Yazı gövdesi için: <Markdown>{post.body}</Markdown> (features/blog/components/markdown.tsx)
 export default async function BlogPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("blog");
-  const posts = getPosts(locale);
+  const [featured, ...rest] = getPosts(locale);
 
   return (
     <>
-      <PageHeader title={t("title")} intro={t("intro")} />
-      <UnderConstruction>
-        <ul className="space-y-3 text-sm">
-          {posts.map((p) => (
-            <li key={p.slug}>
-              <p className="font-medium">{p.title}</p>
-              <p className="text-muted-foreground">
-                {p.author}, {p.readingMinutes} dk
-              </p>
-            </li>
-          ))}
-        </ul>
-      </UnderConstruction>
+      <header className="flex flex-wrap items-end justify-between gap-x-12 gap-y-5 pt-10 pb-10 sm:pt-16">
+        <h1 className="text-display">{t("title")}</h1>
+        <p className="max-w-md text-lg text-muted-foreground md:pb-3">{t("intro")}</p>
+      </header>
+
+      {featured ? (
+        <FeaturedPost post={featured} />
+      ) : (
+        <p className="rounded-4xl border border-dashed p-10 text-center text-muted-foreground">
+          {t("empty")}
+        </p>
+      )}
+
+      {rest.length > 0 ? (
+        <PostFilter
+          items={rest.map((post) => ({
+            slug: post.slug,
+            category: post.category,
+            node: <PostRow post={post} />,
+          }))}
+        />
+      ) : null}
     </>
   );
 }
