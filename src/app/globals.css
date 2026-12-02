@@ -114,6 +114,11 @@
     @apply bg-background text-foreground antialiased;
     font-variation-settings: "ROND" 0;
   }
+  /* Tailwind v4 butonlarda imleci varsayılana çekti; tıklanabilir olduklarını belli etsinler. */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
   /* Başlıklar yuvarlatılmış harf uçlarıyla: logodaki noktaların yumuşaklığı */
   h1,
   h2,

@@ -4,5 +4,36 @@
     "description": "Tools offered free or discounted to students, and how to claim them."
   },
   "title": "Student offers",
-  "intro": "Tools you can get for free with your student email, and how to claim them."
+  "intro": "Tools you can get for free with your student email, and how to claim them.",
+  "summary": "{offers, plural, one {# offer} other {# offers}} across {categories, plural, one {# category} other {# categories}}",
+  "listTitle": "Explore student offers",
+  "searchLabel": "Search offers",
+  "searchPlaceholder": "Search by name, category, or tag",
+  "clearSearch": "Clear search",
+  "filterLabel": "Filter by category",
+  "allCategories": "All categories",
+  "resultCount": "{count, plural, =0 {No results} one {# offer} other {# offers}}",
+  "categories": {
+    "developer_tools": "Developer tools",
+    "productivity": "Productivity",
+    "design": "Design",
+    "cloud": "Cloud",
+    "lifestyle": "Lifestyle",
+    "ai": "AI"
+  },
+  "details": "Offer details and how to claim",
+  "claim": "View offer",
+  "claimLabel": "View the {name} offer (opens in a new tab)",
+  "empty": {
+    "title": "No matching offers found",
+    "description": "Try another search term or choose a different category.",
+    "clear": "Clear search and filter"
+  },
+  "discovery": {
+    "eyebrow": "Help us grow the list",
+    "title": "Know an offer that's missing?",
+    "description": "If you know another tool or discount for students, share it in our WhatsApp community. We'll check it and add it to the list.",
+    "whatsapp": "Share on WhatsApp",
+    "events": "Explore events"
+  }
 }

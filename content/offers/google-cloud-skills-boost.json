@@ -1,0 +1,36 @@
+{
+  "id": "google-cloud-skills-boost",
+  "name": "Google Cloud Skills Boost",
+  "category": "cloud",
+  "url": "https://cloud.google.com/edu/students",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/1/14/Google_Cloud_icon_%282026%29.svg",
+  "order": 2,
+  "summary": {
+    "tr": "Google Cloud labları için 200 ücretsiz kredi. Program artık Google Skills adıyla sürüyor.",
+    "en": "200 free credits for Google Cloud labs. The program now continues as Google Skills."
+  },
+  "description": {
+    "tr": "Üniversite öğrencileri Google Cloud kataloğundaki uygulamalı lablar, beceri rozetleri ve kurslar için 200 kredi alabilir. Krediler verildikten sonra bir yıl geçerlidir; biterse yeniden başvurabilirsin.",
+    "en": "University students can get 200 credits for hands-on labs, skill badges and courses in the Google Cloud catalog. Credits are valid for one year after they are issued, and you can apply again when they run out."
+  },
+  "note": {
+    "tr": "Başvurunun onaylanması iki haftayı bulabilir.",
+    "en": "Approval can take up to two weeks."
+  },
+  "steps": {
+    "tr": [
+      "cloud.google.com/edu/students adresine git.",
+      "Öğrenci kredileri için başvuru formunu okul e-postanla doldur.",
+      "Onay e-postası gelince kredileri Google Skills hesabında kullan."
+    ],
+    "en": [
+      "Go to cloud.google.com/edu/students.",
+      "Fill in the student credits form with your school email.",
+      "Once the approval email arrives, use the credits in your Google Skills account."
+    ]
+  },
+  "tags": {
+    "tr": ["Google Cloud", "Lab", "Rozet"],
+    "en": ["Google Cloud", "Labs", "Badges"]
+  }
+}

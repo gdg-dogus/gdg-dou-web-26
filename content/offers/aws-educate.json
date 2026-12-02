@@ -1,0 +1,37 @@
+{
+  "id": "aws-educate",
+  "name": "AWS Educate",
+  "category": "cloud",
+  "url": "https://aws.amazon.com/education/awseducate/",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Amazon_Web_Services_2025.svg",
+  "logoDark": "/images/offers/aws-white.svg",
+  "order": 9,
+  "summary": {
+    "tr": "Kredi kartı gerekmeden ücretsiz AWS eğitimleri ve uygulamalı bulut labları.",
+    "en": "Free AWS training and hands-on cloud labs, no credit card required."
+  },
+  "description": {
+    "tr": "AWS Educate, bulut bilişimi sıfırdan öğrenmek için ücretsiz kurslar ve AWS'nin sanal ortamında çalışan uygulamalı lablar sunar. Kayıt için e-posta adresi yeterli; kredi kartı ya da Amazon hesabı gerekmez.",
+    "en": "AWS Educate offers free courses for learning cloud computing from scratch and hands-on labs that run in an AWS sandbox. An email address is all you need to register; no credit card or Amazon account is required."
+  },
+  "note": {
+    "tr": "Program AWS kredisi vermeyi garanti etmiyor; lablar AWS'nin sağladığı sanal ortamda ücretsiz çalışıyor.",
+    "en": "The program does not guarantee AWS credits; the labs run for free in a sandbox provided by AWS."
+  },
+  "steps": {
+    "tr": [
+      "aws.amazon.com/education/awseducate adresine git.",
+      "E-posta adresinle kayıt ol.",
+      "Kurs ve lab kataloğundan başlamak istediğin içeriği seç."
+    ],
+    "en": [
+      "Go to aws.amazon.com/education/awseducate.",
+      "Register with your email address.",
+      "Pick where to start from the course and lab catalog."
+    ]
+  },
+  "tags": {
+    "tr": ["AWS", "Bulut", "Lab"],
+    "en": ["AWS", "Cloud", "Labs"]
+  }
+}

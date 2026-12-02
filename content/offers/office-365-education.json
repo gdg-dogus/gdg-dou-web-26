@@ -1,0 +1,36 @@
+{
+  "id": "office-365-education",
+  "name": "Office 365 Education",
+  "category": "productivity",
+  "url": "https://www.microsoft.com/education/products/office",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Microsoft_365_%282022%29.svg",
+  "order": 8,
+  "summary": {
+    "tr": "Okul e-postanla Word, Excel, PowerPoint, OneNote ve Teams ücretsiz.",
+    "en": "Word, Excel, PowerPoint, OneNote and Teams for free with your school email."
+  },
+  "description": {
+    "tr": "Office 365 A1 planı Word, Excel, PowerPoint ve OneNote'un web sürümlerini, Teams'i ve OneDrive'ı içerir. Deneme sürümü değildir; öğrenci olduğun sürece kullanabilirsin.",
+    "en": "The Office 365 A1 plan includes the web versions of Word, Excel, PowerPoint and OneNote, plus Teams and OneDrive. It is not a trial: you can use it as long as you are a student."
+  },
+  "note": {
+    "tr": "Erişim üniversitenin programa katılımına bağlı. Okul e-postan kabul edilmezse üniversitenin bilgi işlem birimine sor.",
+    "en": "Access depends on your university taking part. If your school email is not accepted, ask your university's IT department."
+  },
+  "steps": {
+    "tr": [
+      "microsoft.com/education/products/office adresine git.",
+      "Okul e-posta adresini gir.",
+      "E-postana gelen bağlantıyla hesabını doğrula ve uygulamaları kullanmaya başla."
+    ],
+    "en": [
+      "Go to microsoft.com/education/products/office.",
+      "Enter your school email address.",
+      "Verify your account with the link sent to your email and start using the apps."
+    ]
+  },
+  "tags": {
+    "tr": ["Word", "Excel", "Teams"],
+    "en": ["Word", "Excel", "Teams"]
+  }
+}
