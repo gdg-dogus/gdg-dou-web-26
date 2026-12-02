@@ -47,8 +47,7 @@ export async function LatestPosts({ posts }: { posts: Post[] }) {
           <ul className="mt-8 divide-y border-y">
             {posts.map((post) => (
               <li key={post.slug}>
-                {/* TODO: blog/[slug] sayfası gelince linkler yazının kendisine bağlanacak. */}
-                <Link href="/blog" className="group flex gap-5 py-5 sm:px-2">
+                <Link href={`/blog/${post.slug}`} className="group flex gap-5 py-5 sm:px-2">
                   <div className="relative aspect-4/3 w-24 shrink-0 overflow-hidden rounded-2xl bg-g-blue/10 lg:hidden">
                     {post.cover ? (
                       <Image
@@ -89,7 +88,7 @@ export async function LatestPosts({ posts }: { posts: Post[] }) {
           {deck.map((post, i) => (
             <Link
               key={post.slug}
-              href="/blog"
+              href={`/blog/${post.slug}`}
               tabIndex={-1}
               className={cn(
                 "absolute top-10 left-1/2 -ml-36 w-72 overflow-hidden rounded-3xl border bg-card shadow-xl transition-transform duration-500 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none",

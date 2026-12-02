@@ -173,6 +173,8 @@ kod otomatik formatlanır.
 
 İnternet yoksa ya da GDG Community API'si yavaşsa: `COMMUNITY_EVENTS=off pnpm dev`
 
+Blog, `siteConfig.mediumFeeds` içindeki Medium hesaplarının yazılarını da build sırasında çeker. Kapatmak için: `MEDIUM_POSTS=off pnpm dev`
+
 ## Proje yapısı
 
 ```

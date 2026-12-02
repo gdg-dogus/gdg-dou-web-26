@@ -17,6 +17,7 @@ import { namespaces } from "@/i18n/namespaces";
 import { routing } from "@/i18n/routing";
 
 process.env.COMMUNITY_EVENTS ??= "off";
+process.env.MEDIUM_POSTS ??= "off";
 
 let failed = false;
 const ok = (msg: string) => console.log(`✓ ${msg}`);

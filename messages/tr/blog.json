@@ -4,5 +4,26 @@
     "description": "Topluluk üyelerinden Google teknolojileri ve yazılım geliştirme üzerine yazılar."
   },
   "title": "Blog",
-  "intro": "Üyelerimizin Google teknolojileri ve yazılım geliştirme üzerine yazdıkları."
+  "intro": "Üyelerimizin Google teknolojileri ve yazılım geliştirme üzerine yazdıkları.",
+  "read": "Yazıyı oku",
+  "all": "Tüm yazılar",
+  "more": "Diğer yazılar",
+  "reading": "{minutes} dk okuma",
+  "empty": "Henüz yazı yok. İlk yazılar yakında burada olacak.",
+  "categories": {
+    "ai": "Yapay zekâ",
+    "cloud": "Bulut",
+    "development": "Geliştirme",
+    "design": "Tasarım",
+    "community": "Topluluk"
+  },
+  "post": {
+    "tags": "Etiketler",
+    "related": "Bunları da okuyabilirsin",
+    "fallback": "Bu yazının Türkçesi yok, orijinal dilinde gösteriliyor.",
+    "medium": "Medium'da oku"
+  },
+  "filterLabel": "Kategoriye göre süz",
+  "allCategories": "Tümü",
+  "resultCount": "{count, plural, =0 {Yazı yok} one {# yazı} other {# yazı}}"
 }
