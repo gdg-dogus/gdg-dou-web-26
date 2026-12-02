@@ -9,6 +9,8 @@ export const siteConfig = {
   communityChapterId: 2744,
   /** Blog sayfasına yazıları eklenen Medium hesapları; RSS akışları build sırasında okunur. */
   mediumFeeds: ["@gdscdogus", "@muratcanates"],
+  /** Hakkımızda sayfasındaki "aktif üye" sayısı (sonuna "+" eklenir). Elle güncellenir. */
+  communityMembers: 400,
   socials: {
     whatsapp: "https://chat.whatsapp.com/JL2FcOdXFxgGb72P6BxvP9",
     instagram: "https://www.instagram.com/gdgoncampusdou",
