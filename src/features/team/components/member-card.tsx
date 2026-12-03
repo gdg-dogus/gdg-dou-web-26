@@ -28,7 +28,7 @@ export async function MemberCard({ member, locale }: { member: Member; locale: L
   };
 
   return (
-    <li className="flex min-w-0 flex-col rounded-3xl border bg-card p-5 shadow-sm transition-shadow hover:shadow-md sm:p-6">
+    <li className="flex min-w-0 flex-col rounded-3xl border bg-card p-5 transition-transform hover:-translate-y-0.5 motion-reduce:transform-none sm:p-6">
       <div className="flex items-center gap-4">
         <div className="relative size-16 shrink-0 overflow-hidden rounded-2xl bg-secondary text-secondary-foreground sm:size-[4.5rem]">
           {member.photo ? (
@@ -56,6 +56,10 @@ export async function MemberCard({ member, locale }: { member: Member; locale: L
         <span className="mt-4 w-fit rounded-full bg-secondary px-3 py-1 font-medium text-secondary-foreground text-xs">
           {t("members.lead")}
         </span>
+      ) : null}
+
+      {member.bio ? (
+        <p className="mt-4 text-muted-foreground text-sm">{localize(member.bio, locale)}</p>
       ) : null}
 
       {member.links && Object.values(member.links).some(Boolean) ? (

@@ -1,5 +1,13 @@
 {
   "meta": { "title": "Team", "description": "The teams and people who run GDG on Campus DOU." },
   "title": "Team",
-  "intro": "Six teams run the community together."
+  "intro": "Six teams run the community together.",
+  "members": {
+    "lead": "Team lead",
+    "linkedin": "LinkedIn profile",
+    "github": "GitHub profile",
+    "instagram": "Instagram profile",
+    "website": "Website",
+    "empty": "No members have been added to this team yet."
+  }
 }
