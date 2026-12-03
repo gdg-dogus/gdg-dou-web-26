@@ -15,3 +15,14 @@ export function asset(path: string) {
   if (/^https?:\/\//.test(path)) return path;
   return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
 }
+
+/** "Ada Nur Örnek" → "AN": avatarlarda fotoğraf yoksa gösterilen baş harfler. */
+export function initials(name: string) {
+  return name
+    .split(" ")
+    .filter(Boolean)
+    .map((part) => part[0])
+    .join("")
+    .toLocaleUpperCase("tr")
+    .slice(0, 2);
+}
