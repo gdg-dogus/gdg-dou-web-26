@@ -3,19 +3,9 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { accents } from "@/components/accents";
 import { Shape } from "@/components/shapes";
-import { asset, cn } from "@/lib/utils";
+import { asset, cn, initials } from "@/lib/utils";
 
 export type SpeakerView = { name: string; role?: string; photo?: string; link?: string };
-
-function initials(name: string) {
-  return name
-    .split(" ")
-    .filter(Boolean)
-    .map((part) => part[0])
-    .join("")
-    .toLocaleUpperCase("tr")
-    .slice(0, 2);
-}
 
 /** Konuşmacı kartları: renkli "cookie" şeklinin içinde fotoğraf ya da baş harfler. */
 export function EventSpeakers({ speakers }: { speakers: SpeakerView[] }) {

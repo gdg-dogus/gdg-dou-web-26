@@ -2,6 +2,8 @@
   "meta": { "title": "Team", "description": "The teams and people who run GDG on Campus DOU." },
   "title": "Team",
   "intro": "Six teams run the community together.",
+  "nav": "Teams",
+  "people": "{count, plural, one {# person} other {# people}}",
   "members": {
     "lead": "Team lead",
     "linkedin": "LinkedIn profile",
