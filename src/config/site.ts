@@ -4,7 +4,9 @@
  */
 export const siteConfig = {
   url: "https://gdgoncampusdou.com.tr",
-  repoUrl: "https://github.com/gdg-dogus",
+  repoUrl: "https://github.com/gdg-dogus/gdg-dou-web-26",
+  /** gdg.community.dev üzerindeki chapter sayfası; etkinlik kayıtları burada. */
+  chapterUrl: "https://gdg.community.dev/gdg-on-campus-dogus-university-istanbul-turkiye/",
   /** gdg.community.dev üzerindeki chapter numarası; etkinlikler buradan çekilir. */
   communityChapterId: 2744,
   /** Blog sayfasına yazıları eklenen Medium hesapları; RSS akışları build sırasında okunur. */

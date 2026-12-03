@@ -24,11 +24,20 @@
     "short": "TR"
   },
   "footer": {
+    "headline": "Start with curiosity.",
+    "headlineAccent": "Grow together.",
+    "description": "A campus community that learns technology by sharing it, through workshops, tech talks and projects.",
+    "location": "Doğuş University, Istanbul",
+    "socials": "Follow along",
+    "communityTitle": "You belong here, too.",
+    "communityBody": "Meet new people, be the first to hear about events and jump into projects.",
     "pages": "Pages",
-    "community": "Community",
     "joinWhatsapp": "Join the WhatsApp community",
     "source": "This site is built in the open by the community's web team.",
-    "sourceLink": "Source code"
+    "sourceLink": "Source code",
+    "backToTop": "Back to top",
+    "disclaimer": "GDG on Campus DOU is an independent student community. Our activities and the views shared here do not represent Google.",
+    "newTab": "(opens in a new tab)"
   },
   "categories": {
     "summit": "Summit",

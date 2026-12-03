@@ -41,8 +41,8 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   return (
-    <html lang={locale} suppressHydrationWarning>
-      <body className="flex min-h-dvh flex-col overflow-x-clip font-sans">
+    <html lang={locale} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <body id="page-top" className="flex min-h-dvh flex-col overflow-x-clip font-sans">
         <ThemeProvider>
           <NextIntlClientProvider>
             <SiteHeader />
