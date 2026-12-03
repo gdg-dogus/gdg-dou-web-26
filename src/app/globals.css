@@ -18,10 +18,16 @@
   --g-yellow: #fbbc04;
   --g-green: #34a853;
 
+  --whatsapp: #25d366;
+  --whatsapp-hover: #20bd5a;
+  --whatsapp-foreground: #073b20;
+
   --background: #f8f9fa;
   --foreground: #202124;
   --card: #ffffff;
   --card-foreground: #202124;
+  /* Footer zemini: açık temada sayfadan ayrışsın diye hafif mavi-gri */
+  --footer: #eaf1fb;
   --popover: #ffffff;
   --popover-foreground: #202124;
   --primary: #1a73e8;
@@ -45,6 +51,7 @@
   --foreground: #e8eaed;
   --card: #1e1f20;
   --card-foreground: #e8eaed;
+  --footer: #1e1f20;
   --popover: #1e1f20;
   --popover-foreground: #e8eaed;
   --primary: #8ab4f8;
@@ -68,11 +75,15 @@
   --color-g-red: var(--g-red);
   --color-g-yellow: var(--g-yellow);
   --color-g-green: var(--g-green);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-hover: var(--whatsapp-hover);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+  --color-footer: var(--footer);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
@@ -109,6 +120,7 @@
   html {
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
   }
   body {
     @apply bg-background text-foreground antialiased;

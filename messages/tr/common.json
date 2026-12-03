@@ -24,11 +24,20 @@
     "short": "EN"
   },
   "footer": {
+    "headline": "Merakla başlar.",
+    "headlineAccent": "Birlikte büyür.",
+    "description": "Atölyeler, teknik konuşmalar ve projelerle teknolojiyi paylaşarak öğrenen bir kampüs topluluğu.",
+    "location": "Doğuş Üniversitesi, İstanbul",
+    "socials": "Bizi takip et",
+    "communityTitle": "Senin de yerin burada.",
+    "communityBody": "Yeni insanlarla tanış, etkinliklerden ilk sen haberdar ol ve projelere dahil ol.",
     "pages": "Sayfalar",
-    "community": "Topluluk",
     "joinWhatsapp": "WhatsApp topluluğuna katıl",
     "source": "Bu site topluluğun web ekibi tarafından açık kaynak olarak geliştiriliyor.",
-    "sourceLink": "Kaynak kodu"
+    "sourceLink": "Kaynak kodu",
+    "backToTop": "Yukarı dön",
+    "disclaimer": "GDG on Campus DOU, Google'dan bağımsız bir öğrenci topluluğudur. Etkinliklerimiz ve burada paylaşılan görüşler Google'ı temsil etmez.",
+    "newTab": "(yeni sekmede açılır)"
   },
   "categories": {
     "summit": "Zirve",
