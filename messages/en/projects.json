@@ -5,15 +5,30 @@
   },
   "title": "Projects",
   "intro": "Games and apps our teams have built and released.",
+  "hero": {
+    "badge": "GDG on Campus Doğuş University",
+    "titleLine1": "From ideas",
+    "titleLine2": "to projects.",
+    "description": "Our teams come together across different fields to learn, build, and ship. Every idea is a starting point, every project a new experience.",
+    "cta": "Explore projects"
+  },
+  "menu": {
+    "kicker": "Building together",
+    "title": "Projects by our teams",
+    "navLabel": "Teams"
+  },
+  "count": "{count, plural, one {# project} other {# projects}}",
+  "teamEmpty": "No projects have been added for this team yet.",
   "empty": "No projects have been added yet.",
+  "coverAlt": "Cover image for {title}",
   "details": {
     "platforms": "Platform",
     "tools": "Tools",
     "credits": "Made by"
   },
   "links": {
-    "page": "Open project",
-    "source": "Source code",
+    "page": "View project",
+    "source": "GitHub",
     "video": "Trailer"
   },
   "platforms": {
