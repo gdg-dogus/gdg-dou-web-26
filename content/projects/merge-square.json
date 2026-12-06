@@ -9,5 +9,8 @@
   },
   "cover": "/images/projects/merge-square.webp",
   "platforms": ["android", "windows"],
-  "credits": ["Ahmet Yunus Turna", "Ege Kılıç", "Gökmen Kaya", "Ömer Yarar"]
+  "credits": ["Ahmet Yunus Turna", "Ege Kılıç", "Gökmen Kaya", "Ömer Yarar"],
+  "links": {
+    "page": "https://yunusturna.itch.io/mergesquare"
+  }
 }

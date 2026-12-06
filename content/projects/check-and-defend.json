@@ -9,5 +9,8 @@
   },
   "cover": "/images/projects/check-and-defend.webp",
   "platforms": ["windows", "macos", "linux"],
-  "credits": ["Ahmet Yunus Turna", "Emir Beşir", "Gökmen Kaya", "Ege Kılıç"]
+  "credits": ["Ahmet Yunus Turna", "Emir Beşir", "Gökmen Kaya", "Ege Kılıç"],
+  "links": {
+    "page": "https://yunusturna.itch.io/checkanddefend"
+  }
 }

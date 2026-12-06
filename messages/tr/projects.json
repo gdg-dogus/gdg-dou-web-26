@@ -5,15 +5,30 @@
   },
   "title": "Projeler",
   "intro": "Ekiplerimizin geliştirip yayınladığı oyunlar ve uygulamalar.",
+  "hero": {
+    "badge": "GDG on Campus Doğuş Üniversitesi",
+    "titleLine1": "Fikirlerden",
+    "titleLine2": "projelere.",
+    "description": "Farklı alanlarda bir araya gelen ekiplerimizle öğreniyor, geliştiriyor ve üretiyoruz. Her fikir bir başlangıç, her proje yeni bir deneyim.",
+    "cta": "Projeleri keşfet"
+  },
+  "menu": {
+    "kicker": "Birlikte üretiyoruz",
+    "title": "Ekiplerimizin projeleri",
+    "navLabel": "Ekipler"
+  },
+  "count": "{count} proje",
+  "teamEmpty": "Bu ekip için henüz eklenmiş bir proje yok.",
   "empty": "Henüz eklenmiş bir proje yok.",
+  "coverAlt": "{title} proje kapak görseli",
   "details": {
     "platforms": "Platform",
     "tools": "Araçlar",
     "credits": "Geliştirenler"
   },
   "links": {
-    "page": "Projeyi aç",
-    "source": "Kaynak kodu",
+    "page": "Projeyi incele",
+    "source": "GitHub",
     "video": "Tanıtım videosu"
   },
   "platforms": {
