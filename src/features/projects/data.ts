@@ -59,9 +59,22 @@ export function toProjectView(p: ProjectItem, locale: Locale): ProjectView {
   };
 }
 
-/** Ekipleri `teams.json` sırasıyla ve her ekibe ait projelerle döner. */
+/**
+ * Projeler sayfasında gösterilen ekipler. Şimdilik yalnızca oyun ekibinin projesi var;
+ * bir ekip proje eklediğinde satırının yorumunu kaldırın.
+ */
+const VISIBLE_TEAM_KEYS: readonly string[] = [
+  // "lead",
+  // "org",
+  // "mobile",
+  // "web",
+  "game",
+  // "social",
+];
+
+/** Görünür ekipleri `teams.json` sırasıyla ve her ekibe ait projelerle döner. */
 export function getProjectSections(locale: Locale): TeamProjectsSection[] {
-  const teams = getTeams();
+  const teams = getTeams().filter((team) => VISIBLE_TEAM_KEYS.includes(team.key));
   const projects = getProjects().map((p) => toProjectView(p, locale));
 
   const byTeam = new Map<string, ProjectView[]>();
