@@ -1,21 +1,25 @@
 {
   "slug": "gdg-95536",
   "gdgId": "95536",
-  "category": "tech_talk",
+  "category": "workshop",
   "date": "2025-05-15",
   "startTime": "13:00",
   "endTime": "16:00",
   "title": {
-    "tr": "BitToByte - Web Geliştirme"
+    "tr": "Bit To Byte - Web Geliştirme",
+    "en": "Bit To Byte - Web Development"
   },
   "summary": {
-    "tr": "Join us for an exciting hands-on workshop where you will learn to create your very own website using GitHub Pages! This ..."
+    "tr": "GitHub Pages ile kendi web siteni yaptığın, ön bilgi gerektirmeyen uygulamalı atölye.",
+    "en": "A hands-on, beginner-friendly workshop where you build your own website with GitHub Pages."
   },
   "description": {
-    "tr": "Join us for an exciting hands-on workshop where you will learn to create your very own website using GitHub Pages! This event is perfect for beginners who want to start their journey into web development without any prior experience required. During the workshop, our team lead will guide you through the process of setting up a simple, yet effective personal website using GitHub Pages. You'll gain valuable insights into version control, web hosting, and customizing your site to fit your style. By the end of the session, you'll have a live website to share with the world. Don't miss this opportunity to enhance your skills and connect with fellow tech enthusiasts! Bring your laptop, and let's make something great together. Reserve your spot today!"
+    "tr": "GitHub Pages kullanarak kendi web siteni yapmayı öğreneceğin uygulamalı atölyeye davetlisin! Etkinlik, web geliştirmeye yeni başlayanlar için uygun; ön bilgi gerekmiyor. Atölyede ekip liderimiz, GitHub Pages ile sade ve kullanışlı bir kişisel site kurmanın adımlarını birlikte gösterecek. Sürüm kontrolü, web barındırma ve siteni kendi tarzına göre özelleştirme konularında bilgi edineceksin. Oturumun sonunda herkesle paylaşabileceğin, yayında bir siten olacak. Bilgisayarını getir, birlikte güzel bir şey yapalım. Yerini hemen ayırt!",
+    "en": "Join us for an exciting hands-on workshop where you will learn to create your very own website using GitHub Pages! This event is perfect for beginners who want to start their journey into web development without any prior experience required. During the workshop, our team lead will guide you through the process of setting up a simple, yet effective personal website using GitHub Pages. You'll gain valuable insights into version control, web hosting, and customizing your site to fit your style. By the end of the session, you'll have a live website to share with the world. Don't miss this opportunity to enhance your skills and connect with fellow tech enthusiasts! Bring your laptop, and let's make something great together. Reserve your spot today!"
   },
   "location": {
-    "tr": "Doğuş Üniversitesi, 265 Nato Yolu Caddesi, Ümraniye"
+    "tr": "Doğuş Üniversitesi, 265 Nato Yolu Caddesi, Ümraniye",
+    "en": "Doğuş University, 265 Nato Yolu Caddesi, Ümraniye"
   },
   "speakers": [],
   "agenda": [],

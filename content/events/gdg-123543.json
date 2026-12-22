@@ -6,13 +6,16 @@
   "startTime": "13:00",
   "endTime": "16:00",
   "title": {
-    "tr": "Teknopark Istanbul Teknik Gezi"
+    "tr": "Teknopark İstanbul Teknik Gezi",
+    "en": "Teknopark İstanbul Company Visit"
   },
   "summary": {
-    "tr": "Join us for an exciting tour of Teknopark Istanbul, where innovation meets technology! Get an exclusive look at cutting-..."
+    "tr": "Teknopark İstanbul'u geziyor, son teknoloji çalışmalarını yerinde görüyor ve ekosistemdeki isimlerle tanışıyoruz.",
+    "en": "A tour of Teknopark İstanbul to see cutting-edge work up close and meet people from the tech ecosystem."
   },
   "description": {
-    "tr": "Join us for an exciting tour of Teknopark Istanbul, where innovation meets technology! Get an exclusive look at cutting-edge developments, interact with leading tech enthusiasts, and explore opportunities for collaboration. Whether you're a tech student or a startup enthusiast, this event is perfect for you to expand your network and gain fresh insights into the industry. Don't miss out on this unique opportunity to connect and learn. Register now to reserve your spot and become a part of our growing community!"
+    "tr": "Yeniliğin teknolojiyle buluştuğu Teknopark İstanbul'u birlikte geziyoruz! Son teknoloji çalışmaları yakından gör, teknoloji meraklılarıyla tanış ve iş birliği fırsatlarını keşfet. İster teknoloji öğrencisi ol ister girişimciliğe ilgi duy, bu gezi çevreni genişletmek ve sektöre yeni bir gözle bakmak için iyi bir fırsat. Yerini ayırtmak ve büyüyen topluluğumuzun bir parçası olmak için hemen kaydol!",
+    "en": "Join us for an exciting tour of Teknopark Istanbul, where innovation meets technology! Get an exclusive look at cutting-edge developments, interact with leading tech enthusiasts, and explore opportunities for collaboration. Whether you're a tech student or a startup enthusiast, this event is perfect for you to expand your network and gain fresh insights into the industry. Don't miss out on this unique opportunity to connect and learn. Register now to reserve your spot and become a part of our growing community!"
   },
   "location": {
     "tr": "Teknopark İstanbul A.Ş., No:1 Teknopark Bulvarı, Pendik"

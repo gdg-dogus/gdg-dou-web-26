@@ -24,8 +24,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   const featured = events.filter((e) => e.status === "upcoming").at(-1) ?? events[0];
   const flow: FlowEvent[] = events.map((e) => ({
     slug: e.slug,
-    // API'den gelen başlıkların sonundaki " | Google Developer Groups" kısmı atılır.
-    title: localize(e.title, locale).split(" | ")[0],
+    title: localize(e.title, locale),
     category: e.category,
     dateLabel: format.dateTime(eventStart(e), { day: "numeric", month: "long", year: "numeric" }),
     image: e.image,

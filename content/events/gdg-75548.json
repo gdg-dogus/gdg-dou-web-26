@@ -1,21 +1,25 @@
 {
   "slug": "gdg-75548",
   "gdgId": "75548",
-  "category": "tech_talk",
+  "category": "info_session",
   "date": "2024-10-23",
   "startTime": "15:00",
   "endTime": "17:00",
   "title": {
-    "tr": "Info Session Doğuş Üniveristesi"
+    "tr": "Info Session Doğuş Üniversitesi",
+    "en": "Info Session at Doğuş University"
   },
   "summary": {
-    "tr": "Info Session kulübümüzü tanıttığımız, birbirimizi tanıdığımız bir etkinlik olacak."
+    "tr": "Info Session kulübümüzü tanıttığımız, birbirimizi tanıdığımız bir etkinlik olacak.",
+    "en": "An event where we introduce our club and get to know each other."
   },
   "description": {
-    "tr": "Merhaba herkese, Kulübümüzün ilk etkinliği \"Info Session\", 23 Ekim Çarşamba günü gerçekleşecek. Etkinlik saat 15.00'te başlayacak ve zemin kattaki Z-25 Hayat Boyu Öğrenme Odası'nda gerçekleşecek. 📢 Kulübümüzü tanıttığımız, birbirimizi tanıyacağımız, oyunlar oynayacağımız ve sürpriz hediyeler vereceğimiz bir etkinlik olacak! 🎁 Hepinizi bekliyoruz! 🥳"
+    "tr": "Merhaba herkese, Kulübümüzün ilk etkinliği \"Info Session\", 23 Ekim Çarşamba günü gerçekleşecek. Etkinlik saat 15.00'te başlayacak ve zemin kattaki Z-25 Hayat Boyu Öğrenme Odası'nda gerçekleşecek. 📢 Kulübümüzü tanıttığımız, birbirimizi tanıyacağımız, oyunlar oynayacağımız ve sürpriz hediyeler vereceğimiz bir etkinlik olacak! 🎁 Hepinizi bekliyoruz! 🥳",
+    "en": "Hello everyone! Our club's first event, \"Info Session\", takes place on Wednesday, 23 October. It starts at 15:00 in the Lifelong Learning Room, Z-25, on the ground floor. 📢 We will introduce our club, get to know each other, play games and give away surprise gifts! 🎁 We look forward to seeing you all! 🥳"
   },
   "location": {
-    "tr": "Doğuş Üniversitesi, 265 Nato Yolu Caddesi, Ümraniye"
+    "tr": "Doğuş Üniversitesi, 265 Nato Yolu Caddesi, Ümraniye",
+    "en": "Doğuş University, 265 Nato Yolu Caddesi, Ümraniye"
   },
   "speakers": [],
   "agenda": [],

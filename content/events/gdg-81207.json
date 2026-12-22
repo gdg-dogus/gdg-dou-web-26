@@ -1,7 +1,7 @@
 {
   "slug": "gdg-81207",
   "gdgId": "81207",
-  "category": "tech_talk",
+  "category": "workshop",
   "date": "2024-12-19",
   "startTime": "13:00",
   "endTime": "15:00",
@@ -9,13 +9,16 @@
     "tr": "Bit To Byte - Flutter"
   },
   "summary": {
-    "tr": "Flutter with Elif İrem Külcü"
+    "tr": "Elif İrem Külcü ile Bit To Byte serisinin Flutter oturumu.",
+    "en": "The Flutter session of the Bit To Byte series with Elif İrem Külcü."
   },
   "description": {
-    "tr": "Flutter with Elif İrem Külcü"
+    "tr": "Elif İrem Külcü ile Bit To Byte serisinin Flutter oturumu.",
+    "en": "The Flutter session of the Bit To Byte series with Elif İrem Külcü."
   },
   "location": {
-    "tr": "Doğuş Üniversitesi, 265 Nato Yolu Caddesi, Ümraniye"
+    "tr": "Doğuş Üniversitesi, 265 Nato Yolu Caddesi, Ümraniye",
+    "en": "Doğuş University, 265 Nato Yolu Caddesi, Ümraniye"
   },
   "speakers": [],
   "agenda": [],

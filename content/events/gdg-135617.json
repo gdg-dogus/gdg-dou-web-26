@@ -1,0 +1,31 @@
+{
+  "slug": "gdg-135617",
+  "gdgId": "135617",
+  "category": "info_session",
+  "date": "2026-10-21",
+  "startTime": "12:00",
+  "endTime": "14:00",
+  "title": {
+    "tr": "GDG on Campus Doğuş Info Session"
+  },
+  "summary": {
+    "tr": "GDG on Campus'ün ne olduğunu ve topluluğumuza nasıl katılabileceğini anlattığımız tanışma oturumu.",
+    "en": "An introductory session about what GDG on Campus is and how you can join our community."
+  },
+  "description": {
+    "tr": "Yılın ilk etkinliği GDG on Campus Doğuş Üniversitesi Info Session'a davetlisin! Yeni dönemi açarken GDG on Campus'ün ne olduğunu ve bu dinamik teknoloji topluluğunun nasıl bir parçası olabileceğini anlatıyoruz. Seninle aynı şeylere ilgi duyan insanlarla tanışmak, projeleri keşfetmek ve GDG'ye katılmanın sana neler katacağını öğrenmek için güzel bir fırsat. Arkadaşlarını da getir, bu teknoloji yolculuğuna birlikte çıkalım!",
+    "en": "Join us for this year's first event, the GDG on Campus Doğuş University Info Session! As we kick off this year's events, come and learn what GDG on Campus is all about and how you can be a part of this dynamic tech community. This is a fantastic opportunity to meet like-minded peers, discover exciting projects, and get insights into the benefits of joining GDG. Don't miss out! Bring your friends and peers, and let's embark on this tech journey together."
+  },
+  "location": {
+    "tr": "Doğuş Üniversitesi, 265 Nato Yolu Caddesi, Ümraniye",
+    "en": "Doğuş University, 265 Nato Yolu Caddesi, Ümraniye"
+  },
+  "speakers": [],
+  "agenda": [],
+  "image": "https://res.cloudinary.com/startup-grind/image/upload/c_fill,w_500,h_500,g_center/c_fill,dpr_2.0,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/contentbuilder/GDG_Bevy_DefaultEventThumbnail_2_va1kAS9.png",
+  "gallery": [],
+  "registration": {
+    "url": "https://gdg.community.dev/events/details/google-gdg-on-campus-dogus-university-istanbul-turkiye-presents-gdg-on-campus-dogus-info-session-1/",
+    "open": true
+  }
+}

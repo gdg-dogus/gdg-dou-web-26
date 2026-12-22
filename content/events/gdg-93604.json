@@ -6,13 +6,16 @@
   "startTime": "14:00",
   "endTime": "16:00",
   "title": {
-    "tr": "Mirsis Teknik Gezi"
+    "tr": "Mirsis Teknik Gezi",
+    "en": "Mirsis Company Visit"
   },
   "summary": {
-    "tr": "Mirsis Teknik Gezi"
+    "tr": "Mirsis Bilgi Teknolojileri'ne düzenlediğimiz teknik gezi.",
+    "en": "A company visit to Mirsis Bilgi Teknolojileri."
   },
   "description": {
-    "tr": "Mirsis Teknik Gezi"
+    "tr": "Mirsis Bilgi Teknolojileri'ne düzenlediğimiz teknik gezi.",
+    "en": "A company visit to Mirsis Bilgi Teknolojileri."
   },
   "location": {
     "tr": "Mirsis Bilgi Teknolojileri, No:1/A Girne Caddesi, Ataşehir"

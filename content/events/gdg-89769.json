@@ -1,21 +1,25 @@
 {
   "slug": "gdg-89769",
   "gdgId": "89769",
-  "category": "tech_talk",
+  "category": "summit",
   "date": "2025-03-12",
   "startTime": "12:00",
   "endTime": "15:00",
   "title": {
-    "tr": "İşte Kadın"
+    "tr": "İşte Kadın",
+    "en": "İşte Kadın (Women at Work)"
   },
   "summary": {
-    "tr": "İşte Kadın Zirvesi"
+    "tr": "İşte Kadın Zirvesi",
+    "en": "İşte Kadın (Women at Work) Summit"
   },
   "description": {
-    "tr": "İşte Kadın Zirvesi"
+    "tr": "İşte Kadın Zirvesi",
+    "en": "İşte Kadın (Women at Work) Summit"
   },
   "location": {
-    "tr": "Doğuş Üniversitesi, 265 Nato Yolu Caddesi, Ümraniye"
+    "tr": "Doğuş Üniversitesi, 265 Nato Yolu Caddesi, Ümraniye",
+    "en": "Doğuş University, 265 Nato Yolu Caddesi, Ümraniye"
   },
   "speakers": [],
   "agenda": [],

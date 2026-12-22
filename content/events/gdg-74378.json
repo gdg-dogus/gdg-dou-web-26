@@ -1,21 +1,25 @@
 {
   "slug": "gdg-74378",
   "gdgId": "74378",
-  "category": "tech_talk",
+  "category": "info_session",
   "date": "2024-10-15",
   "startTime": "10:00",
   "endTime": "16:30",
   "title": {
-    "tr": "Kulüp Tanıtım Günleri"
+    "tr": "Kulüp Tanıtım Günleri",
+    "en": "Club Fair"
   },
   "summary": {
-    "tr": "Kulüp tanıtım günlerinde GDG On Campus Doğuş olarak biz de yer alacağız. Herkesi standımıza bekliyoruz! 🥳 ⚠ Uyarı: Çok renkli ve eğlenceli olacak!"
+    "tr": "Kulüp tanıtım günlerinde GDG On Campus Doğuş olarak biz de yer alacağız. Herkesi standımıza bekliyoruz! 🥳 ⚠ Uyarı: Çok renkli ve eğlenceli olacak!",
+    "en": "Our stand at the club fair is open to everyone. Come and say hi! 🥳 ⚠ Warning: it will be very colourful and a lot of fun!"
   },
   "description": {
-    "tr": "Kulüp tanıtım günlerinde GDG On Campus Doğuş olarak biz de yer alacağız. Herkesi standımıza bekliyoruz! 🥳 ⚠ Uyarı: Çok renkli ve eğlenceli olacak!"
+    "tr": "Kulüp tanıtım günlerinde GDG On Campus Doğuş olarak biz de yer alacağız. Herkesi standımıza bekliyoruz! 🥳 ⚠ Uyarı: Çok renkli ve eğlenceli olacak!",
+    "en": "Our stand at the club fair is open to everyone. Come and say hi! 🥳 ⚠ Warning: it will be very colourful and a lot of fun!"
   },
   "location": {
-    "tr": "Doğuş Üniversitesi, 265 Nato Yolu Caddesi, Ümraniye"
+    "tr": "Doğuş Üniversitesi, 265 Nato Yolu Caddesi, Ümraniye",
+    "en": "Doğuş University, 265 Nato Yolu Caddesi, Ümraniye"
   },
   "image": "https://res.cloudinary.com/startup-grind/image/upload/c_fill,w_500,h_500,g_center/c_fill,dpr_2.0,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/events/Kul%C3%BCp%20Tan%C4%B1t%C4%B1m%20G%C3%BCnleri_joxTluL.jpg",
   "registration": {
