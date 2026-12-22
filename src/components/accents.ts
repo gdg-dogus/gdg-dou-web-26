@@ -5,8 +5,8 @@
  * `shape` şekil dolgusu, `text` yazı rengi, `on` o rengin zemini üstündeki yazı rengi.
  */
 export const accents = [
-  { text: "text-g-blue", shape: "fill-g-blue", on: "text-white" },
-  { text: "text-g-red", shape: "fill-g-red", on: "text-white" },
-  { text: "text-g-yellow", shape: "fill-g-yellow", on: "text-neutral-900" },
-  { text: "text-g-green", shape: "fill-g-green", on: "text-white" },
+  { text: "text-g-blue-ink", shape: "fill-g-blue", on: "text-white" },
+  { text: "text-g-red-ink", shape: "fill-g-red", on: "text-white" },
+  { text: "text-g-yellow-ink", shape: "fill-g-yellow", on: "text-neutral-900" },
+  { text: "text-g-green-ink", shape: "fill-g-green", on: "text-white" },
 ] as const;

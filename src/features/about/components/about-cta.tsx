@@ -11,7 +11,7 @@ export function AboutCta() {
   return (
     <section
       aria-labelledby="about-cta-title"
-      className="relative isolate mt-32 overflow-hidden rounded-4xl bg-g-green px-6 py-12 text-white sm:px-12 sm:py-16"
+      className="relative isolate mt-32 overflow-hidden rounded-4xl bg-g-green-strong px-6 py-12 text-white sm:px-12 sm:py-16"
     >
       <div aria-hidden className="absolute inset-y-0 right-0 -z-10 w-1/2 max-md:opacity-40">
         <SpinningShape
@@ -33,9 +33,9 @@ export function AboutCta() {
       <h2 id="about-cta-title" className="max-w-lg text-headline">
         {t("title")}
       </h2>
-      <p className="mt-4 max-w-md text-white/85">{t("body")}</p>
+      <p className="mt-4 max-w-md text-white/90">{t("body")}</p>
       <div className="mt-8 flex flex-wrap gap-3">
-        <Button asChild size="lg" className="bg-white text-g-green hover:bg-white/90">
+        <Button asChild size="lg" className="bg-white text-g-green-strong hover:bg-white/90">
           <Link href="/events">
             {t("events")}
             <ArrowRight aria-hidden />

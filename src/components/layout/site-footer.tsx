@@ -8,6 +8,7 @@ import {
   WhatsAppIcon,
   XIcon,
 } from "@/components/brand-icons";
+import { ExternalAnchor } from "@/components/external-anchor";
 import { Logo } from "@/components/logo";
 import { Shape } from "@/components/shapes";
 import { navItems, siteConfig } from "@/config/site";
@@ -21,9 +22,6 @@ const socialLinks = [
   { href: siteConfig.socials.medium, label: "Medium", Icon: MediumIcon },
 ] as const;
 
-/** Dış linkler sitenin geri kalanı gibi yeni sekmede açılır. */
-const external = { target: "_blank", rel: "noopener noreferrer" } as const;
-
 const footerLinkClass =
   "inline-flex min-h-11 items-center gap-2.5 rounded-sm text-muted-foreground transition-colors hover:text-primary";
 
@@ -32,7 +30,6 @@ const shapeClass =
 
 export function SiteFooter() {
   const t = useTranslations("common");
-  const newTab = <span className="sr-only"> {t("footer.newTab")}</span>;
 
   return (
     <footer className="relative isolate mt-24 overflow-hidden rounded-t-[2.5rem] border-x border-t bg-footer sm:mt-32 sm:rounded-t-[4rem]">
@@ -104,11 +101,10 @@ export function SiteFooter() {
             <ul aria-labelledby="footer-socials" className="text-sm">
               {socialLinks.map(({ href, label, Icon }) => (
                 <li key={href}>
-                  <a href={href} {...external} className={footerLinkClass}>
+                  <ExternalAnchor href={href} className={footerLinkClass}>
                     <Icon className="size-4 shrink-0" />
                     {label}
-                    {newTab}
-                  </a>
+                  </ExternalAnchor>
                 </li>
               ))}
             </ul>
@@ -120,15 +116,13 @@ export function SiteFooter() {
             <p className="mt-2 text-muted-foreground text-sm leading-relaxed">
               {t("footer.communityBody")}
             </p>
-            <a
+            <ExternalAnchor
               href={siteConfig.socials.whatsapp}
-              {...external}
               className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-whatsapp px-4 py-3 text-center font-medium text-sm text-whatsapp-foreground transition-colors hover:bg-whatsapp-hover focus-visible:outline-whatsapp"
             >
               <WhatsAppIcon className="size-5 shrink-0" />
               <span>{t("footer.joinWhatsapp")}</span>
-              {newTab}
-            </a>
+            </ExternalAnchor>
           </div>
         </div>
 
@@ -140,15 +134,13 @@ export function SiteFooter() {
             <p className="text-xs leading-relaxed">{t("footer.disclaimer")}</p>
           </div>
           <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2">
-            <a
+            <ExternalAnchor
               href={siteConfig.repoUrl}
-              {...external}
               className="inline-flex min-h-11 w-fit shrink-0 items-center gap-2.5 rounded-full border px-4 transition-colors hover:border-foreground/30 hover:bg-muted hover:text-foreground"
             >
               <GitHubIcon className="size-4" />
               {t("footer.sourceLink")}
-              {newTab}
-            </a>
+            </ExternalAnchor>
             <a
               href="#page-top"
               className="inline-flex min-h-11 items-center rounded-full px-4 transition-colors hover:bg-muted hover:text-foreground"

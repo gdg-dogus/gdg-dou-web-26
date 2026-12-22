@@ -1,5 +1,6 @@
 import { CalendarDays, Clock, MapPin } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { ExternalAnchor } from "@/components/external-anchor";
 import { SpinningShape } from "@/components/shapes";
 import { Button } from "@/components/ui/button";
 import { ZoomableImage } from "@/components/zoomable-image";
@@ -51,7 +52,7 @@ export function EventDetailHero({ event }: { event: EventItem }) {
       <SpinningShape
         kind="flower"
         duration={60}
-        className={cn("absolute -bottom-32 -left-24 -z-10 size-80 opacity-15", style.text)}
+        className={cn("absolute -bottom-32 -left-24 -z-10 size-80 opacity-15", style.decor)}
       />
 
       <div className="grid gap-10 md:grid-cols-[1fr_minmax(0,19rem)] md:items-center lg:gap-16">
@@ -60,7 +61,7 @@ export function EventDetailHero({ event }: { event: EventItem }) {
             <span
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-medium text-sm",
-                upcoming ? "bg-g-red text-white" : "bg-background/70 text-muted-foreground",
+                upcoming ? "bg-g-red-strong text-white" : "bg-background/70 text-muted-foreground",
               )}
             >
               {upcoming ? (
@@ -103,9 +104,9 @@ export function EventDetailHero({ event }: { event: EventItem }) {
             {registration ? (
               registration.open ? (
                 <Button asChild size="lg">
-                  <a href={registration.url}>
+                  <ExternalAnchor href={registration.url}>
                     {registration.label ? localize(registration.label, locale) : t("register")}
-                  </a>
+                  </ExternalAnchor>
                 </Button>
               ) : (
                 <Button size="lg" disabled>
@@ -124,7 +125,7 @@ export function EventDetailHero({ event }: { event: EventItem }) {
             <SpinningShape
               kind="cookie"
               duration={40}
-              className={cn("absolute -inset-6 -z-10", style.text)}
+              className={cn("absolute -inset-6 -z-10", style.decor)}
             />
             <ZoomableImage
               src={event.image}

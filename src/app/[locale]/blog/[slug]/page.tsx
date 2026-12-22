@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { ExternalAnchor } from "@/components/external-anchor";
 import { Button } from "@/components/ui/button";
 import { Markdown } from "@/features/blog/components/markdown";
 import { CategoryLabel, PostMeta } from "@/features/blog/components/post-parts";
@@ -122,10 +123,10 @@ export default async function BlogPostPage({ params }: Props) {
           <div className="space-y-3">
             {post.externalUrl ? (
               <Button asChild size="lg" className="w-full">
-                <a href={post.externalUrl} target="_blank" rel="noopener">
+                <ExternalAnchor href={post.externalUrl}>
                   {t("post.medium")}
                   <ArrowUpRight aria-hidden />
-                </a>
+                </ExternalAnchor>
               </Button>
             ) : null}
             <ShareButton title={post.title} />

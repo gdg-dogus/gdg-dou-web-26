@@ -13,7 +13,9 @@ export function TeamMenu({ sections }: { sections: TeamProjectsSection[] }) {
       aria-labelledby="teams-menu-title"
       className="scroll-mt-24 border-t pt-12 pb-6"
     >
-      <p className="font-semibold text-g-blue text-xs uppercase tracking-widest">{t("kicker")}</p>
+      <p className="font-semibold text-g-blue-ink text-xs uppercase tracking-widest">
+        {t("kicker")}
+      </p>
       <h2 id="teams-menu-title" className="mt-3 text-headline">
         {t("title")}
       </h2>
