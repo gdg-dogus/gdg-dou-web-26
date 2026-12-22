@@ -9,8 +9,12 @@ import { cn } from "@/lib/utils";
 import { categoryStyles } from "../category";
 import { type EventItem, eventStart } from "../data";
 import { CategoryIcon } from "./category-label";
+import { EventPoster } from "./event-poster";
 import { LiveCountdown } from "./live-countdown";
 import { ShareButton } from "./share-button";
+
+const posterClass =
+  "aspect-4/5 w-full -rotate-3 rounded-3xl shadow-2xl ring-4 ring-background transition-transform duration-500 hover:rotate-0";
 
 /** Detay sayfasının üst kısmı: durum, başlık, temel bilgiler, geri sayım, kayıt ve afiş. */
 export function EventDetailHero({ event }: { event: EventItem }) {
@@ -119,22 +123,28 @@ export function EventDetailHero({ event }: { event: EventItem }) {
           </div>
         </div>
 
-        {event.image ? (
-          <div className="relative mx-auto w-full max-w-64 md:max-w-none">
-            <SpinningShape
-              kind="cookie"
-              duration={40}
-              className={cn("absolute -inset-6 -z-10", style.text)}
-            />
+        <div className="relative mx-auto w-full max-w-64 md:max-w-none">
+          <SpinningShape
+            kind="cookie"
+            duration={40}
+            className={cn("absolute -inset-6 -z-10", style.text)}
+          />
+          {event.image ? (
             <ZoomableImage
               src={event.image}
               alt={t("posterAlt", { title })}
               priority
               sizes="(min-width: 768px) 19rem, 16rem"
-              className="aspect-4/5 w-full -rotate-3 rounded-3xl shadow-2xl ring-4 ring-background transition-transform duration-500 hover:rotate-0"
+              className={posterClass}
             />
-          </div>
-        ) : null}
+          ) : (
+            <div className={cn("relative overflow-hidden", posterClass)}>
+              <EventPoster
+                event={{ slug: event.slug, category: event.category, title, date: event.date }}
+              />
+            </div>
+          )}
+        </div>
       </div>
     </header>
   );

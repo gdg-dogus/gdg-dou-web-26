@@ -6,6 +6,7 @@ import { categoryStyles } from "../category";
 import type { EventView } from "../data";
 import { CategoryLabel } from "./category-label";
 import { EventDate } from "./event-date";
+import { EventPoster } from "./event-poster";
 
 export function EventRow({ event }: { event: EventView }) {
   const style = categoryStyles[event.category];
@@ -40,11 +41,13 @@ export function EventRow({ event }: { event: EventView }) {
           </span>
         </div>
       </div>
-      {event.image ? (
-        <div className="relative hidden aspect-[4/5] overflow-hidden rounded-2xl bg-muted shadow-sm transition-transform duration-500 group-hover:rotate-3 group-hover:scale-105 group-hover:shadow-lg sm:block motion-reduce:transform-none">
+      <div className="relative hidden aspect-[4/5] overflow-hidden rounded-2xl bg-muted shadow-sm transition-transform duration-500 group-hover:rotate-3 group-hover:scale-105 group-hover:shadow-lg sm:block motion-reduce:transform-none">
+        {event.image ? (
           <Image src={asset(event.image)} alt="" fill sizes="7.5rem" className="object-cover" />
-        </div>
-      ) : null}
+        ) : (
+          <EventPoster event={event} plain />
+        )}
+      </div>
     </Link>
   );
 }
