@@ -3,6 +3,8 @@
 @import "@fontsource-variable/google-sans-flex/rond.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
+/* Yan çevrilmiş telefon: geniş ama çok kısa ekran */
+@custom-variant landscape-short (@media (max-height: 35rem) and (orientation: landscape));
 
 /*
  * Tasarım değişkenleri (design tokens)
@@ -111,6 +113,48 @@
   --text-headline: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
   --text-headline--line-height: 1.12;
   --text-headline--letter-spacing: -0.02em;
+
+  /* Mobil menü (mobile-nav.tsx): sağ üstteki düğmeden büyüyen daire, çarpıya dönen iki çizgi, dönen şekil */
+  --animate-menu-in: menu-open 480ms cubic-bezier(0.3, 0, 0.1, 1);
+  --animate-menu-out: menu-close 280ms cubic-bezier(0.4, 0, 0.6, 1) forwards;
+  --animate-menu-bar-top: menu-bar-top 320ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  --animate-menu-bar-bottom: menu-bar-bottom 320ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  --animate-menu-shape: menu-shape 900ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+
+  /* Adları farklı olmalı: Radix, kapanış animasyonunu adının değişmesinden anlayıp bitmesini bekler. */
+  @keyframes menu-open {
+    from {
+      clip-path: circle(0 at calc(100% - 2rem) 2rem);
+    }
+    to {
+      clip-path: circle(150% at calc(100% - 2rem) 2rem);
+    }
+  }
+  @keyframes menu-close {
+    from {
+      clip-path: circle(150% at calc(100% - 2rem) 2rem);
+    }
+    to {
+      clip-path: circle(0 at calc(100% - 2rem) 2rem);
+    }
+  }
+  @keyframes menu-bar-top {
+    from {
+      transform: translateY(-4px);
+      rotate: 0deg;
+    }
+  }
+  @keyframes menu-bar-bottom {
+    from {
+      transform: translateY(4px);
+      rotate: 0deg;
+    }
+  }
+  @keyframes menu-shape {
+    from {
+      transform: rotate(-120deg) scale(0.4);
+    }
+  }
 }
 
 @layer base {

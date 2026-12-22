@@ -13,15 +13,25 @@
     "offers": "Öğrenci teklifleri",
     "about": "Hakkımızda",
     "menu": "Menüyü aç",
+    "close": "Menüyü kapat",
     "skip": "İçeriğe geç",
     "main": "Ana menü"
   },
   "theme": {
-    "toggle": "Temayı değiştir"
+    "toggle": "Temayı değiştir",
+    "label": "Tema",
+    "light": "Açık tema",
+    "dark": "Koyu tema",
+    "system": "Cihazla aynı tema"
   },
   "locale": {
     "switch": "Switch to English",
-    "short": "EN"
+    "short": "EN",
+    "label": "Dil",
+    "names": {
+      "tr": "Türkçe",
+      "en": "English"
+    }
   },
   "footer": {
     "headline": "Merakla başlar.",
