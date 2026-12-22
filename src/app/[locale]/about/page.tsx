@@ -8,13 +8,19 @@ import { WhoWeAre } from "@/features/about/components/who-we-are";
 import { getEvents } from "@/features/events/data";
 import { getTeams } from "@/features/team/data";
 import type { Locale } from "@/i18n/routing";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: Locale }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "about.meta" });
-  return { title: t("title"), description: t("description") };
+  return pageMetadata({
+    locale,
+    path: "/about",
+    title: t("title"),
+    description: t("description"),
+  });
 }
 
 export default async function AboutPage({ params }: Props) {

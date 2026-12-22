@@ -16,7 +16,8 @@ import { eventJsonLd } from "@/features/events/structured-data";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { localize } from "@/lib/localized";
-import { asset, cn } from "@/lib/utils";
+import { pageMetadata } from "@/lib/seo";
+import { cn } from "@/lib/utils";
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> };
 
@@ -30,16 +31,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   const event = await getEvent(slug);
   if (!event) return {};
-  return {
+  return pageMetadata({
+    locale,
+    path: `/events/${slug}`,
     title: localize(event.title, locale),
     description: localize(event.summary, locale),
-    openGraph: {
-      type: "article",
-      title: localize(event.title, locale),
-      description: localize(event.summary, locale),
-      images: event.image ? [asset(event.image)] : undefined,
-    },
-  };
+    image: event.image,
+    article: {},
+  });
 }
 
 export default async function EventPage({ params }: Props) {

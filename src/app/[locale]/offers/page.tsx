@@ -5,13 +5,19 @@ import { OffersDiscovery } from "@/features/offers/components/offers-discovery";
 import { OffersHero } from "@/features/offers/components/offers-hero";
 import { getOffers, toOfferView } from "@/features/offers/data";
 import type { Locale } from "@/i18n/routing";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: Locale }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "offers.meta" });
-  return { title: t("title"), description: t("description") };
+  return pageMetadata({
+    locale,
+    path: "/offers",
+    title: t("title"),
+    description: t("description"),
+  });
 }
 
 export default async function OffersPage({ params }: Props) {

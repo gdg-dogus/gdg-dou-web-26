@@ -1,6 +1,7 @@
 import { siteConfig } from "@/config/site";
 import type { Locale } from "@/i18n/routing";
 import { localize } from "@/lib/localized";
+import { pageUrl } from "@/lib/seo";
 import { type EventItem, eventStart } from "./data";
 
 /**
@@ -26,7 +27,7 @@ function utcStamp(d: Date) {
 }
 
 function eventUrl(e: EventItem, locale: Locale) {
-  return `${siteConfig.url}/${locale}/events/${e.slug}/`;
+  return pageUrl(locale, `/events/${e.slug}`);
 }
 
 export function googleCalendarUrl(e: EventItem, locale: Locale) {

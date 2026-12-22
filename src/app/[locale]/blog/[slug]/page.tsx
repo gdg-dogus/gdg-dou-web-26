@@ -12,6 +12,7 @@ import { postJsonLd } from "@/features/blog/structured-data";
 import { ShareButton } from "@/features/events/components/share-button";
 import { Link } from "@/i18n/navigation";
 import { type Locale, routing } from "@/i18n/routing";
+import { pageMetadata, pageUrl } from "@/lib/seo";
 import { asset } from "@/lib/utils";
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> };
@@ -26,20 +27,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   const post = await getPost(slug, locale);
   if (!post) return {};
+  // Medium yazısının asıl adresi Medium'daki sayfası, çevirisi olmayan yazınınki de yazıldığı dildeki
+  // sayfa; arama motorları onu esas alsın.
+  const canonical =
+    post.externalUrl ??
+    (post.locale === locale ? undefined : pageUrl(post.locale, `/blog/${post.slug}`));
   return {
-    title: post.title,
-    description: plainExcerpt(post),
-    authors: [{ name: post.author }],
-    // Medium yazısının asıl adresi Medium'daki sayfası; arama motorları onu esas alsın.
-    alternates: post.externalUrl ? { canonical: post.externalUrl } : undefined,
-    openGraph: {
-      type: "article",
+    ...pageMetadata({
+      locale,
+      path: `/blog/${post.slug}`,
       title: post.title,
       description: plainExcerpt(post),
-      publishedTime: post.date.toISOString(),
-      authors: [post.author],
-      images: post.cover ? [asset(post.cover)] : undefined,
-    },
+      image: post.cover,
+      canonical,
+      article: { publishedTime: post.date.toISOString(), authors: [post.author] },
+    }),
+    authors: [{ name: post.author }],
   };
 }
 
