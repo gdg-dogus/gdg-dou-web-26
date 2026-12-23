@@ -56,7 +56,7 @@ let remoteCache: ReturnType<typeof fetchCommunityEvents> | undefined;
  * Durum (yaklaşan/geçmiş) build anına göre hesaplanır; site her gün yeniden build edilir.
  */
 export async function getEvents(): Promise<EventItem[]> {
-  const local = readJsonDir("events", eventSchema);
+  const local = readJsonDir("events", eventSchema, "slug");
   remoteCache ??= fetchCommunityEvents();
   const remote = await remoteCache;
   const remoteById = new Map(remote.map((r) => [r.event.gdgId, r]));

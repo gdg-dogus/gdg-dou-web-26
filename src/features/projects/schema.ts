@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { localizedString } from "@/lib/localized";
+import { fileSlug } from "@/lib/slug";
 
 export const projectPlatforms = ["android", "ios", "web", "windows", "macos", "linux"] as const;
 export type ProjectPlatform = (typeof projectPlatforms)[number];
@@ -7,7 +8,8 @@ export type ProjectPlatform = (typeof projectPlatforms)[number];
 /** content/projects/<slug>.json */
 export const projectSchema = z
   .object({
-    slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Slug küçük harf, rakam ve tire içermeli"),
+    /** Dosya adından gelir, dosyanın içine yazılmaz. */
+    slug: fileSlug,
     title: z.string().trim().min(1),
     /** teams.json içindeki bir ekip anahtarı (ör. "game") */
     team: z.string(),

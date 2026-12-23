@@ -31,7 +31,7 @@ export type TeamProjectsSection = {
 export function getProjects(): ProjectItem[] {
   const teams = new Map(getTeams().map((t) => [t.key, t.name]));
 
-  return readJsonDir("projects", projectSchema)
+  return readJsonDir("projects", projectSchema, "slug")
     .map((p) => {
       const teamName = teams.get(p.team);
       if (!teamName) {

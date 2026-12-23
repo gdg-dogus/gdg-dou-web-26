@@ -191,33 +191,62 @@ Ayrıntılı klasör yapısı, kod kuralları ve tasarım rehberi [CONTRIBUTING.
 
 ## İçerik yönetimi (CMS)
 
-İçerikler kod yazmadan `/admin/` sayfasından düzenlenebilir. Kaydedilen her değişiklik repoya commit
-olarak gider ve birkaç dakika içinde sitede görünür. Değişiklik kaydetmek için repoya yazma yetkisi gerekir.
+İçerikler kod yazmadan, telefondan ya da bilgisayardan `/admin/` sayfasından düzenlenir:
+**[gdg-dogus.github.io/gdg-dou-web-26/admin](https://gdg-dogus.github.io/gdg-dou-web-26/admin/)**
 
-Admin yalnızca `content/events/` içindeki etkinlikleri listeler; afiş zorunlu değildir.
-GDG Community'den gelen etkinlikleri admin üzerinden de düzenlemek için önce aktar:
+Kaydedilen her değişiklik repoya commit olarak gider ve birkaç dakika içinde sitede görünür.
+Eksik ya da hatalı alan varsa panel kaydetmez ve yerini gösterir. Yüklenen fotoğraflar (iPhone'un
+HEIC biçimi dahil) kendiliğinden küçültülüp WebP'ye çevrilir.
 
-```bash
-pnpm exec tsx scripts/import-community-events.ts
-```
+`main` korumalı olduğu için panelden kaydedebilmek repoda **Maintain** ya da **Admin** rolü ister;
+*Write* rolü yetmez.
 
-Komut yalnızca eksik etkinlikleri ekler; mevcut kayıtları `gdgId` ile tanır ve düzenlemelerin üzerine
-yazmaz. Yerel klasörle çalışırken aktarım sonrası admini yenile; liste güncellenmezse klasörü
-yeniden aç. Eklenen dosyaları normal PR akışıyla `main`'e taşı.
+### Telefondan kullanmak
+
+1. Bilgisayarda `/admin/`'e token ile giriş yap (aşağıda).
+2. Kullanıcı menüsünden **telefonla giriş** seçeneğini aç, çıkan QR kodu telefonla okut. Token'ı
+   telefona yazman gerekmez. QR kod giriş yerine geçer; ekran görüntüsünü kimseyle paylaşma.
+3. Tarayıcının menüsünden **Ana Ekrana Ekle**'yi seç; panel uygulama gibi açılır.
 
 <details>
 <summary><b>Giriş yöntemleri</b></summary>
 
 <br>
 
-- **Token ile:** GitHub → Settings → Developer settings → Fine-grained tokens →
-  sadece bu repo, *Contents: Read and write* izniyle bir token oluştur. `/admin/`'de
-  "Sign in with Token" seçip yapıştır.
+- **Token ile:** `/admin/`'de "Token ile giriş"i seç; açılan pencere GitHub'daki token sayfasına
+  götürür. Fine-grained token'ı elle oluşturuyorsan sadece bu repoyu seç ve
+  *Contents: Read and write* izni ver.
 - **Yerel klasörle:** `pnpm dev` açıkken Chrome/Edge'de http://localhost:3000/admin/index.html
-  adresine git, "Work with Local Repository" ile repo klasörünü seç. Değişiklikler sadece diske
+  adresine git, yerel repo seçeneğiyle repo klasörünü seç. Değişiklikler sadece diske
   yazılır, normal bir commit gibi PR açarsın.
-- **GitHub ile giriş:** Bir OAuth aracısı gerektirir (ücretsiz Cloudflare Worker ile kurulur:
-  `sveltia/sveltia-cms-auth`). Kurulunca `public/admin/config.yml`'deki `base_url` satırını aç.
+- **GitHub ile giriş düğmesi (isteğe bağlı):** Ekipte token oluşturmak istemeyenler varsa kurulur.
+  Ücretsiz bir Cloudflare hesabı ister:
+  1. [sveltia-cms-auth](https://github.com/sveltia/sveltia-cms-auth) reposundaki düğmeyle servisi
+     Cloudflare'e kur ve adresini kopyala.
+  2. Aynı sayfadaki adımlarla `gdg-dogus` organizasyonunda bir GitHub App oluştur, yönlendirme
+     adresine `<servis adresi>/callback` yaz ve uygulamayı sadece bu repoya kur.
+  3. Cloudflare'de `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` ve
+     `ALLOWED_DOMAINS=gdg-dogus.github.io` değerlerini gir.
+  4. `public/admin/config.yml`'de `base_url` satırını açıp servis adresini yaz, `auth_methods`
+     satırını sil.
+
+</details>
+
+<details>
+<summary><b>GDG Community'den gelen etkinlikleri panele aktarmak</b></summary>
+
+<br>
+
+Panel yalnızca `content/events/` içindeki etkinlikleri listeler. gdg.community.dev'den gelen bir
+etkinliği düzenlemek için panelde yeni etkinlik açıp "GDG Community numarası" alanını doldurabilirsin;
+site iki kaydı birleştirir. Hepsini birden aktarmak için:
+
+```bash
+pnpm exec tsx scripts/import-community-events.ts
+```
+
+Komut yalnızca eksik etkinlikleri ekler; mevcut kayıtları `gdgId` ile tanır ve düzenlemelerin üzerine
+yazmaz. Eklenen dosyaları normal PR akışıyla `main`'e taşı.
 
 </details>
 
@@ -230,7 +259,8 @@ yeniden aç. Eklenen dosyaları normal PR akışıyla `main`'e taşı.
 2. `main`'e her merge'de `Deploy` workflow'u çalışır ve siteyi yayınlar.
 3. Özel alan adı Settings → Pages → Custom domain'den bağlanır; alt yol ayarı (`basePath`)
    otomatik olarak kalkar; paylaşım görselleri, takvim linkleri ve sitemap yeni adresi kullanır.
-   Bağladıktan sonra `src/config/site.ts` içindeki varsayılan `url` değerini de güncelle.
+   Bağladıktan sonra `src/config/site.ts` içindeki varsayılan `url` ve
+   `public/admin/config.yml` içindeki `site_url` değerlerini de güncelle.
 
 ## Katkı
 

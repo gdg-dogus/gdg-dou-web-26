@@ -6,7 +6,7 @@ import { eventSchema } from "@/features/events/schema";
 import { readJsonDir } from "@/lib/content";
 
 async function main() {
-  const local = readJsonDir("events", eventSchema);
+  const local = readJsonDir("events", eventSchema, "slug");
   const ids = new Set(local.map((event) => event.gdgId).filter(Boolean));
   const slugs = new Set(local.map((event) => event.slug));
   const remote = await fetchCommunityEvents();
@@ -27,10 +27,10 @@ async function main() {
     if (parsed.gdgId) ids.add(parsed.gdgId);
   }
 
-  for (const event of additions) {
-    const file = path.join(process.cwd(), "content", "events", `${event.slug}.json`);
+  for (const { slug, ...event } of additions) {
+    const file = path.join(process.cwd(), "content", "events", `${slug}.json`);
     fs.writeFileSync(file, `${JSON.stringify(event, null, 2)}\n`, { flag: "wx" });
-    console.log(`✓ ${event.title.tr} → ${event.slug}.json`);
+    console.log(`✓ ${event.title.tr} → ${slug}.json`);
   }
   console.log(`${additions.length} etkinlik eklendi. Mevcut etkinlikler değiştirilmedi.`);
 }

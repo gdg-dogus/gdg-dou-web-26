@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { localizedString } from "@/lib/localized";
+import { fileSlug } from "@/lib/slug";
 
 export const eventCategories = [
   "summit",
@@ -21,7 +22,8 @@ const time = z
  */
 export const eventSchema = z
   .object({
-    slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Slug küçük harf, rakam ve tire içermeli"),
+    /** Dosya adından gelir, dosyanın içine yazılmaz. */
+    slug: fileSlug,
     /** gdg.community.dev'deki etkinlik numarası. Varsa kayıt linki ve görsel oradan tamamlanır. */
     gdgId: z.string().regex(/^\d+$/).optional(),
     category: z.enum(eventCategories),

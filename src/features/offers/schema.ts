@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { localizedList, localizedString } from "@/lib/localized";
+import { fileSlug } from "@/lib/slug";
 
 export const offerCategories = [
   "developer_tools",
@@ -14,7 +15,8 @@ export type OfferCategory = (typeof offerCategories)[number];
 /** content/offers/<id>.json */
 export const offerSchema = z
   .object({
-    id: z.string().regex(/^[a-z0-9-]+$/),
+    /** Dosya adından gelir, dosyanın içine yazılmaz. */
+    id: fileSlug,
     name: z.string().trim().min(1),
     category: z.enum(offerCategories),
     url: z.url(),
