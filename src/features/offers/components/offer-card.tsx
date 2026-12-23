@@ -1,7 +1,6 @@
-import { ExternalLink, Info } from "lucide-react";
+import { ChevronDown, ExternalLink, Info } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { OfferView } from "@/features/offers/data";
 import { asset, cn } from "@/lib/utils";
@@ -56,19 +55,16 @@ export function OfferCard({ offer }: { offer: OfferView }) {
           {offer.note}
         </p>
       ) : null}
-      <div className="mt-4 flex flex-wrap gap-2">
-        {offer.tags.map((tag) => (
-          <Badge key={tag} variant="outline" className="font-normal text-muted-foreground">
-            {tag}
-          </Badge>
-        ))}
-      </div>
       {/* mt-auto: aynı satırdaki kartlarda ayrıntılar ve buton, içerik uzunluğundan bağımsız
           olarak kartın dibinde aynı hizada durur. */}
       <div className="mt-auto pt-4">
         <details className="group border-t pt-3 text-sm">
-          <summary className="cursor-pointer font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-sm py-1 font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
             {t("details")}
+            <ChevronDown
+              aria-hidden
+              className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+            />
           </summary>
           <p className="mt-3 leading-relaxed text-muted-foreground">{offer.description}</p>
           <ol className="mt-3 list-inside list-decimal space-y-2 text-muted-foreground">

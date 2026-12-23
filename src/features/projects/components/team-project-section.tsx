@@ -1,10 +1,40 @@
+import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { cn } from "@/lib/utils";
-import type { TeamProjectsSection } from "../data";
-import { getTeamStyle } from "../team-styles";
-import { ProjectCard } from "./project-card";
+import { asset, cn } from "@/lib/utils";
+import type { ProjectView, TeamProjectsSection } from "../data";
+import { teamGround } from "../team-styles";
+import { ProjectInfo } from "./project-info";
 
-/** Tek bir ekibe ait başlık, proje sayacı ve 3 sütunlu proje kartı ızgarası. */
+function Cover({
+  project,
+  sizes,
+  priority,
+  className,
+}: {
+  project: ProjectView;
+  sizes: string;
+  priority?: boolean;
+  className?: string;
+}) {
+  const t = useTranslations("projects");
+  return (
+    <div className={cn("relative aspect-video overflow-hidden bg-muted", className)}>
+      <Image
+        src={asset(project.cover)}
+        alt={t("coverAlt", { title: project.title })}
+        fill
+        priority={priority}
+        sizes={sizes}
+        className="object-cover"
+      />
+    </div>
+  );
+}
+
+/**
+ * Bir ekibin projeleri: en yenisi ekip renginde geniş kartta, diğerleri altında ikişerli.
+ * Sayfanın renkli kısmı projelerin kendi kapakları olduğu için başka süs yok.
+ */
 export function TeamProjectSection({
   section,
   index,
@@ -12,60 +42,51 @@ export function TeamProjectSection({
   section: TeamProjectsSection;
   index: number;
 }) {
-  const t = useTranslations("projects");
-  const style = getTeamStyle(section.key, index);
-  const Icon = style.icon;
+  const [latest, ...rest] = section.projects;
 
   return (
     <section
       id={`team-${section.key}`}
       aria-labelledby={`team-heading-${section.key}`}
-      className="scroll-mt-24 pt-14"
+      className="mt-24 scroll-mt-24 first:mt-0"
     >
-      <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div className="flex items-start gap-4">
-          <div
-            className={cn(
-              "flex size-13 shrink-0 items-center justify-center rounded-2xl",
-              style.soft,
-              style.text,
-            )}
-          >
-            <Icon className="size-6" aria-hidden />
-          </div>
-          <div>
-            <h2
-              id={`team-heading-${section.key}`}
-              className="font-medium text-2xl tracking-tight sm:text-3xl"
-            >
-              {section.name}
-            </h2>
-            <p className="mt-1.5 max-w-xl text-muted-foreground text-sm leading-relaxed">
-              {section.description}
-            </p>
-          </div>
+      <h2 id={`team-heading-${section.key}`} className="font-medium text-xl">
+        {section.name}
+      </h2>
+
+      <article
+        className={cn(
+          "mt-5 grid items-center gap-6 rounded-4xl p-3 pb-8 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:gap-10 lg:pr-10 lg:pb-3",
+          teamGround(section.key),
+        )}
+      >
+        <Cover
+          project={latest}
+          priority={index === 0}
+          sizes="(min-width: 1024px) 42rem, 100vw"
+          className="rounded-3xl"
+        />
+        <div className="px-3 lg:px-0 lg:py-6">
+          <h3 className="text-headline">{latest.title}</h3>
+          <ProjectInfo project={latest} />
         </div>
+      </article>
 
-        <span className="shrink-0 font-medium text-muted-foreground text-sm tabular-nums">
-          {t("count", { count: section.projects.length })}
-        </span>
-      </div>
-
-      {section.projects.length > 0 ? (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {section.projects.map((project) => (
-            <ProjectCard
-              key={project.slug}
-              project={project}
-              hoverBorderClass={style.hoverBorder}
-            />
+      {rest.length > 0 ? (
+        <div className="mt-14 grid gap-x-8 gap-y-14 sm:grid-cols-2">
+          {rest.map((project) => (
+            <article key={project.slug}>
+              <Cover
+                project={project}
+                sizes="(min-width: 640px) 34rem, 100vw"
+                className="rounded-3xl"
+              />
+              <h3 className="mt-6 font-medium text-2xl">{project.title}</h3>
+              <ProjectInfo project={project} quiet />
+            </article>
           ))}
         </div>
-      ) : (
-        <div className="rounded-3xl border border-dashed bg-card/50 px-6 py-10 text-center text-muted-foreground text-sm">
-          {t("teamEmpty")}
-        </div>
-      )}
+      ) : null}
     </section>
   );
 }

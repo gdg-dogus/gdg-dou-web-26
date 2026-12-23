@@ -11,19 +11,15 @@ import type { Member } from "../schema";
 
 type SocialLink = "linkedin" | "github" | "instagram" | "website";
 
-/** `always`: linki girilmemiş olsa da soluk ve tıklanamaz halde gösterilir. */
 const socialLinks: {
   key: SocialLink;
   Icon: (props: { className?: string }) => React.ReactNode;
-  always?: boolean;
 }[] = [
-  { key: "linkedin", Icon: LinkedInIcon, always: true },
-  { key: "github", Icon: GitHubIcon, always: true },
+  { key: "linkedin", Icon: LinkedInIcon },
+  { key: "github", Icon: GitHubIcon },
   { key: "instagram", Icon: InstagramIcon },
   { key: "website", Icon: Globe },
 ];
-
-const socialClass = "flex size-9 items-center justify-center rounded-full border";
 
 /** Üye kartı: ekibin renkli şeklinin içinde fotoğraf ya da baş harfler. Üzerine gelince şekil döner. */
 export async function MemberCard({
@@ -42,6 +38,11 @@ export async function MemberCard({
     instagram: t("members.instagram"),
     website: t("members.website"),
   };
+
+  const links = socialLinks.flatMap(({ key, Icon }) => {
+    const href = member.links?.[key];
+    return href ? [{ key, Icon, href }] : [];
+  });
 
   return (
     <li className="group flex min-w-0 flex-col rounded-3xl border bg-card p-5 transition-colors hover:border-foreground/20 sm:p-6">
@@ -95,35 +96,24 @@ export async function MemberCard({
         </p>
       ) : null}
 
-      <ul className="mt-auto flex gap-2 pt-5">
-        {socialLinks.map(({ key, Icon, always }) => {
-          const href = member.links?.[key];
-          if (!href && !always) return null;
-          return (
-            <li key={key} aria-hidden={href ? undefined : true}>
-              {href ? (
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={socialLabels[key]}
-                  title={socialLabels[key]}
-                  className={cn(
-                    socialClass,
-                    "text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:text-foreground",
-                  )}
-                >
-                  <Icon className="size-4" />
-                </a>
-              ) : (
-                <span className={cn(socialClass, "text-muted-foreground/40")}>
-                  <Icon className="size-4" />
-                </span>
-              )}
+      {links.length > 0 ? (
+        <ul className="mt-auto flex gap-2 pt-5">
+          {links.map(({ key, Icon, href }) => (
+            <li key={key}>
+              <a
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={socialLabels[key]}
+                title={socialLabels[key]}
+                className="flex size-9 items-center justify-center rounded-full border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:text-foreground"
+              >
+                <Icon className="size-4" />
+              </a>
             </li>
-          );
-        })}
-      </ul>
+          ))}
+        </ul>
+      ) : null}
     </li>
   );
 }

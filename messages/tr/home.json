@@ -13,7 +13,7 @@
   },
   "posters": {
     "title": "Bugüne kadar yaptıklarımız",
-    "body": "{count} etkinlik. Afişler sırayla öne çıkar, alttan tümüne göz at.",
+    "body": "{year} yılından bu yana {count} etkinlik.",
     "open": "{title} etkinliğine git",
     "details": "Etkinlik detayı",
     "prev": "Önceki etkinlik",

@@ -4,8 +4,7 @@ import { shapePaths } from "@/components/shape-paths";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { blogCategoryStyles } from "../category";
-import type { Post } from "../data";
-import { InlineMarkdown } from "./markdown";
+import { type Post, plainExcerpt } from "../data";
 import { CategoryLabel, PostCover, PostMeta } from "./post-parts";
 
 /** Blog sayfasının başındaki en yeni yazı: büyük kapak ve başlık. */
@@ -45,7 +44,7 @@ export async function FeaturedPost({ post }: { post: Post }) {
           </Link>
         </h2>
         <p className="mt-4 line-clamp-3 max-w-2xl text-lg text-muted-foreground">
-          <InlineMarkdown>{post.excerpt}</InlineMarkdown>
+          {plainExcerpt(post)}
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
           <PostMeta post={post} author />

@@ -2,12 +2,10 @@ import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ONLINE_LOCATION } from "@/features/events/community";
 import { EventAgenda } from "@/features/events/components/event-agenda";
 import { EventDetailHero } from "@/features/events/components/event-detail-hero";
 import { EventGallery } from "@/features/events/components/event-gallery";
 import { EventInfoCard } from "@/features/events/components/event-info-card";
-import { EventMap } from "@/features/events/components/event-map";
 import { EventRow } from "@/features/events/components/event-row";
 import { EventSpeakers } from "@/features/events/components/event-speakers";
 import { MobileRegisterBar } from "@/features/events/components/mobile-register-bar";
@@ -52,7 +50,6 @@ export default async function EventPage({ params }: Props) {
   const title = localize(event.title, locale);
   const signup =
     event.status === "upcoming" && event.registration?.open ? event.registration : undefined;
-  const online = event.location.tr === ONLINE_LOCATION;
 
   return (
     <article className={cn("pt-8 sm:pt-12", signup && "max-lg:pb-20")}>
@@ -75,7 +72,7 @@ export default async function EventPage({ params }: Props) {
 
       <EventDetailHero event={event} />
 
-      <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_20rem] lg:gap-16">
+      <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_24rem] lg:gap-16">
         <div className="min-w-0 space-y-14">
           <section aria-labelledby="about-title">
             <h2 id="about-title" className="font-medium text-2xl">
@@ -108,18 +105,6 @@ export default async function EventPage({ params }: Props) {
           ) : null}
 
           {event.gallery.length > 0 ? <EventGallery title={title} photos={event.gallery} /> : null}
-
-          {online ? null : (
-            <section aria-labelledby="location-title">
-              <h2 id="location-title" className="font-medium text-2xl">
-                {t("location")}
-              </h2>
-              <p className="mt-2 text-muted-foreground">{localize(event.location, locale)}</p>
-              <div className="mt-5">
-                <EventMap query={event.location.tr} label={localize(event.location, locale)} />
-              </div>
-            </section>
-          )}
         </div>
 
         <aside className="lg:sticky lg:top-24 lg:self-start">

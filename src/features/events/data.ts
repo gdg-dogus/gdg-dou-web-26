@@ -116,9 +116,9 @@ export async function getRelatedEvents(slug: string, count = 3) {
     .sort((a, b) => eventStart(b).getTime() - eventStart(a).getTime());
 }
 
-/** Etkinlikler sayfasının başlığındaki sayaçlar: toplam ve dört ana kategori. */
+/** Etkinlikler sayfasının başlığındaki sayaçlar: toplam ve kategoriler. */
 export function getEventStats(events: EventItem[]) {
-  const categories = ["summit", "tech_talk", "trip", "workshop"] as const;
+  const categories = ["info_session", "workshop", "trip", "summit", "tech_talk"] as const;
   const years = events.map((e) => Number(e.date.slice(0, 4)));
   return {
     total: events.length,

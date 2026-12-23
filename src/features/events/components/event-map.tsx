@@ -22,7 +22,7 @@ export function EventMap({ query, label }: { query: string; label: string }) {
 
   return (
     <div>
-      <div className="aspect-video overflow-hidden rounded-xl border bg-muted">
+      <div className="aspect-[4/3] overflow-hidden rounded-3xl border bg-muted">
         <iframe
           title={t("title", { location: label })}
           src={`https://www.google.com/maps?q=${q}&output=embed`}

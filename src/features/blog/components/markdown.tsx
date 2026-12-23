@@ -109,19 +109,3 @@ export function Markdown({ children, html }: { children: string; html?: boolean 
     </div>
   );
 }
-
-/**
- * Tek satırlık metinler (özet gibi) için: sadece **kalın**, *italik* ve `kod` işlenir,
- * paragraf ve link üretmez. Böylece bir `<p>` ya da `<Link>` içine güvenle konabilir.
- */
-export function InlineMarkdown({ children }: { children: string }) {
-  return (
-    <ReactMarkdown
-      allowedElements={["strong", "em", "code"]}
-      unwrapDisallowed
-      components={{ strong: components.strong, code: components.code }}
-    >
-      {children}
-    </ReactMarkdown>
-  );
-}

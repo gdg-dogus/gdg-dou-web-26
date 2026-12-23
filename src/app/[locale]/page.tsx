@@ -58,7 +58,7 @@ export default async function HomePage({ params }: Props) {
           <SectionHeading
             id="posters-title"
             title={t("posters.title")}
-            body={t("posters.body", { count: events.length })}
+            body={t("posters.body", { count: stats.total, year: String(stats.since) })}
           />
           <div className="mt-10">
             <EventCoverflow posters={posters} all={flow} />

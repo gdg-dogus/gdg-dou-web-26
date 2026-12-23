@@ -3,7 +3,8 @@
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { Logo } from "@/components/logo";
-import { Shape, type ShapeKind } from "@/components/shapes";
+import { pageLooks } from "@/components/page-looks";
+import { Shape } from "@/components/shapes";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { navItems } from "@/config/site";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -11,17 +12,6 @@ import { cn } from "@/lib/utils";
 import { MenuPreferences } from "./menu-preferences";
 
 const items = [{ href: "/", key: "home" }, ...navItems] as const;
-
-/** Her sayfanın menüdeki şekli ve rengi. Yeni sayfa eklerken buraya da ekleyin. */
-const looks: Record<(typeof items)[number]["key"], { shape: ShapeKind; fill: string }> = {
-  home: { shape: "flower", fill: "fill-g-blue" },
-  events: { shape: "cookie", fill: "fill-g-red" },
-  team: { shape: "clover", fill: "fill-g-green" },
-  projects: { shape: "square", fill: "fill-g-yellow" },
-  blog: { shape: "circle", fill: "fill-g-blue" },
-  offers: { shape: "flower", fill: "fill-g-red" },
-  about: { shape: "square", fill: "fill-g-green" },
-};
 
 const barClass = "absolute left-1/2 h-0.5 w-5 -translate-x-1/2 rounded-full bg-current";
 const toggleClass =
@@ -40,7 +30,7 @@ export function MobileNav() {
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   const active = items.find((item) => isActive(item.href)) ?? items[0];
-  const look = looks[active.key];
+  const look = pageLooks[active.key];
 
   // Menü açıkken ekran genişlerse (tableti çevirmek gibi) masaüstü menüsü görünür; bu kapanır.
   useEffect(() => {

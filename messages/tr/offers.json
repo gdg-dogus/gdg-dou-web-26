@@ -21,7 +21,7 @@
     "lifestyle": "Yaşam tarzı",
     "ai": "Yapay zekâ"
   },
-  "details": "Teklif ayrıntıları ve nasıl alınır",
+  "details": "Nasıl alınır?",
   "claim": "Teklifi görüntüle",
   "claimLabel": "{name} teklifini görüntüle (yeni sekmede açılır)",
   "empty": {
@@ -30,7 +30,6 @@
     "clear": "Aramayı ve filtreyi temizle"
   },
   "discovery": {
-    "eyebrow": "Listeyi birlikte büyütelim",
     "title": "Listede olmayan bir fırsat mı biliyorsun?",
     "description": "Öğrencilere sunulan başka bir araç ya da indirim biliyorsan WhatsApp topluluğunda paylaş. Kontrol edip listeye ekleyelim.",
     "whatsapp": "WhatsApp'ta paylaş",

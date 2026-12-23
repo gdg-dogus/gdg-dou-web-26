@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { PageHeader } from "@/components/page-header";
 import { FeaturedPost } from "@/features/blog/components/featured-post";
 import { PostFilter } from "@/features/blog/components/post-filter";
 import { PostRow } from "@/features/blog/components/post-row";
@@ -29,10 +30,7 @@ export default async function BlogPage({ params }: Props) {
 
   return (
     <>
-      <header className="flex flex-wrap items-end justify-between gap-x-12 gap-y-5 pt-10 pb-10 sm:pt-16">
-        <h1 className="text-display">{t("title")}</h1>
-        <p className="max-w-md text-lg text-muted-foreground md:pb-3">{t("intro")}</p>
-      </header>
+      <PageHeader title={t("title")} intro={t("intro")} />
 
       {featured ? (
         <FeaturedPost post={featured} />

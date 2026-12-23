@@ -23,9 +23,12 @@ export function EventsHero({ stats }: { stats: EventStats }) {
         <p className="mt-8 font-medium text-sm">
           {t("stats.since", { count: stats.total, year: stats.since })}
         </p>
-        <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-5">
           {stats.byCategory.map(({ category, count }) => (
-            <div key={category} className="rounded-2xl border bg-card px-4 py-3">
+            <div
+              key={category}
+              className="flex flex-col-reverse justify-end rounded-2xl border bg-card px-4 py-3 max-sm:last:col-span-2"
+            >
               <dt className="flex items-center gap-1.5 text-muted-foreground text-xs">
                 <span className={cn("size-2 rounded-full", categoryStyles[category].fill)} />
                 {tc(category)}
@@ -43,7 +46,7 @@ export function EventsHero({ stats }: { stats: EventStats }) {
           ))}
         </dl>
       </div>
-      <ShapeCluster className="mx-auto w-56 max-md:order-first sm:w-64 md:w-full" />
+      <ShapeCluster className="w-full max-md:hidden" />
     </header>
   );
 }
