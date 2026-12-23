@@ -19,7 +19,7 @@ export type OfferView = {
 };
 
 export function getOffers() {
-  return readJsonDir("offers", offerSchema).sort((a, b) => a.order - b.order);
+  return readJsonDir("offers", offerSchema, "id").sort((a, b) => a.order - b.order);
 }
 
 export function toOfferView(o: Offer, locale: Locale): OfferView {

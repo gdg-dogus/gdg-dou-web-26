@@ -7,7 +7,14 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!public/admin", "!public/images", "!next-env.d.ts", "!.github/assets"]
+    "includes": [
+      "**",
+      "!content",
+      "!public/admin",
+      "!public/images",
+      "!next-env.d.ts",
+      "!.github/assets"
+    ]
   },
   "formatter": {
     "enabled": true,

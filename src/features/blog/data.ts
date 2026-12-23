@@ -19,7 +19,7 @@ export type Post = PostFrontmatter & {
 };
 
 const BLOG_DIR = path.join(CONTENT_DIR, "blog");
-const FILE = /^(?<slug>[a-z0-9-]+)\.(?<locale>tr|en)\.md$/;
+const FILE = /^(?<slug>[a-z0-9_~-]+)\.(?<locale>tr|en)\.md$/;
 
 function readPost(file: string): Post {
   const match = FILE.exec(file);

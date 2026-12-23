@@ -2,6 +2,7 @@
  * İçerik ve çeviri kontrolü: pnpm check:content
  *
  * - content/ altındaki tüm dosyaları şemalara göre doğrular
+ * - paneldeki formların aynı şemalara uyduğunu kontrol eder (check-panel.ts)
  * - messages/tr ve messages/en dosyalarında aynı anahtarların olduğunu kontrol eder
  *
  * CI'da her PR'da çalışır. CMS'den ya da elle girilen hatalı veri buradan geçemez.
@@ -15,6 +16,7 @@ import { getProjects } from "@/features/projects/data";
 import { getTeams } from "@/features/team/data";
 import { namespaces } from "@/i18n/namespaces";
 import { routing } from "@/i18n/routing";
+import { checkPanel } from "./check-panel";
 
 process.env.COMMUNITY_EVENTS ??= "off";
 process.env.MEDIUM_POSTS ??= "off";
@@ -47,6 +49,7 @@ async function main() {
   await run("Projeler", getProjects);
   for (const locale of routing.locales)
     await run(`Blog yazıları (${locale})`, () => getPosts(locale));
+  await run("Panel formları", () => checkPanel());
 
   for (const ns of namespaces) {
     const read = (locale: string) =>

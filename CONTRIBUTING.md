@@ -134,8 +134,9 @@ Server Actions, API route'ları (`route.ts` ile POST vb.), `cookies()`, `headers
 - Etkinlik, ekip, teklif, blog gibi içerikler **asla bileşenin içine yazılmaz**; `content/` altındadır.
 - `content/` dosyaları `features/<özellik>/schema.ts` içindeki Zod şemalarıyla doğrulanır.
   Şemalar `.strict()` — bilinmeyen alan build'i durdurur. Bu bilinçli bir tercih.
+- Etkinlik, proje ve tekliflerin kısa adı (`slug` / `id`) dosya adından gelir; dosyanın içine yazılmaz.
 - Yeni bir alan eklerken üç yeri birlikte güncelle: `schema.ts`, `public/admin/config.yml` (CMS formu)
-  ve mevcut içerik dosyaları.
+  ve mevcut içerik dosyaları. `pnpm check:content` formla şemayı karşılaştırır, uyuşmazsa hata verir.
 - İki dilli alanlar `{ "tr": "...", "en": "..." }` biçimindedir. Okurken `localize(alan, locale)` kullan.
 - Veri okuma fonksiyonları (`getEvents`, `getTeams`...) sadece Server Component'lerde çağrılır.
   Client bileşenine tek dile çevrilmiş sade nesne gönder (bkz. `toEventView`).

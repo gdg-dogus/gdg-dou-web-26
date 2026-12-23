@@ -1,19 +1,18 @@
 # Sveltia CMS ayarları — site adresinin sonuna /admin/ ekleyerek açılır.
 # Değişiklikler doğrudan GitHub'a commit olarak gider; build sonrası sitede görünür.
+# Giriş yöntemleri ve telefondan kullanım README'de ("İçerik yönetimi") anlatılıyor.
 #
-# Giriş seçenekleri:
-#   1. "Sign in with Token": GitHub'da fine-grained personal access token oluşturup girin
-#      (bu repoya Contents: Read and write izni yeterli). Kurulum gerektirmez.
-#   2. "Work with Local Repository" (Chrome/Edge): Yerelde `pnpm dev` açıkken
-#      http://localhost:3000/admin/ adresinde repo klasörünü seçin. Hiçbir şey GitHub'a gitmez.
-#   3. "Sign in with GitHub": Bunun için bir OAuth aracısı gerekir (README'de anlatılıyor).
-#      Kurulunca aşağıdaki base_url satırını açın.
+# Bu dosyadaki formlar src/features/*/schema.ts ile aynı alanları içermeli.
+# `pnpm check:content` ikisini karşılaştırır; uyuşmazlarsa hata verir.
 
 backend:
   name: github
   repo: gdg-dogus/gdg-dou-web-26
   branch: main
+  # "GitHub ile giriş" düğmesi bir giriş servisi ister (kurulumu README'de). Kurulunca
+  # base_url satırını açıp adresi yazın ve auth_methods satırını silin.
   # base_url: https://sveltia-cms-auth.<hesap>.workers.dev
+  auth_methods: [token]
   commit_messages:
     create: "içerik: {{collection}} / {{slug}} eklendi"
     update: "içerik: {{collection}} / {{slug}} güncellendi"
@@ -21,159 +20,211 @@ backend:
     uploadMedia: "içerik: {{path}} yüklendi"
     deleteMedia: "içerik: {{path}} silindi"
 
-media_folder: public/images
+app_title: GDG DOU Panel
+logo:
+  src: ../images/logo.webp
+theme:
+  colors:
+    accent: "#4285f4"
+
+# "Canlı sitede gör" düğmesinin adresi. Özel alan adı bağlanınca güncelleyin.
+site_url: https://gdg-dogus.github.io/gdg-dou-web-26
+
+media_folder: /public/images
 public_folder: /images
+
+# Yüklenen fotoğraflar tarayıcıda küçültülüp WebP'ye çevrilir (iPhone'un HEIC biçimi dahil).
+media_libraries:
+  all:
+    slugify_filename: true
+    transformations:
+      raster_image: { format: webp, quality: 82, width: 1600, height: 1600 }
 
 # Boş bırakılan isteğe bağlı alanları dosyaya hiç yazma. Yazılırsa ("links": null gibi)
 # .strict() Zod şemaları build'i durdurur.
 output:
   omit_empty_optional_fields: true
 
+# Dosya adı (sayfanın adresi) başlıktan üretilir: "Yapay Zekâ Atölyesi" → yapay-zeka-atolyesi
 slug:
   encoding: ascii
   clean_accents: true
+  transliterate_locale: tr
+  maxlength: 70
 
 i18n:
   locales: [tr, en]
   default_locale: tr
+
+# Panelin kendi önizlemesi sitenin tasarımını göstermiyor; formu sade tutmak için kapalı.
+editor:
+  preview: false
 
 collections:
   # ---------------------------------------------------------------- Etkinlikler
   - name: events
     label: Etkinlikler
     label_singular: Etkinlik
-    folder: content/events
+    icon: event
+    folder: /content/events
     format: json
     extension: json
     create: true
-    identifier_field: slug
-    slug: "{{fields.slug}}"
-    summary: "{{date}} — {{title.tr}}"
-    sortable_fields: [date, title.tr]
+    identifier_field: title.tr
+    slug: { template: "{{title.tr}}", editable: [create] }
+    summary: "{{title.tr}} ({{date | date('DD.MM.YYYY')}})"
+    sortable_fields:
+      fields: [date, title.tr]
+      default: { field: date, direction: descending }
+    preview_path: /tr/events/{{slug}}/
     media_folder: /public/images/events
     public_folder: /images/events
-    fields:
-      - name: slug
-        label: Kısa ad (URL)
-        hint: "Küçük harf, rakam ve tire. Ör: gdg-techverse-2026"
-        widget: string
-        pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "Sadece küçük harf, rakam ve tire"]
-      - name: gdgId
-        label: GDG Community etkinlik numarası
-        hint: "gdg.community.dev adresindeki sayı. Varsa kayıt linki oradan alınır."
-        widget: string
-        required: false
-        pattern: ["^\\d+$", "Sadece rakam"]
-      - name: category
-        label: Kategori
-        widget: select
-        options:
-          - { label: Zirve, value: summit }
-          - { label: Atölye, value: workshop }
-          - { label: Teknik konuşma, value: tech_talk }
-          - { label: Teknik gezi, value: trip }
-          - { label: Tanışma oturumu, value: info_session }
-          - { label: Tasarım, value: design }
-      - { name: date, label: Tarih, widget: datetime, type: date, format: "YYYY-MM-DD" }
-      - { name: startTime, label: Başlangıç saati, widget: datetime, type: time, format: "HH:mm" }
-      - { name: endTime, label: Bitiş saati, widget: datetime, type: time, format: "HH:mm", required: false }
-      - name: title
-        label: Başlık
-        widget: object
+    field_groups:
+      - name: general
+        label: Genel
         fields:
-          - { name: tr, label: Türkçe, widget: string }
-          - { name: en, label: İngilizce, widget: string, required: false }
-      - name: summary
-        label: Kısa açıklama (listede görünür)
-        widget: object
-        fields:
-          - { name: tr, label: Türkçe, widget: text }
-          - { name: en, label: İngilizce, widget: text, required: false }
-      - name: description
-        label: Açıklama (detay sayfası)
-        widget: object
-        fields:
-          - { name: tr, label: Türkçe, widget: text }
-          - { name: en, label: İngilizce, widget: text, required: false }
-      - name: location
-        label: Konum
-        widget: object
-        fields:
-          - { name: tr, label: Türkçe, widget: string }
-          - { name: en, label: İngilizce, widget: string, required: false }
-      - name: speakers
-        label: Konuşmacılar
-        widget: list
-        required: false
-        summary: "{{name}}"
-        fields:
-          - { name: name, label: Ad soyad, widget: string }
-          - name: role
-            label: Ünvan
-            widget: object
-            required: false
-            fields:
-              - { name: tr, label: Türkçe, widget: string }
-              - { name: en, label: İngilizce, widget: string, required: false }
-          - { name: photo, label: Fotoğraf, widget: image, required: false, hint: "Kare, en az 300×300" }
-          - { name: link, label: LinkedIn ya da web sitesi, widget: string, required: false }
-      - name: agenda
-        label: Program
-        hint: "Saat saat akış. Zirve ve uzun atölyelerde doldurun."
-        widget: list
-        required: false
-        summary: "{{time}} — {{title.tr}}"
-        fields:
-          - { name: time, label: Saat, widget: datetime, type: time, format: "HH:mm" }
           - name: title
-            label: Oturum
+            label: Başlık
             widget: object
-            fields:
+            fields: &ikiDil
               - { name: tr, label: Türkçe, widget: string }
-              - { name: en, label: İngilizce, widget: string, required: false }
-          - { name: speaker, label: Konuşmacı, widget: string, required: false }
-      - name: image
-        label: Afiş
-        hint: "4:5 oranında (ör. 1080×1350) WebP veya JPG. Boş bırakılırsa site kendi afişini çizer."
-        widget: image
-        required: false
-      - name: gallery
-        label: Fotoğraflar
-        hint: "Etkinlik bittikten sonra eklenir. WebP, her biri en fazla ~300 KB."
-        widget: list
-        required: false
-        field: { name: photo, label: Fotoğraf, widget: image }
-      - name: registration
+              - { name: en, label: "İngilizce (boşsa Türkçesi görünür)", widget: string, required: false }
+          - name: category
+            label: Kategori
+            widget: select
+            options:
+              - { label: Atölye, value: workshop }
+              - { label: Teknik konuşma, value: tech_talk }
+              - { label: Tanışma oturumu, value: info_session }
+              - { label: Teknik gezi, value: trip }
+              - { label: Zirve, value: summit }
+              - { label: Tasarım, value: design }
+          - { name: date, label: Tarih, widget: datetime, type: date, format: "YYYY-MM-DD" }
+          - { name: startTime, label: Başlangıç saati, widget: datetime, type: time, format: "HH:mm" }
+          - { name: endTime, label: Bitiş saati, widget: datetime, type: time, format: "HH:mm", required: false }
+          - name: location
+            label: Konum
+            widget: object
+            default:
+              tr: Doğuş Üniversitesi, 265 Nato Yolu Caddesi, Ümraniye
+            fields: *ikiDil
+          - name: summary
+            label: Kısa açıklama
+            hint: Listede ve kartlarda görünür. Bir iki cümle yeter.
+            widget: object
+            fields: &ikiDilUzun
+              - { name: tr, label: Türkçe, widget: text }
+              - { name: en, label: "İngilizce (boşsa Türkçesi görünür)", widget: text, required: false }
+          - name: description
+            label: Açıklama
+            hint: Etkinliğin kendi sayfasında görünür.
+            widget: object
+            fields: *ikiDilUzun
+          - name: image
+            label: Afiş
+            hint: Dikey, 4:5 oranında (ör. 1080×1350). Boş bırakılırsa site kendi afişini çizer.
+            widget: image
+            required: false
+      - name: registration_group
         label: Kayıt
-        widget: object
-        required: false
         fields:
-          - { name: url, label: Kayıt linki, widget: string }
-          - { name: open, label: Kayıtlar açık, widget: boolean, default: true }
-          - name: label
-            label: Buton yazısı (boş bırakılırsa "Kayıt ol")
+          - name: gdgId
+            label: GDG Community numarası
+            hint: Etkinlik gdg.community.dev'de varsa oradaki numarası. Kayıt linki oradan alınır.
+            widget: string
+            required: false
+            pattern: ["^\\d+$", "Sadece rakam"]
+          - name: registration
+            label: Kayıt linki
+            hint: GDG Community numarası girdiyseniz gerekmez.
             widget: object
             required: false
             fields:
-              - { name: tr, label: Türkçe, widget: string }
-              - { name: en, label: İngilizce, widget: string, required: false }
+              - { name: url, label: Adres, widget: string, type: url }
+              - { name: open, label: Kayıtlar açık, widget: boolean, default: true }
+              - name: label
+                label: Farklı düğme yazısı
+                widget: object
+                required: false
+                fields: *ikiDil
+      - name: program
+        label: Konuşmacılar
+        fields:
+          - name: speakers
+            label: Konuşmacılar
+            label_singular: Konuşmacı
+            widget: list
+            required: false
+            collapsed: auto
+            summary: "{{name}}"
+            thumbnail: photo
+            fields:
+              - { name: name, label: Ad soyad, widget: string }
+              - name: role
+                label: Ünvan
+                widget: object
+                required: false
+                fields: *ikiDil
+              - name: photo
+                label: Fotoğraf
+                hint: Kare olarak kırpılır.
+                widget: image
+                required: false
+                media_folder: /public/images/events/speakers
+                public_folder: /images/events/speakers
+                media_libraries:
+                  all: &kareFotograf
+                    transformations:
+                      raster_image: { format: webp, quality: 82, width: 800, height: 800, fit: aspect-crop }
+              - { name: link, label: LinkedIn ya da web sitesi, widget: string, type: url, required: false }
+          - name: agenda
+            label: Program
+            label_singular: Oturum
+            hint: Saat saat akış. Zirve ve uzun atölyelerde doldurun.
+            widget: list
+            required: false
+            collapsed: auto
+            summary: "{{time}} {{title.tr}}"
+            fields:
+              - { name: time, label: Saat, widget: datetime, type: time, format: "HH:mm" }
+              - name: title
+                label: Oturum
+                widget: object
+                fields: *ikiDil
+              - { name: speaker, label: Konuşmacı, widget: string, required: false }
+      - name: photos
+        label: Fotoğraflar
+        fields:
+          - name: gallery
+            label: Etkinlikten fotoğraflar
+            hint: Etkinlik bitince ekleyin. Birden çok fotoğrafı aynı anda seçebilirsiniz.
+            widget: image
+            multiple: true
+            required: false
 
   # ---------------------------------------------------------------- Ekip
   - name: members
     label: Ekip üyeleri
     label_singular: Üye
-    folder: content/members
+    icon: group
+    folder: /content/members
     format: json
     extension: json
     create: true
     identifier_field: name
-    slug: "{{slug}}"
-    summary: "{{name}} ({{team}})"
+    slug: { template: "{{name}}", editable: false }
+    summary: "{{name}}"
+    sortable_fields: [name, order]
+    view_groups:
+      groups:
+        - { name: team, label: Ekip, field: team }
+      default: team
     media_folder: /public/images/team
     public_folder: /images/team
     fields:
       - { name: name, label: Ad soyad, widget: string }
-      - name: team
+      - &ekip
+        name: team
         label: Ekip
         widget: relation
         collection: settings
@@ -184,44 +235,52 @@ collections:
       - name: role
         label: Rol
         widget: object
-        fields:
-          - { name: tr, label: Türkçe, widget: string }
-          - { name: en, label: İngilizce, widget: string, required: false }
-      - { name: lead, label: Kaptan / organizatör, widget: boolean, default: false }
-      - { name: order, label: Sıra (küçük önce), widget: number, value_type: int, default: 100 }
-      - { name: photo, label: Fotoğraf, widget: image, required: false, hint: "Kare, en az 400×400" }
+        fields: *ikiDil
+      - name: photo
+        label: Fotoğraf
+        hint: Kare olarak kırpılır.
+        widget: image
+        required: false
+        media_libraries:
+          all: *kareFotograf
+      - { name: lead, label: Kaptan ya da organizatör, widget: boolean, default: false }
       - name: bio
         label: Kısa tanıtım
         widget: object
         required: false
-        fields:
-          - { name: tr, label: Türkçe, widget: text }
-          - { name: en, label: İngilizce, widget: text, required: false }
+        fields: *ikiDilUzun
       - name: links
         label: Bağlantılar
         widget: object
         required: false
         fields:
-          - { name: linkedin, label: LinkedIn, widget: string, required: false }
-          - { name: github, label: GitHub, widget: string, required: false }
-          - { name: instagram, label: Instagram, widget: string, required: false }
-          - { name: website, label: Web sitesi, widget: string, required: false }
+          - { name: linkedin, label: LinkedIn, widget: string, type: url, required: false }
+          - { name: github, label: GitHub, widget: string, type: url, required: false }
+          - { name: instagram, label: Instagram, widget: string, type: url, required: false }
+          - { name: website, label: Web sitesi, widget: string, type: url, required: false }
+      - name: order
+        label: Sıra
+        hint: Ekip içinde küçük sayı önce gelir. Emin değilseniz olduğu gibi bırakın.
+        widget: number
+        value_type: int
+        default: 100
 
   # ---------------------------------------------------------------- Teklifler
   - name: offers
     label: Öğrenci teklifleri
     label_singular: Teklif
-    folder: content/offers
+    icon: redeem
+    folder: /content/offers
     format: json
     extension: json
     create: true
-    identifier_field: id
-    slug: "{{fields.id}}"
+    identifier_field: name
+    slug: { template: "{{name}}", editable: false }
     summary: "{{name}}"
+    sortable_fields: [name, order]
     media_folder: /public/images/offers
     public_folder: /images/offers
     fields:
-      - { name: id, label: Kısa ad, widget: string, pattern: ["^[a-z0-9-]+$", "Küçük harf, rakam ve tire"] }
       - { name: name, label: Ad, widget: string }
       - name: category
         label: Kategori
@@ -233,36 +292,29 @@ collections:
           - { label: Bulut, value: cloud }
           - { label: Yaşam, value: lifestyle }
           - { label: Yapay zekâ, value: ai }
-      - { name: url, label: Teklif linki, widget: string }
+      - { name: url, label: Teklif linki, widget: string, type: url }
       - { name: logo, label: Logo, widget: image, hint: "SVG ya da PNG yükleyin; başka siteden link vermeyin, yüklenmeyebiliyor" }
       - { name: logoDark, label: Koyu tema logosu, widget: image, required: false }
-      - { name: order, label: Sıra, widget: number, value_type: int, default: 100 }
       - name: summary
         label: Kısa açıklama
         widget: object
-        fields:
-          - { name: tr, label: Türkçe, widget: text }
-          - { name: en, label: İngilizce, widget: text, required: false }
+        fields: *ikiDilUzun
       - name: description
         label: Açıklama
         widget: object
-        fields:
-          - { name: tr, label: Türkçe, widget: text }
-          - { name: en, label: İngilizce, widget: text, required: false }
+        fields: *ikiDilUzun
       - name: note
         label: Uyarı
         hint: "Kartta öne çıkan kısa not: son tarih, şart ya da sınır. Yoksa boş bırakın."
         widget: object
         required: false
-        fields:
-          - { name: tr, label: Türkçe, widget: text }
-          - { name: en, label: İngilizce, widget: text, required: false }
+        fields: *ikiDilUzun
       - name: steps
-        label: Nasıl alınır (adımlar)
+        label: Nasıl alınır
         widget: object
         fields:
-          - { name: tr, label: Türkçe, widget: list, field: { name: step, label: Adım, widget: string } }
-          - { name: en, label: İngilizce, widget: list, required: false, field: { name: step, label: Step, widget: string } }
+          - { name: tr, label: Türkçe adımlar, label_singular: Adım, widget: list, field: { name: step, label: Adım, widget: string } }
+          - { name: en, label: İngilizce adımlar, label_singular: Adım, widget: list, required: false, field: { name: step, label: Adım, widget: string } }
       - name: tags
         label: Etiketler
         widget: object
@@ -270,44 +322,46 @@ collections:
         fields:
           - { name: tr, label: Türkçe, widget: list }
           - { name: en, label: İngilizce, widget: list, required: false }
+      - name: order
+        label: Sıra
+        hint: Küçük sayı önce gelir. Emin değilseniz olduğu gibi bırakın.
+        widget: number
+        value_type: int
+        default: 100
 
   # ---------------------------------------------------------------- Projeler
   - name: projects
     label: Projeler
     label_singular: Proje
-    folder: content/projects
+    icon: rocket_launch
+    folder: /content/projects
     format: json
     extension: json
     create: true
-    identifier_field: slug
-    slug: "{{fields.slug}}"
-    summary: "{{year}} — {{title}}"
-    sortable_fields: [year, title]
+    identifier_field: title
+    slug: { template: "{{title}}", editable: false }
+    summary: "{{title}} ({{year}})"
+    sortable_fields:
+      fields: [year, title]
+      default: { field: year, direction: descending }
     media_folder: /public/images/projects
     public_folder: /images/projects
     fields:
-      - name: slug
-        label: Kısa ad (URL)
-        hint: "Küçük harf, rakam ve tire. Ör: mazeroll"
-        widget: string
-        pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "Sadece küçük harf, rakam ve tire"]
       - { name: title, label: Ad, widget: string }
-      - name: team
-        label: Ekip
-        widget: relation
-        collection: settings
-        file: teams
-        value_field: "teams.*.key"
-        display_fields: ["teams.*.name.tr"]
-        search_fields: ["teams.*.name.tr"]
-      - { name: year, label: Yıl, widget: number, value_type: int }
+      - *ekip
+      - { name: year, label: Yıl, widget: number, value_type: int, min: 2015 }
       - name: summary
         label: Kısa açıklama
         widget: object
-        fields:
-          - { name: tr, label: Türkçe, widget: text }
-          - { name: en, label: İngilizce, widget: text, required: false }
-      - { name: cover, label: Kapak görseli, widget: image, hint: "16:9 oranında (ör. 1280×720) WebP" }
+        fields: *ikiDilUzun
+      - name: cover
+        label: Kapak görseli
+        hint: Yatay, 16:9 oranında (ör. 1280×720). Farklıysa ortadan kırpılır.
+        widget: image
+        media_libraries:
+          all:
+            transformations:
+              raster_image: { format: webp, quality: 82, width: 1280, height: 720, fit: aspect-crop }
       - name: platforms
         label: Platformlar
         widget: select
@@ -321,33 +375,40 @@ collections:
           - { label: macOS, value: macos }
           - { label: Linux, value: linux }
       - { name: tools, label: Araçlar, widget: list, required: false, hint: "Ör: Unity, Blender" }
-      - { name: credits, label: Geliştirenler, widget: list, hint: "Ad soyad, virgülle ayırın" }
+      - { name: credits, label: Geliştirenler, widget: list, min: 1, hint: "Ad soyad" }
       - name: links
         label: Bağlantılar
         widget: object
         required: false
         fields:
-          - { name: page, label: Proje sayfası, widget: string, required: false, hint: "itch.io, Google Play ya da web sitesi" }
-          - { name: source, label: Kaynak kodu, widget: string, required: false }
-          - { name: video, label: Tanıtım videosu, widget: string, required: false }
+          - { name: page, label: Proje sayfası, widget: string, type: url, required: false, hint: "itch.io, Google Play ya da web sitesi" }
+          - { name: source, label: Kaynak kodu, widget: string, type: url, required: false }
+          - { name: video, label: Tanıtım videosu, widget: string, type: url, required: false }
 
   # ---------------------------------------------------------------- Blog
   - name: blog
     label: Blog
     label_singular: Yazı
-    folder: content/blog
+    icon: edit_note
+    folder: /content/blog
     format: frontmatter
     extension: md
     create: true
-    slug: "{{slug}}"
-    summary: "{{date}} — {{title}}"
+    slug: { template: "{{title}}", editable: [create] }
+    summary: "{{title}} ({{date | date('DD.MM.YYYY')}})"
+    sortable_fields:
+      fields: [date, title]
+      default: { field: date, direction: descending }
+    preview_path: /{{locale}}/blog/{{slug}}/
     media_folder: /public/images/blog
     public_folder: /images/blog
     i18n:
       structure: multiple_files
+      # Yeni yazı Türkçe açılır; İngilizcesi istenirse yazı ekranından eklenir.
+      initial_locales: [tr]
     fields:
       - { name: title, label: Başlık, widget: string, i18n: true }
-      - { name: date, label: Tarih, widget: datetime, type: date, format: "YYYY-MM-DD", i18n: duplicate }
+      - { name: date, label: Tarih, widget: datetime, type: date, format: "YYYY-MM-DD", default: "{{now}}", i18n: duplicate }
       - { name: author, label: Yazar, widget: string, i18n: duplicate }
       - name: category
         label: Kategori
@@ -367,27 +428,31 @@ collections:
   # ---------------------------------------------------------------- Ayarlar
   - name: settings
     label: Ayarlar
+    icon: settings
     files:
       - name: teams
         label: Ekipler
-        file: content/teams.json
+        file: /content/teams.json
         format: json
         fields:
           - name: teams
             label: Ekipler
+            label_singular: Ekip
             widget: list
+            min: 1
+            collapsed: true
             summary: "{{name.tr}}"
             fields:
-              - { name: key, label: Anahtar, widget: string, hint: "Değiştirirseniz üyelerin 'team' alanını da güncelleyin" }
+              - name: key
+                label: Anahtar
+                hint: Üyeler ve projeler ekibe bu adla bağlanır. Var olan bir ekipte değiştirmeyin.
+                widget: string
+                pattern: ["^[a-z0-9_]+$", "Sadece küçük harf, rakam ve alt çizgi"]
               - name: name
                 label: Ad
                 widget: object
-                fields:
-                  - { name: tr, label: Türkçe, widget: string }
-                  - { name: en, label: İngilizce, widget: string, required: false }
+                fields: *ikiDil
               - name: description
                 label: Açıklama
                 widget: object
-                fields:
-                  - { name: tr, label: Türkçe, widget: text }
-                  - { name: en, label: İngilizce, widget: text, required: false }
+                fields: *ikiDilUzun
