@@ -63,7 +63,6 @@ export async function MemberCard({
                 fill
                 sizes="(min-width: 640px) 4rem, 3.25rem"
                 className="object-cover"
-                unoptimized
               />
             </div>
           ) : (
