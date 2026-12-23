@@ -13,8 +13,7 @@ export function OffersDiscovery() {
       aria-labelledby="offers-discovery-title"
       className="mb-12 rounded-4xl border bg-g-yellow/10 p-6 sm:p-9"
     >
-      <p className="font-medium text-g-blue-ink text-sm">{t("eyebrow")}</p>
-      <div className="mt-2 grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
+      <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
         <div>
           <h2 id="offers-discovery-title" className="text-headline">
             {t("title")}

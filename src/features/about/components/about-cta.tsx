@@ -11,13 +11,13 @@ export function AboutCta() {
   return (
     <section
       aria-labelledby="about-cta-title"
-      className="relative isolate mt-32 overflow-hidden rounded-4xl bg-g-green-strong px-6 py-12 text-white sm:px-12 sm:py-16"
+      className="relative isolate mt-32 overflow-hidden rounded-4xl bg-g-green px-6 py-12 text-neutral-900 sm:px-12 sm:py-16"
     >
       <div aria-hidden className="absolute inset-y-0 right-0 -z-10 w-1/2 max-md:opacity-40">
         <SpinningShape
           kind="flower"
           duration={45}
-          className="absolute -top-14 right-12 size-56 text-white/15"
+          className="absolute -top-14 right-12 size-56 text-white/25"
         />
         <Shape
           kind="pill"
@@ -33,9 +33,9 @@ export function AboutCta() {
       <h2 id="about-cta-title" className="max-w-lg text-headline">
         {t("title")}
       </h2>
-      <p className="mt-4 max-w-md text-white/90">{t("body")}</p>
+      <p className="mt-4 max-w-md text-neutral-900/85">{t("body")}</p>
       <div className="mt-8 flex flex-wrap gap-3">
-        <Button asChild size="lg" className="bg-white text-g-green-strong hover:bg-white/90">
+        <Button asChild size="lg" className="bg-neutral-900 text-white hover:bg-neutral-900/85">
           <Link href="/events">
             {t("events")}
             <ArrowRight aria-hidden />
@@ -45,7 +45,7 @@ export function AboutCta() {
           asChild
           size="lg"
           variant="outline"
-          className="border-white/60 bg-transparent text-white hover:bg-white/10 hover:text-white dark:border-white/60 dark:bg-transparent dark:hover:bg-white/10"
+          className="border-neutral-900/50 bg-transparent text-neutral-900 hover:bg-neutral-900/10 hover:text-neutral-900 dark:border-neutral-900/50 dark:bg-transparent dark:hover:bg-neutral-900/10"
         >
           <Link href="/team">{t("team")}</Link>
         </Button>

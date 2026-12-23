@@ -21,7 +21,7 @@
     "lifestyle": "Lifestyle",
     "ai": "AI"
   },
-  "details": "Offer details and how to claim",
+  "details": "How to get it",
   "claim": "View offer",
   "claimLabel": "View the {name} offer (opens in a new tab)",
   "empty": {
@@ -30,7 +30,6 @@
     "clear": "Clear search and filter"
   },
   "discovery": {
-    "eyebrow": "Help us grow the list",
     "title": "Know an offer that's missing?",
     "description": "If you know another tool or discount for students, share it in our WhatsApp community. We'll check it and add it to the list.",
     "whatsapp": "Share on WhatsApp",

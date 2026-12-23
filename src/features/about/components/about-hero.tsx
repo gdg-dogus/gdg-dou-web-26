@@ -7,7 +7,7 @@ import { HeroGlyph } from "./hero-glyph";
 
 export type AboutStats = { members: number; events: number; teams: number; crew: number };
 
-/** Cümledeki üç fiilin önündeki şekiller; "Biz kimiz?" kartlarıyla aynı şekil, ikon ve renk. */
+/** Cümledeki üç fiilin önündeki şekiller. */
 const glyphs = {
   learn: { kind: "cookie", icon: Presentation, accent: accents[0] },
   share: { kind: "clover", icon: Users, accent: accents[1] },
@@ -44,8 +44,7 @@ export function AboutHero({ stats }: { stats: AboutStats }) {
 
   return (
     <header className="pt-10 pb-6 sm:pt-16">
-      <p className="font-medium text-primary text-sm">{t("title")}</p>
-      <h1 className="mt-4 max-w-5xl text-display [font-variation-settings:'ROND'_100]">
+      <h1 className="max-w-5xl text-display [font-variation-settings:'ROND'_100]">
         {t.rich("statement", {
           learn: glyph("learn", 0),
           share: glyph("share", 1),

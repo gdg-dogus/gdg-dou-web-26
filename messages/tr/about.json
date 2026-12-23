@@ -3,7 +3,6 @@
     "title": "Hakkımızda",
     "description": "GDG on Campus DOU topluluğu, ekipleri, etkinlikleri ve öğrencilere sunduğu deneyimler hakkında bilgi al."
   },
-  "title": "Hakkımızda",
   "statement": "Doğuş'ta <learn></learn> öğrenen, <share></share> paylaşan ve <build></build> birlikte üreten öğrencileriz.",
   "intro": "Doğuş Üniversitesi'nde Google teknolojilerine, yazılım geliştirmeye ve birlikte üretmeye ilgi duyan öğrencileri bir araya getiren teknoloji topluluğuyuz.",
   "stats": {
@@ -13,36 +12,22 @@
     "crew": "Ekip üyesi"
   },
   "who": {
-    "eyebrow": "Biz kimiz?",
-    "title": "Kampüste kalıcı bir öğrenme kültürü kuruyoruz.",
-    "body": "GDG on Campus DOU; atölyeler, teknoloji konuşmaları, çalışma grupları ve proje ekipleriyle öğrencilerin teknik becerilerini geliştirmesine destek olur. Amacımız, kampüs içinde sürdürülebilir bir öğrenme kültürü oluşturmak ve öğrencileri teknoloji ekosistemiyle buluşturmak.",
-    "cards": {
-      "learning": {
-        "title": "Öğrenme ve paylaşım",
-        "body": "Atölyeler, sunumlar ve akran öğrenmesiyle bilgiyi birlikte üretir ve paylaşırız."
-      },
-      "community": {
-        "title": "Topluluk ve networking",
-        "body": "Etkinliklerde öğrencileri, mezunları ve sektör profesyonellerini aynı ortamda buluştururuz."
-      },
-      "projects": {
-        "title": "Proje odaklı ekipler",
-        "body": "Web, mobil, oyun, tasarım, organizasyon ve sponsorluk ekipleriyle dönem boyunca üretiriz."
-      }
-    }
+    "title": "Biz kimiz?",
+    "body": "Doğuş Üniversitesi öğrencilerinin yürüttüğü bir teknoloji topluluğuyuz. Atölyelerde birlikte kod yazıyor, sektörden konuşmacıları kampüse getiriyor, teknoloji şirketlerinin ofislerini geziyor ve kendi projelerimizi yayınlıyoruz. Etkinliklerimize tüm bölümlerden öğrenciler katılabilir."
   },
   "work": {
-    "eyebrow": "Neler yapıyoruz?",
-    "title": "Etkinliklerden ekip çalışmalarına kadar üretim odaklı bir deneyim sunuyoruz.",
+    "title": "Neler yapıyoruz?",
     "items": {
-      "events": "Yapay zeka, web, mobil, bulut ve kariyer odaklı etkinlikler düzenliyoruz.",
-      "teams": "Organizasyon, web, mobil, oyun, sosyal medya ve tasarım ekipleriyle çalışıyoruz.",
-      "resources": "Öğrencilere özel kaynakları, fırsatları ve üretim deneyimlerini toplulukla paylaşıyoruz."
+      "events": "Atölyeler, teknik konuşmalar, zirveler ve şirket gezileri.",
+      "team": "Organizasyon, mobil, web, oyun ve sosyal medya ekipleri.",
+      "projects": "Ekiplerimizin geliştirip yayınladığı oyunlar ve uygulamalar.",
+      "blog": "Üyelerimizin Google teknolojileri ve yazılım üzerine yazdıkları.",
+      "offers": "Öğrencilere ücretsiz ya da indirimli araçlar ve nasıl alınacakları."
     }
   },
   "cta": {
-    "title": "Topluluğun bir parçası ol",
-    "body": "Etkinlikleri takip et, ekiplerle tanış ve GDG on Campus DOU'da birlikte üretmeye başla.",
+    "title": "Aramıza katıl",
+    "body": "Bir etkinliğe gelip bizimle tanışabilir ya da ekiplerin ne yaptığına bakabilirsin.",
     "events": "Etkinlikleri gör",
     "team": "Ekibi tanı"
   }

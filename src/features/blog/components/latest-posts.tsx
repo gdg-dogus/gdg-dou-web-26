@@ -3,14 +3,13 @@ import Image from "next/image";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { asset, cn } from "@/lib/utils";
-import type { Post } from "../data";
-import { InlineMarkdown } from "./markdown";
+import { type Post, plainExcerpt } from "../data";
 
-/** Destedeki kartların duruşu: önce üst üste, deste üzerine gelince yelpaze gibi açılır. */
+/** Destedeki kapakların duruşu: hafif açık bir yelpaze, üzerine gelince iyice açılır. */
 const fan = [
-  "-rotate-6 group-hover/deck:-translate-x-[58%] group-hover/deck:-rotate-12",
-  "rotate-0 group-hover/deck:-translate-y-6",
-  "rotate-6 group-hover/deck:translate-x-[58%] group-hover/deck:rotate-12",
+  "-translate-x-[24%] translate-y-6 -rotate-12 group-hover/deck:-translate-x-[52%] group-hover/deck:-rotate-[16deg]",
+  "translate-x-[22%] translate-y-4 rotate-9 group-hover/deck:translate-x-[50%] group-hover/deck:rotate-[14deg]",
+  "-rotate-2 group-hover/deck:-translate-y-4 group-hover/deck:rotate-0",
 ];
 
 /**
@@ -22,7 +21,10 @@ export async function LatestPosts({ posts }: { posts: Post[] }) {
   const format = await getFormatter();
   if (posts.length === 0) return null;
   // En yeni yazı destenin en üstünde (en son çizilen) dursun.
-  const deck = posts.slice(0, fan.length).reverse();
+  const deck = posts
+    .filter((post) => post.cover)
+    .slice(0, fan.length)
+    .reverse();
 
   return (
     <section aria-labelledby="posts-title" className="mt-32">
@@ -75,7 +77,7 @@ export async function LatestPosts({ posts }: { posts: Post[] }) {
                       {post.title}
                     </h3>
                     <p className="mt-1.5 line-clamp-1 text-muted-foreground text-sm max-sm:hidden">
-                      <InlineMarkdown>{post.excerpt}</InlineMarkdown>
+                      {plainExcerpt(post)}
                     </p>
                   </div>
                 </Link>
@@ -106,7 +108,6 @@ export async function LatestPosts({ posts }: { posts: Post[] }) {
                   />
                 ) : null}
               </div>
-              <p className="line-clamp-2 p-4 font-medium leading-snug">{post.title}</p>
             </Link>
           ))}
         </div>

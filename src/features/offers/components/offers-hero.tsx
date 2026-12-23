@@ -1,12 +1,13 @@
 import { useTranslations } from "next-intl";
-import { ShapeCluster } from "@/components/shapes";
+import type { OfferView } from "../data";
+import { OfferLogos } from "./offer-logos";
 
 /** Teklifler sayfasının başlığı; ölçüler etkinlikler sayfasının başlığıyla aynı. */
 export function OffersHero({
-  offerCount,
+  offers,
   categoryCount,
 }: {
-  offerCount: number;
+  offers: OfferView[];
   categoryCount: number;
 }) {
   const t = useTranslations("offers");
@@ -17,10 +18,10 @@ export function OffersHero({
         <h1 className="text-display">{t("title")}</h1>
         <p className="mt-5 max-w-2xl text-lg text-muted-foreground">{t("intro")}</p>
         <p className="mt-8 font-medium text-sm">
-          {t("summary", { offers: offerCount, categories: categoryCount })}
+          {t("summary", { offers: offers.length, categories: categoryCount })}
         </p>
       </div>
-      <ShapeCluster className="mx-auto w-56 max-md:order-first sm:w-64 md:w-full" />
+      <OfferLogos offers={offers} className="w-full max-md:hidden" />
     </header>
   );
 }

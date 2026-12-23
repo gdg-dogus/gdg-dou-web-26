@@ -3,7 +3,6 @@
     "title": "About",
     "description": "Learn about the GDG on Campus DOU community, its teams, events, and the experiences it offers students."
   },
-  "title": "About us",
   "statement": "We're students at Doğuş who <learn></learn> learn, <share></share> share and <build></build> build together.",
   "intro": "We are a technology community at Doğuş University that brings together students interested in Google technologies, software development, and building together.",
   "stats": {
@@ -13,36 +12,22 @@
     "crew": "Team members"
   },
   "who": {
-    "eyebrow": "Who are we?",
-    "title": "We're building a lasting learning culture on campus.",
-    "body": "GDG on Campus DOU helps students improve their technical skills through workshops, technology talks, study groups, and project teams. Our goal is to build a lasting learning culture on campus and connect students with the technology ecosystem.",
-    "cards": {
-      "learning": {
-        "title": "Learning and sharing",
-        "body": "We create and share knowledge together through workshops, presentations, and peer learning."
-      },
-      "community": {
-        "title": "Community and networking",
-        "body": "Our events bring students, alumni, and industry professionals together in the same room."
-      },
-      "projects": {
-        "title": "Project-focused teams",
-        "body": "We build throughout the semester with web, mobile, game, design, organization, and sponsorship teams."
-      }
-    }
+    "title": "Who we are",
+    "body": "We are a technology community run by students at Doğuş University. We write code together in workshops, bring speakers from the industry to campus, visit the offices of technology companies and release our own projects. Students from every department can join our events."
   },
   "work": {
-    "eyebrow": "What do we do?",
-    "title": "From events to team projects, we offer a hands-on, build-focused experience.",
+    "title": "What we do",
     "items": {
-      "events": "We organize events focused on artificial intelligence, web, mobile, cloud, and careers.",
-      "teams": "We work in organization, web, mobile, game, social media, and design teams.",
-      "resources": "We share student-focused resources, opportunities, and building experiences with the community."
+      "events": "Workshops, tech talks, summits and company visits.",
+      "team": "Organization, mobile, web, game and social media teams.",
+      "projects": "Games and apps our teams have built and released.",
+      "blog": "What our members write about Google technologies and software.",
+      "offers": "Free or discounted tools for students, and how to get them."
     }
   },
   "cta": {
-    "title": "Become part of the community",
-    "body": "Follow our events, meet the teams, and start building together at GDG on Campus DOU.",
+    "title": "Join us",
+    "body": "Come to an event and meet us, or see what the teams are up to.",
     "events": "View events",
     "team": "Meet the team"
   }

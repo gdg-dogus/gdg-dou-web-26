@@ -1,6 +1,5 @@
 import { Link } from "@/i18n/navigation";
-import type { Post } from "../data";
-import { InlineMarkdown } from "./markdown";
+import { type Post, plainExcerpt } from "../data";
 import { CategoryLabel, PostCover, PostMeta } from "./post-parts";
 
 /**
@@ -24,7 +23,7 @@ export function PostRow({ post, headingLevel = "h3" }: { post: Post; headingLeve
           </Link>
         </Heading>
         <p className="mt-2 line-clamp-2 max-w-2xl text-muted-foreground max-sm:hidden">
-          <InlineMarkdown>{post.excerpt}</InlineMarkdown>
+          {plainExcerpt(post)}
         </p>
         <PostMeta post={post} className="mt-3 lg:hidden" />
       </div>

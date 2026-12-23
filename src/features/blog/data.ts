@@ -79,9 +79,16 @@ export async function getPost(slug: string, locale: Locale) {
   return (await getPosts(locale)).find((p) => p.slug === slug);
 }
 
-/** Özetteki Markdown işaretlerini (**, *, `) atar; meta açıklaması gibi düz metin gereken yerler için. */
+/**
+ * Özetin düz metin hali; listeler ve meta açıklaması için. Kalın, italik, kod ve link işaretleri
+ * atılır, `API_KEY` gibi kelime içindeki karakterler kalır.
+ */
 export function plainExcerpt(post: Post) {
-  return post.excerpt.replace(/[*_`]/g, "");
+  return post.excerpt
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/(\*\*|__)(?=\S)(.+?)\1/g, "$2")
+    .replace(/(?<!\w)([*_])(?=\S)(.+?)\1(?!\w)/g, "$2");
 }
 
 /** Yazının altında önerilecek diğer yazılar: önce aynı kategoridekiler, sonra en yeniler. */

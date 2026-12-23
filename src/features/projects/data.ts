@@ -24,7 +24,6 @@ export type ProjectView = {
 export type TeamProjectsSection = {
   key: string;
   name: string;
-  description: string;
   projects: ProjectView[];
 };
 
@@ -59,35 +58,15 @@ export function toProjectView(p: ProjectItem, locale: Locale): ProjectView {
   };
 }
 
-/**
- * Projeler sayfasında gösterilen ekipler. Şimdilik yalnızca oyun ekibinin projesi var;
- * bir ekip proje eklediğinde satırının yorumunu kaldırın.
- */
-const VISIBLE_TEAM_KEYS: readonly string[] = [
-  // "lead",
-  // "org",
-  // "mobile",
-  // "web",
-  "game",
-  // "social",
-];
-
-/** Görünür ekipleri `teams.json` sırasıyla ve her ekibe ait projelerle döner. */
+/** Projesi olan ekipler, `teams.json` sırasıyla ve kendi projeleriyle. */
 export function getProjectSections(locale: Locale): TeamProjectsSection[] {
-  const teams = getTeams().filter((team) => VISIBLE_TEAM_KEYS.includes(team.key));
   const projects = getProjects().map((p) => toProjectView(p, locale));
 
-  const byTeam = new Map<string, ProjectView[]>();
-  for (const project of projects) {
-    const list = byTeam.get(project.teamKey) ?? [];
-    list.push(project);
-    byTeam.set(project.teamKey, list);
-  }
-
-  return teams.map((team) => ({
-    key: team.key,
-    name: localize(team.name, locale),
-    description: localize(team.description, locale),
-    projects: byTeam.get(team.key) ?? [],
-  }));
+  return getTeams()
+    .map((team) => ({
+      key: team.key,
+      name: localize(team.name, locale),
+      projects: projects.filter((p) => p.teamKey === team.key),
+    }))
+    .filter((section) => section.projects.length > 0);
 }

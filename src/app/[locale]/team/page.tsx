@@ -34,14 +34,14 @@ export default async function TeamPage({ params }: Props) {
       <PageHeader title={t("title")} intro={t("intro")} />
 
       <nav aria-label={t("nav")} className="pb-14">
-        <ul className="flex flex-wrap gap-2">
+        <ul className="flex gap-2 max-sm:-mx-4 max-sm:overflow-x-auto max-sm:px-4 max-sm:pb-2 sm:flex-wrap">
           {teams.map((team, index) => {
             const look = teamLook(index, team.key);
             return (
               <li key={team.key}>
                 <a
                   href={`#${team.key}`}
-                  className="group inline-flex items-center gap-2 rounded-full border bg-card py-1.5 pr-4 pl-1.5 font-medium text-sm transition-colors hover:bg-muted"
+                  className="group inline-flex items-center gap-2 whitespace-nowrap rounded-full border bg-card py-1.5 pr-4 pl-1.5 font-medium text-sm transition-colors hover:bg-muted"
                 >
                   <span className="relative block size-7 shrink-0">
                     <Shape
