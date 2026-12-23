@@ -1,3 +1,4 @@
+import { ExternalAnchor } from "@/components/external-anchor";
 import { Button } from "@/components/ui/button";
 
 /** Telefonda ekranın altına sabitlenen kayıt çubuğu; sayfa kaydırılsa da kayıt butonu görünür kalır. */
@@ -15,7 +16,7 @@ export function MobileRegisterBar({
       <div className="mx-auto flex max-w-6xl items-center gap-4">
         <p className="min-w-0 flex-1 truncate font-medium text-sm">{title}</p>
         <Button asChild>
-          <a href={url}>{label}</a>
+          <ExternalAnchor href={url}>{label}</ExternalAnchor>
         </Button>
       </div>
     </div>

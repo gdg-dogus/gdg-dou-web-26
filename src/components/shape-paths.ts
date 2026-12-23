@@ -22,7 +22,7 @@ export const shapePaths = {
   circle: "M50 0a50 50 0 1 1 0 100a50 50 0 1 1 0-100Z",
   square:
     "M28 0h44a28 28 0 0 1 28 28v44a28 28 0 0 1-28 28H28A28 28 0 0 1 0 72V28A28 28 0 0 1 28 0Z",
-  pill: "M25 22h50a28 28 0 0 1 0 56H25a28 28 0 0 1 0-56Z",
+  pill: "M28 22h44a28 28 0 0 1 0 56H28a28 28 0 0 1 0-56Z",
 } as const;
 
 export type ShapeKind = keyof typeof shapePaths;

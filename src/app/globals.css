@@ -20,6 +20,21 @@
   --g-yellow: #fbbc04;
   --g-green: #34a853;
 
+  /*
+   * Aynı renklerin yazıda okunan tonları (WCAG AA, en az 4,5:1). Ana renkler yazı için fazla açık;
+   * onları şekil, nokta ve dolgularda kullanın.
+   *   strong: iki temada da koyu. Üstüne beyaz yazı gelen zeminler (bg-g-blue-strong) ve
+   *           beyaz buton üstündeki yazı için.
+   *   ink:    yazı ve ikon rengi (text-g-blue-ink); koyu temada açılır.
+   */
+  --g-blue-strong: #1967d2;
+  --g-red-strong: #c5221f;
+  --g-green-strong: #137333;
+  --g-blue-ink: #1967d2;
+  --g-red-ink: #c5221f;
+  --g-yellow-ink: #945700;
+  --g-green-ink: #137333;
+
   --whatsapp: #25d366;
   --whatsapp-hover: #20bd5a;
   --whatsapp-foreground: #073b20;
@@ -32,7 +47,7 @@
   --footer: #eaf1fb;
   --popover: #ffffff;
   --popover-foreground: #202124;
-  --primary: #1a73e8;
+  --primary: #1967d2;
   --primary-foreground: #ffffff;
   --secondary: #e8f0fe;
   --secondary-foreground: #174ea6;
@@ -43,12 +58,17 @@
   --destructive: #d93025;
   --border: #dadce0;
   --input: #dadce0;
-  --ring: #1a73e8;
+  --ring: #1967d2;
 
   --radius: 1.25rem;
 }
 
 .dark {
+  --g-blue-ink: #8ab4f8;
+  --g-red-ink: #f28b82;
+  --g-yellow-ink: #fdd663;
+  --g-green-ink: #81c995;
+
   --background: #131314;
   --foreground: #e8eaed;
   --card: #1e1f20;
@@ -77,6 +97,13 @@
   --color-g-red: var(--g-red);
   --color-g-yellow: var(--g-yellow);
   --color-g-green: var(--g-green);
+  --color-g-blue-strong: var(--g-blue-strong);
+  --color-g-red-strong: var(--g-red-strong);
+  --color-g-green-strong: var(--g-green-strong);
+  --color-g-blue-ink: var(--g-blue-ink);
+  --color-g-red-ink: var(--g-red-ink);
+  --color-g-yellow-ink: var(--g-yellow-ink);
+  --color-g-green-ink: var(--g-green-ink);
   --color-whatsapp: var(--whatsapp);
   --color-whatsapp-hover: var(--whatsapp-hover);
   --color-whatsapp-foreground: var(--whatsapp-foreground);

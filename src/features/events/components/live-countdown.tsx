@@ -5,10 +5,10 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
 const units = [
-  { key: "days", ms: 86_400_000, tile: "bg-g-blue text-white" },
-  { key: "hours", ms: 3_600_000, tile: "bg-g-red text-white" },
+  { key: "days", ms: 86_400_000, tile: "bg-g-blue-strong text-white" },
+  { key: "hours", ms: 3_600_000, tile: "bg-g-red-strong text-white" },
   { key: "minutes", ms: 60_000, tile: "bg-g-yellow text-neutral-900" },
-  { key: "seconds", ms: 1000, tile: "bg-g-green text-white" },
+  { key: "seconds", ms: 1000, tile: "bg-g-green-strong text-white" },
 ] as const;
 
 /**
@@ -49,7 +49,7 @@ export function LiveCountdown({ start }: { start: string }) {
           >
             {left === null ? "--" : String(values[i]).padStart(2, "0")}
           </span>
-          <span className="mt-1 block text-xs opacity-90">{t(u.key)}</span>
+          <span className="mt-1 block text-xs">{t(u.key)}</span>
         </div>
       ))}
     </div>

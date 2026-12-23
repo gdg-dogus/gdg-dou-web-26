@@ -164,15 +164,17 @@ tasarlamadan önce ona bak.
   `text-muted-foreground`, `bg-card`, `border-border`, `bg-primary`, `text-primary` ve Google renkleri
   `g-blue`, `g-red`, `g-yellow`, `g-green` (`bg-`, `text-`, `fill-`, `border-` ve `bg-g-blue/10` gibi
   saydam tonlarıyla). Yeni renk ekleme.
-- Dolu Google renkli zemin üstünde yazı `text-white`, sarı zeminde `text-neutral-900` olur (beyaz
-  okunmaz). Bunun dışında `white`/`black`/`neutral` kullanma; koyu temada bozulur.
+- Google renklerinin ana tonları (`g-blue` vb.) yazı için fazla açıktır; şekil, nokta ve dolguda kullan.
+  Renkli yazı ve ikonlarda `text-g-*-ink`, üstüne beyaz yazı gelen zeminlerde `bg-g-*-strong` kullan.
+  Sarı zeminde yazı `text-neutral-900` olur (beyaz okunmaz). Bunun dışında
+  `white`/`black`/`neutral` kullanma; koyu temada bozulur.
 - Etkinlik kategorisi renkleri sadece `features/events/category.ts`'ten alınır.
 - Listede her öğeye sırayla farklı renk vermek için `accents` kullan (`@/components/accents`).
 
 **Sayfa düzeni**
 - Sayfanın üstünde **bir canlı alan** olur: Material şekilleri, renkli sayaçlar ya da renkli zeminli
   bir vitrin kartı. Altındaki içerik daha sakindir: liste satırları, net başlıklar, bol boşluk.
-- Vurgu kartları `rounded-3xl`/`rounded-4xl` ve `bg-g-*/10` zeminlidir. Dolu renkli (`bg-g-blue`)
+- Vurgu kartları `rounded-3xl`/`rounded-4xl` ve `bg-g-*/10` zeminlidir. Dolu renkli (`bg-g-blue-strong`)
   kart bir sayfada en fazla bir tane olur (ör. etkinliklerdeki "Duyuruları kaçırma").
 - Sıradan kartlar `rounded-3xl border bg-card`. Gölge sadece öne çıkan görsellerde (afiş gibi).
 - Şekiller için kendi SVG'ni çizme; `@/components/shapes` kullan: `Shape`, `SpinningShape`,

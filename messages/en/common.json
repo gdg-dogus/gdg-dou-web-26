@@ -57,10 +57,6 @@
     "info_session": "Info session",
     "design": "Design"
   },
-  "placeholder": {
-    "title": "This page is under construction",
-    "body": "The data is ready; the design and components come next. The list below is here to show the data loads correctly."
-  },
   "notFound": {
     "title": "Page not found",
     "body": "The page you are looking for may have moved or never existed.",

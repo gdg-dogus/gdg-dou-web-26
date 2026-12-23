@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { motion, useAnimationFrame, useMotionValue, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
@@ -25,21 +25,24 @@ const INTERVAL = 3500;
 /**
  * "Bugüne kadar yaptıklarımız": afişler 3B bir kapak akışında sırayla öne çıkar, yanında
  * bilgisi durur. Afişi olmayan etkinlikler altta isim olarak akar; böylece görsel tekrar etmez.
- * Üzerine gelince ya da odaklanınca akış durur. Hareket azaltma açıksa kendiliğinden ilerlemez.
+ * Üzerine gelince ya da odaklanınca akış geçici olarak, durdur düğmesiyle kalıcı olarak durur.
+ * Hareket azaltma açıksa kendiliğinden ilerlemez.
  */
 export function EventCoverflow({ posters, all }: { posters: FlowEvent[]; all: FlowEvent[] }) {
   const t = useTranslations("home.posters");
   const tc = useTranslations("common.categories");
   const reduce = useReducedMotion();
   const [current, setCurrent] = useState(0);
+  // `paused` fare ya da odak üzerindeyken geçici, `stopped` düğmeyle durdurulunca kalıcı.
   const [paused, setPaused] = useState(false);
+  const [stopped, setStopped] = useState(false);
   const count = posters.length;
 
   useEffect(() => {
-    if (reduce || paused || count < 2) return;
+    if (reduce || paused || stopped || count < 2) return;
     const timer = setInterval(() => setCurrent((c) => (c + 1) % count), INTERVAL);
     return () => clearInterval(timer);
-  }, [reduce, paused, count]);
+  }, [reduce, paused, stopped, count]);
 
   if (count === 0) return null;
   const go = (step: number) => setCurrent((c) => (c + step + count) % count);
@@ -151,6 +154,21 @@ export function EventCoverflow({ posters, all }: { posters: FlowEvent[]; all: Fl
             >
               <ChevronRight aria-hidden />
             </Button>
+            {/* Hareket azaltma açıkken zaten akmadığı için düğme gizli. */}
+            <Button
+              type="button"
+              size="icon"
+              variant="outline"
+              className="size-10 rounded-full motion-reduce:hidden"
+              aria-label={t(stopped ? "play" : "pause")}
+              onClick={() => {
+                setStopped(!stopped);
+                // Başlatınca fare hâlâ üzerinde olsa da hemen aksın.
+                if (stopped) setPaused(false);
+              }}
+            >
+              {stopped ? <Play aria-hidden /> : <Pause aria-hidden />}
+            </Button>
           </div>
 
           <div aria-hidden className="mt-8 flex gap-1.5">
@@ -167,13 +185,13 @@ export function EventCoverflow({ posters, all }: { posters: FlowEvent[]; all: Fl
         </div>
       </div>
 
-      <Ticker events={all} />
+      <Ticker events={all} stopped={stopped} />
     </div>
   );
 }
 
-/** Bütün etkinliklerin adları, renkli kategori noktasıyla sonsuz akar. Üzerine gelince durur. */
-function Ticker({ events }: { events: FlowEvent[] }) {
+/** Bütün etkinliklerin adları, renkli kategori noktasıyla sonsuz akar. Üzerine gelince ya da durdur düğmesiyle durur. */
+function Ticker({ events, stopped }: { events: FlowEvent[]; stopped: boolean }) {
   const reduce = useReducedMotion();
   const track = useRef<HTMLUListElement>(null);
   const x = useMotionValue(0);
@@ -185,7 +203,7 @@ function Ticker({ events }: { events: FlowEvent[] }) {
 
   useAnimationFrame((_, delta) => {
     if (reduce || !track.current) return;
-    speed.current += ((paused.current ? 0 : 1) - speed.current) * 0.06;
+    speed.current += ((paused.current || stopped ? 0 : 1) - speed.current) * 0.06;
     const half = track.current.scrollWidth / 2;
     let next = x.get() - speed.current * 40 * (delta / 1000);
     if (next <= -half) next += half;

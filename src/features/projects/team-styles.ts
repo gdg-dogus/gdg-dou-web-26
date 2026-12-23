@@ -19,30 +19,30 @@ export type TeamStyle = {
 
 const blueStyle: Omit<TeamStyle, "icon"> = {
   soft: "bg-g-blue/10",
-  text: "text-g-blue",
+  text: "text-g-blue-ink",
   hoverBorder: "hover:border-g-blue/50",
-  hoverPill: "hover:border-g-blue hover:text-g-blue",
+  hoverPill: "hover:border-g-blue hover:text-g-blue-ink",
 };
 
 const yellowStyle: Omit<TeamStyle, "icon"> = {
   soft: "bg-g-yellow/10",
-  text: "text-g-yellow",
+  text: "text-g-yellow-ink",
   hoverBorder: "hover:border-g-yellow/50",
-  hoverPill: "hover:border-g-yellow hover:text-g-yellow",
+  hoverPill: "hover:border-g-yellow hover:text-g-yellow-ink",
 };
 
 const greenStyle: Omit<TeamStyle, "icon"> = {
   soft: "bg-g-green/10",
-  text: "text-g-green",
+  text: "text-g-green-ink",
   hoverBorder: "hover:border-g-green/50",
-  hoverPill: "hover:border-g-green hover:text-g-green",
+  hoverPill: "hover:border-g-green hover:text-g-green-ink",
 };
 
 const redStyle: Omit<TeamStyle, "icon"> = {
   soft: "bg-g-red/10",
-  text: "text-g-red",
+  text: "text-g-red-ink",
   hoverBorder: "hover:border-g-red/50",
-  hoverPill: "hover:border-g-red hover:text-g-red",
+  hoverPill: "hover:border-g-red hover:text-g-red-ink",
 };
 
 const fallbackStyles = [blueStyle, redStyle, yellowStyle, greenStyle] as const;

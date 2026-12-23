@@ -1,5 +1,6 @@
 import { ExternalLink } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { ExternalAnchor } from "@/components/external-anchor";
 
 /**
  * "Doğuş Üniversitesi, Z-25" gibi adreslerden derslik kodunu (Z-25, B2-03) çıkarır.
@@ -30,13 +31,13 @@ export function EventMap({ query, label }: { query: string; label: string }) {
           className="size-full"
         />
       </div>
-      <a
+      <ExternalAnchor
         href={`https://www.google.com/maps/search/?api=1&query=${q}`}
         className="mt-3 inline-flex items-center gap-1.5 text-primary text-sm underline-offset-4 hover:underline"
       >
         {t("open")}
         <ExternalLink className="size-3.5" aria-hidden />
-      </a>
+      </ExternalAnchor>
     </div>
   );
 }

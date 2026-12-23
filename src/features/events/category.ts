@@ -10,7 +10,10 @@ export const categoryStyles: Record<
   {
     fill: string;
     ring: string;
+    /** Yazı ve ikon rengi */
     text: string;
+    /** Afişin arkasındaki süs şeklinin rengi; yazıda kullanmayın, kontrastı düşük */
+    decor: string;
     soft: string;
     /** `Shape` dolgusu */
     shape: string;
@@ -22,7 +25,8 @@ export const categoryStyles: Record<
   summit: {
     fill: "bg-g-blue",
     ring: "border-g-blue",
-    text: "text-g-blue",
+    text: "text-g-blue-ink",
+    decor: "text-g-blue",
     soft: "bg-g-blue/10",
     shape: "fill-g-blue",
     on: "text-white",
@@ -31,7 +35,8 @@ export const categoryStyles: Record<
   tech_talk: {
     fill: "bg-g-red",
     ring: "border-g-red",
-    text: "text-g-red",
+    text: "text-g-red-ink",
+    decor: "text-g-red",
     soft: "bg-g-red/10",
     shape: "fill-g-red",
     on: "text-white",
@@ -40,7 +45,8 @@ export const categoryStyles: Record<
   workshop: {
     fill: "bg-g-green",
     ring: "border-g-green",
-    text: "text-g-green",
+    text: "text-g-green-ink",
+    decor: "text-g-green",
     soft: "bg-g-green/10",
     shape: "fill-g-green",
     on: "text-white",
@@ -49,7 +55,8 @@ export const categoryStyles: Record<
   trip: {
     fill: "bg-g-yellow",
     ring: "border-g-yellow",
-    text: "text-g-yellow",
+    text: "text-g-yellow-ink",
+    decor: "text-g-yellow",
     soft: "bg-g-yellow/10",
     shape: "fill-g-yellow",
     on: "text-neutral-900",
@@ -59,6 +66,7 @@ export const categoryStyles: Record<
     fill: "bg-muted-foreground",
     ring: "border-muted-foreground",
     text: "text-muted-foreground",
+    decor: "text-muted-foreground",
     soft: "bg-muted",
     shape: "fill-muted-foreground",
     on: "text-background",
@@ -67,7 +75,8 @@ export const categoryStyles: Record<
   design: {
     fill: "bg-g-green",
     ring: "border-g-green",
-    text: "text-g-green",
+    text: "text-g-green-ink",
+    decor: "text-g-green",
     soft: "bg-g-green/10",
     shape: "fill-g-green",
     on: "text-white",

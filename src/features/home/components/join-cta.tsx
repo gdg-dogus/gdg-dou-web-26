@@ -3,6 +3,7 @@
 import { useInView, useReducedMotion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
+import { ExternalAnchor } from "@/components/external-anchor";
 import { Shape, type ShapeKind } from "@/components/shapes";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
@@ -94,7 +95,7 @@ export function JoinCta() {
     <section
       ref={card}
       aria-labelledby="join-title"
-      className="relative isolate mt-32 min-h-[28rem] overflow-hidden rounded-4xl bg-g-blue px-6 pt-12 pb-44 text-white sm:px-12 sm:py-16"
+      className="relative isolate mt-32 min-h-[28rem] overflow-hidden rounded-4xl bg-g-blue-strong px-6 pt-12 pb-44 text-white sm:px-12 sm:py-16"
     >
       {pieces.map((p, i) => (
         <div
@@ -114,10 +115,10 @@ export function JoinCta() {
       <h2 id="join-title" className="max-w-lg text-headline">
         {t("title")}
       </h2>
-      <p className="mt-4 max-w-md text-white/85">{t("body")}</p>
+      <p className="mt-4 max-w-md text-white/90">{t("body")}</p>
       <div className="mt-8 flex flex-wrap gap-3">
-        <Button asChild size="lg" className="bg-white text-g-blue hover:bg-white/90">
-          <a href={siteConfig.socials.whatsapp}>{t("whatsapp")}</a>
+        <Button asChild size="lg" className="bg-white text-g-blue-strong hover:bg-white/90">
+          <ExternalAnchor href={siteConfig.socials.whatsapp}>{t("whatsapp")}</ExternalAnchor>
         </Button>
         <Button
           asChild
@@ -125,7 +126,7 @@ export function JoinCta() {
           variant="outline"
           className="border-white/60 bg-transparent text-white hover:bg-white/10 hover:text-white dark:border-white/60 dark:bg-transparent dark:hover:bg-white/10"
         >
-          <a href={siteConfig.socials.instagram}>{t("instagram")}</a>
+          <ExternalAnchor href={siteConfig.socials.instagram}>{t("instagram")}</ExternalAnchor>
         </Button>
       </div>
     </section>
