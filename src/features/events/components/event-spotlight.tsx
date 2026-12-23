@@ -10,6 +10,7 @@ import { asset, cn } from "@/lib/utils";
 import { categoryStyles } from "../category";
 import { type EventView, eventStart } from "../data";
 import { CategoryIcon } from "./category-label";
+import { EventPoster } from "./event-poster";
 import { LiveCountdown } from "./live-countdown";
 
 /** Etkinlikler sayfasının vitrini: sıradaki etkinlik canlı geri sayımla, yoksa en son etkinlik. */
@@ -38,15 +39,15 @@ export function EventSpotlight({ event }: { event: EventView }) {
       />
 
       <div className="grid gap-10 md:grid-cols-[minmax(0,19rem)_1fr] md:items-center lg:gap-16">
-        {event.image ? (
-          <div className="relative mx-auto w-full max-w-72 md:max-w-none">
-            <SpinningShape
-              kind="cookie"
-              duration={40}
-              className={cn("absolute -inset-6 -z-10", style.decor)}
-            />
-            <TiltCard>
-              <div className="relative aspect-4/5 -rotate-3 overflow-hidden rounded-3xl shadow-2xl ring-4 ring-background transition-transform duration-500 hover:rotate-0">
+        <div className="relative mx-auto w-full max-w-72 md:max-w-none">
+          <SpinningShape
+            kind="cookie"
+            duration={40}
+            className={cn("absolute -inset-6 -z-10", style.decor)}
+          />
+          <TiltCard>
+            <div className="relative aspect-4/5 -rotate-3 overflow-hidden rounded-3xl shadow-2xl ring-4 ring-background transition-transform duration-500 hover:rotate-0">
+              {event.image ? (
                 <Image
                   src={asset(event.image)}
                   alt=""
@@ -55,10 +56,12 @@ export function EventSpotlight({ event }: { event: EventView }) {
                   sizes="(min-width: 768px) 19rem, 18rem"
                   className="object-cover"
                 />
-              </div>
-            </TiltCard>
-          </div>
-        ) : null}
+              ) : (
+                <EventPoster event={event} />
+              )}
+            </div>
+          </TiltCard>
+        </div>
 
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">

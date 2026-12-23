@@ -134,7 +134,7 @@ collections:
           - { name: speaker, label: Konuşmacı, widget: string, required: false }
       - name: image
         label: Afiş
-        hint: "4:5 oranında (ör. 1080×1350) WebP veya JPG"
+        hint: "4:5 oranında (ör. 1080×1350) WebP veya JPG. Boş bırakılırsa site kendi afişini çizer."
         widget: image
         required: false
       - name: gallery

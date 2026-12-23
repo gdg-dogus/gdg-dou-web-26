@@ -39,6 +39,15 @@
   --whatsapp-hover: #20bd5a;
   --whatsapp-foreground: #073b20;
 
+  /* Afişi olmayan etkinliklere çizilen afişler (features/events/poster.ts); iki temada da aynı */
+  --poster-blue: #1a73e8;
+  --poster-blue-soft: #d2e3fc;
+  --poster-red: #d93025;
+  --poster-red-soft: #fad2cf;
+  --poster-green-soft: #ceead6;
+  --poster-green-deep: #137333;
+  --poster-paper: #e8f0fe;
+
   --background: #f8f9fa;
   --foreground: #202124;
   --card: #ffffff;
@@ -107,6 +116,13 @@
   --color-whatsapp: var(--whatsapp);
   --color-whatsapp-hover: var(--whatsapp-hover);
   --color-whatsapp-foreground: var(--whatsapp-foreground);
+  --color-poster-blue: var(--poster-blue);
+  --color-poster-blue-soft: var(--poster-blue-soft);
+  --color-poster-red: var(--poster-red);
+  --color-poster-red-soft: var(--poster-red-soft);
+  --color-poster-green-soft: var(--poster-green-soft);
+  --color-poster-green-deep: var(--poster-green-deep);
+  --color-poster-paper: var(--poster-paper);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);

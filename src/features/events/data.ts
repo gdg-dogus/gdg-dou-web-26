@@ -37,6 +37,14 @@ export function eventEnd(e: Pick<EventData, "date" | "startTime" | "endTime">) {
   return new Date(`${e.date}T${e.endTime ?? e.startTime}:00+03:00`);
 }
 
+/**
+ * gdg.community.dev'in afişi yüklenmemiş etkinliklere koyduğu ortak görsel. Afiş sayılmaz;
+ * yerine etkinliğe özel bir afiş çizilir (`EventPoster`).
+ */
+function ownPoster(image?: string) {
+  return image?.includes("GDG_Bevy_DefaultEventThumbnail") ? undefined : image;
+}
+
 // API her sayfa için yeniden çağrılmasın diye sadece onun sonucu saklanır.
 // content/events her seferinde okunur; böylece `pnpm dev` açıkken eklenen dosya hemen görünür.
 let remoteCache: ReturnType<typeof fetchCommunityEvents> | undefined;
@@ -44,7 +52,7 @@ let remoteCache: ReturnType<typeof fetchCommunityEvents> | undefined;
 /**
  * Tüm etkinlikler: content/events + gdg.community.dev.
  * Aynı gdgId'ye sahip yerel dosya varsa yerel bilgiler önceliklidir;
- * API sadece eksik kayıt linkini ve görseli tamamlar.
+ * API sadece eksik kayıt linkini ve görseli tamamlar. `image` boşsa sayfalar `EventPoster` çizer.
  * Durum (yaklaşan/geçmiş) build anına göre hesaplanır; site her gün yeniden build edilir.
  */
 export async function getEvents(): Promise<EventItem[]> {
@@ -59,14 +67,18 @@ export async function getEvents(): Promise<EventItem[]> {
       const r = e.gdgId ? remoteById.get(e.gdgId) : undefined;
       return {
         ...e,
-        image: e.image ?? r?.event.image,
+        image: ownPoster(e.image) ?? ownPoster(r?.event.image),
         registration: e.registration ?? r?.event.registration,
         communityUrl: r?.communityUrl,
       };
     }),
     ...remote
       .filter((r) => !localIds.has(r.event.gdgId))
-      .map((r) => ({ ...r.event, communityUrl: r.communityUrl })),
+      .map((r) => ({
+        ...r.event,
+        image: ownPoster(r.event.image),
+        communityUrl: r.communityUrl,
+      })),
   ];
 
   const slugs = new Set<string>();
