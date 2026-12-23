@@ -1,7 +1,7 @@
 {
   "slug": "gdg-78059",
   "gdgId": "78059",
-  "category": "tech_talk",
+  "category": "workshop",
   "date": "2024-11-14",
   "startTime": "13:00",
   "endTime": "15:00",
@@ -9,13 +9,16 @@
     "tr": "Study With Us"
   },
   "summary": {
-    "tr": "Sizlerle tanışma fırsatı yakalayacağımız ve beraber vizelere çalışacağımız Study With Us etkinliğimize davetlisiniz! ✨"
+    "tr": "Sizlerle tanışma fırsatı yakalayacağımız ve beraber vizelere çalışacağımız Study With Us etkinliğimize davetlisiniz! ✨",
+    "en": "Join us at Study With Us, where we get to know each other and study for midterms together! ✨"
   },
   "description": {
-    "tr": "Sizlerle tanışma fırsatı yakalayacağımız ve beraber vizelere çalışacağımız Study With Us etkinliğimize davetlisiniz! ✨"
+    "tr": "Sizlerle tanışma fırsatı yakalayacağımız ve beraber vizelere çalışacağımız Study With Us etkinliğimize davetlisiniz! ✨",
+    "en": "Join us at Study With Us, where we get to know each other and study for midterms together! ✨"
   },
   "location": {
-    "tr": "Doğuş Üniversitesi, 265 Nato Yolu Caddesi, Ümraniye"
+    "tr": "Doğuş Üniversitesi, 265 Nato Yolu Caddesi, Ümraniye",
+    "en": "Doğuş University, 265 Nato Yolu Caddesi, Ümraniye"
   },
   "speakers": [],
   "agenda": [],

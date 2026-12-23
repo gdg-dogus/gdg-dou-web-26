@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "tsx scripts/clear-fetch-cache.ts && next build",
     "preview": "pnpm dlx serve@latest out",
     "lint": "biome check .",
     "format": "biome check --write .",

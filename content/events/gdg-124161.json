@@ -1,18 +1,21 @@
 {
   "slug": "gdg-124161",
   "gdgId": "124161",
-  "category": "tech_talk",
+  "category": "trip",
   "date": "2026-05-14",
   "startTime": "10:00",
   "endTime": "16:30",
   "title": {
-    "tr": "İstanbul Teknopark Kariyer Fuarı"
+    "tr": "İstanbul Teknopark Kariyer Fuarı",
+    "en": "İstanbul Teknopark Career Fair"
   },
   "summary": {
-    "tr": "Join us for an exciting trip to the İstanbul Teknopark Career Fair! Discover cutting-edge technologies and network with ..."
+    "tr": "İstanbul Teknopark Kariyer Fuarı'na birlikte gidiyor, teknoloji şirketleriyle tanışıp kariyer fırsatlarını keşfediyoruz.",
+    "en": "A group trip to the İstanbul Teknopark Career Fair to meet technology companies and explore career opportunities."
   },
   "description": {
-    "tr": "Join us for an exciting trip to the İstanbul Teknopark Career Fair! Discover cutting-edge technologies and network with industry leaders as we explore a plethora of career opportunities in the tech world. This is a fantastic chance to see innovation in action and connect with potential future employers and collaborators. Don’t miss out on this opportunity to gain insights into the tech industry and advance your career. Sign up now to reserve your spot and be a part of this insightful journey!"
+    "tr": "İstanbul Teknopark Kariyer Fuarı'na birlikte gidiyoruz! Son teknolojileri keşfet, sektörün önde gelen isimleriyle tanış ve teknoloji dünyasındaki kariyer fırsatlarını incele. Yenilikleri yerinde görmek, gelecekteki olası işverenlerin ve çalışma arkadaşlarınla bağlantı kurmak için güzel bir fırsat. Teknoloji sektörünü yakından tanımak ve kariyerinde bir adım atmak istiyorsan hemen kaydol ve yerini ayırt!",
+    "en": "Join us for an exciting trip to the İstanbul Teknopark Career Fair! Discover cutting-edge technologies and network with industry leaders as we explore a plethora of career opportunities in the tech world. This is a fantastic chance to see innovation in action and connect with potential future employers and collaborators. Don’t miss out on this opportunity to gain insights into the tech industry and advance your career. Sign up now to reserve your spot and be a part of this insightful journey!"
   },
   "location": {
     "tr": "Teknopark İstanbul A.Ş., No:1 Teknopark Bulvarı, Pendik"

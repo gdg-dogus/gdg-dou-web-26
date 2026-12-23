@@ -1,7 +1,7 @@
 {
   "slug": "gdg-123409",
   "gdgId": "123409",
-  "category": "tech_talk",
+  "category": "summit",
   "date": "2026-05-12",
   "startTime": "13:00",
   "endTime": "16:00",
@@ -9,13 +9,16 @@
     "tr": "Leader's Summit'26"
   },
   "summary": {
-    "tr": "Join us for the Leader's Summit'26, a remarkable gathering where visionaries and thought leaders come together to shape ..."
+    "tr": "Barış Usta, Barış Refik Aykent ve Ahmet Karadağ'ın deneyimlerini paylaştığı liderlik zirvesi.",
+    "en": "A leadership summit where Barış Usta, Barış Refik Aykent and Ahmet Karadağ share their insights."
   },
   "description": {
-    "tr": "Join us for the Leader's Summit'26, a remarkable gathering where visionaries and thought leaders come together to shape the future. This event features three prominent speakers: Barış Usta, Barış Refik Aykent, and Ahmet Karadağ. These trailblazers will share their insights and innovations that can redefine sectors and communities. Don't miss this incredible opportunity to engage, learn, and network with industry frontrunners. Secure your spot now and be a part of this transformative conversation to drive new ideas and growth!"
+    "tr": "Vizyoner isimleri ve fikir önderlerini geleceği konuşmak üzere bir araya getiren Leader's Summit'26'ya davetlisin. Etkinliğin üç konuşmacısı var: Barış Usta, Barış Refik Aykent ve Ahmet Karadağ. Konuşmacılar, sektörleri ve toplulukları dönüştürebilecek deneyimlerini ve yeniliklerini paylaşacak. Sektörün öncü isimleriyle tanışma, öğrenme ve bağlantı kurma fırsatını kaçırma. Yerini şimdiden ayırt!",
+    "en": "Join us for the Leader's Summit'26, a remarkable gathering where visionaries and thought leaders come together to shape the future. This event features three prominent speakers: Barış Usta, Barış Refik Aykent, and Ahmet Karadağ. These trailblazers will share their insights and innovations that can redefine sectors and communities. Don't miss this incredible opportunity to engage, learn, and network with industry frontrunners. Secure your spot now and be a part of this transformative conversation to drive new ideas and growth!"
   },
   "location": {
-    "tr": "Doğuş Üniversitesi, 265 Nato Yolu Caddesi, Ümraniye"
+    "tr": "Doğuş Üniversitesi, 265 Nato Yolu Caddesi, Ümraniye",
+    "en": "Doğuş University, 265 Nato Yolu Caddesi, Ümraniye"
   },
   "speakers": [],
   "agenda": [],

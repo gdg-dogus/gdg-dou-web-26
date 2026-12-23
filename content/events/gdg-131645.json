@@ -1,21 +1,25 @@
 {
   "slug": "gdg-131645",
   "gdgId": "131645",
-  "category": "tech_talk",
+  "category": "info_session",
   "date": "2026-09-22",
   "startTime": "09:00",
   "endTime": "16:00",
   "title": {
-    "tr": "GDG On Campus Doğuş Kulüp Tanıtım Günleri | Google Developer Groups"
+    "tr": "GDG on Campus Doğuş Kulüp Tanıtım Günleri",
+    "en": "GDG on Campus Doğuş Club Fair"
   },
   "summary": {
-    "tr": "Join the Google Developer Groups event to learn about our club's activities, teams, and upcoming events. Ideal for students eager to advance in technology and collaborate. Meet like-minded peers at Doğuş University Dudullu Campus on September 22, 2026, starting at 9:00 AM."
+    "tr": "Kulübümüzün çalışma alanlarını, ekiplerini ve yıl boyunca yapacağımız etkinlikleri tanıtım standımızda öğren.",
+    "en": "Learn about our club's activities, teams and upcoming events at our stand. Ideal for students who want to grow in technology and build things together."
   },
   "description": {
-    "tr": "Google Developer Groups (GDG) kulübümüzü yakından tanımak ve topluluğumuza katılmak isteyen tüm öğrencileri Kulüp Tanıtım Günleri’ne bekliyoruz! Etkinlik boyunca kulübümüzün çalışma alanları, ekiplerimiz ve yıl boyunca gerçekleştireceğimiz etkinlikler hakkında bilgi edinebilir; teknoloji alanında kendini geliştirmek ve birlikte üretmek isteyen öğrencilerle tanışabilirsiniz. 📍 Yer: Doğuş Üniversitesi Dudullu Kampusu 📅 Tarih: 22/09/2026 ⏰ Saat: 09:00"
+    "tr": "Google Developer Groups (GDG) kulübümüzü yakından tanımak ve topluluğumuza katılmak isteyen tüm öğrencileri Kulüp Tanıtım Günleri’ne bekliyoruz! Etkinlik boyunca kulübümüzün çalışma alanları, ekiplerimiz ve yıl boyunca gerçekleştireceğimiz etkinlikler hakkında bilgi edinebilir; teknoloji alanında kendini geliştirmek ve birlikte üretmek isteyen öğrencilerle tanışabilirsiniz. 📍 Yer: Doğuş Üniversitesi Dudullu Kampüsü 📅 Tarih: 22/09/2026 ⏰ Saat: 09:00",
+    "en": "We invite every student who wants to get to know our Google Developer Groups (GDG) club and join our community to the club fair! You can learn about what we do, our teams and the events we have planned for the year, and meet students who want to improve their technology skills and build things together. 📍 Venue: Doğuş University Dudullu Campus 📅 Date: 22 September 2026 ⏰ Time: 09:00"
   },
   "location": {
-    "tr": "Doğuş Üniversitesi, 265 Nato Yolu Caddesi, Ümraniye"
+    "tr": "Doğuş Üniversitesi, 265 Nato Yolu Caddesi, Ümraniye",
+    "en": "Doğuş University, 265 Nato Yolu Caddesi, Ümraniye"
   },
   "image": "/images/events/tanitim_gunu.webp",
   "registration": {

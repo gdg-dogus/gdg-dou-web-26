@@ -1,21 +1,25 @@
 {
   "slug": "gdg-118229",
   "gdgId": "118229",
-  "category": "tech_talk",
+  "category": "info_session",
   "date": "2026-03-10",
   "startTime": "10:00",
   "endTime": "12:00",
   "title": {
-    "tr": "Kulüp Tanıtım Günleri: GDG on Campus Dogus"
+    "tr": "Kulüp Tanıtım Günleri: GDG on Campus Doğuş",
+    "en": "Club Fair: GDG on Campus Doğuş"
   },
   "summary": {
-    "tr": "10 Mart Salı günü, Doğuş Üniversitesi GDG on Campus'un tanıtım standına davetlisiniz! Kulüp Tanıtım Günleri kapsamında a..."
+    "tr": "10 Mart Salı günü Kulüp Tanıtım Günleri'nde açacağımız standa davetlisin: tanışalım, topluluğumuzun sunduğu imkanları anlatalım.",
+    "en": "Visit our stand at the club fair on Tuesday, 10 March: let's meet and talk about what our community has to offer."
   },
   "description": {
-    "tr": "10 Mart Salı günü, Doğuş Üniversitesi GDG on Campus'un tanıtım standına davetlisiniz! Kulüp Tanıtım Günleri kapsamında açacağımız standımızda sizlerle tanışmayı ve topluluğumuzun sunduğu imkanları paylaşmayı heyecanla bekliyoruz. Google Developer Group'un bir parçası olarak, teknoloji ve yazılım geliştirme konularında bilgi alışverişinde bulunmak ve yeni bağlantılar kurmak için mükemmel bir fırsat! Standımızı ziyaret ederek GDG ailemize katılabilir ve sizi bekleyen birçok etkinlik ve projeden haberdar olabilirsiniz. Unutmayın, bu topluluğun bir parçası olmak demek sürekli öğrenmek, gelişmek ve çevrenize değer katmak demektir! Buluşmak üzere, heyecanla bekliyoruz! #GDGoCDoğuşÜniversitesi #TeknolojideGelecekSizsiniz"
+    "tr": "10 Mart Salı günü, Doğuş Üniversitesi GDG on Campus'un tanıtım standına davetlisiniz! Kulüp Tanıtım Günleri kapsamında açacağımız standımızda sizlerle tanışmayı ve topluluğumuzun sunduğu imkanları paylaşmayı heyecanla bekliyoruz. Google Developer Group'un bir parçası olarak, teknoloji ve yazılım geliştirme konularında bilgi alışverişinde bulunmak ve yeni bağlantılar kurmak için mükemmel bir fırsat! Standımızı ziyaret ederek GDG ailemize katılabilir ve sizi bekleyen birçok etkinlik ve projeden haberdar olabilirsiniz. Unutmayın, bu topluluğun bir parçası olmak demek sürekli öğrenmek, gelişmek ve çevrenize değer katmak demektir! Buluşmak üzere, heyecanla bekliyoruz! #GDGoCDoğuşÜniversitesi #TeknolojideGelecekSizsiniz",
+    "en": "You are invited to the GDG on Campus stand at Doğuş University on Tuesday, 10 March! We look forward to meeting you at the club fair and sharing the opportunities our community offers. As part of Google Developer Groups, it is a great chance to exchange ideas on technology and software development and to make new connections. Visit our stand to join the GDG family and hear about the many events and projects ahead. Being part of this community means continuously learning, growing and adding value to those around you. See you there! #GDGoCDoğuşÜniversitesi #TeknolojideGelecekSizsiniz"
   },
   "location": {
-    "tr": "Doğuş Üniversitesi, 265 Nato Yolu Caddesi, Ümraniye"
+    "tr": "Doğuş Üniversitesi, 265 Nato Yolu Caddesi, Ümraniye",
+    "en": "Doğuş University, 265 Nato Yolu Caddesi, Ümraniye"
   },
   "speakers": [],
   "agenda": [],

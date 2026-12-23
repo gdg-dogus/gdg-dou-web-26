@@ -1,21 +1,25 @@
 {
   "slug": "gdg-103727",
   "gdgId": "103727",
-  "category": "tech_talk",
+  "category": "info_session",
   "date": "2025-10-07",
   "startTime": "10:00",
   "endTime": "16:00",
   "title": {
-    "tr": "Kulüp Tanıtım Günleri"
+    "tr": "Kulüp Tanıtım Günleri",
+    "en": "Club Fair"
   },
   "summary": {
-    "tr": "🎉 Katılımın ve etkileşimin doruk noktasına ulaşacağı \"GDG on Campus Doğuş: Kulüp Tanıtım Standı\" etkinliğimize davetlisi..."
+    "tr": "Kulüp tanıtım günlerinde standımıza uğra, ekibimizle tanış ve GDG on Campus'ün sunduğu olanakları öğren.",
+    "en": "Stop by our stand at the club fair, meet the team and find out what GDG on Campus has to offer."
   },
   "description": {
-    "tr": "🎉 Katılımın ve etkileşimin doruk noktasına ulaşacağı \"GDG on Campus Doğuş: Kulüp Tanıtım Standı\" etkinliğimize davetlisiniz! 🌟 Doğuş Üniversitesi'nin en heyecan verici etkinliği olan kulüp tanıtım günlerinde yer alacak olan standımızda, teknoloji tutkunlarıyla tanışma ve GDG on Campus 'ün sunduğu olanaklar hakkında bilgi edinme fırsatını kaçırmayın. İnovasyon ve yaratıcılık dolu bir dünya sizi bekliyor. Gelin, birlikte büyüyelim ve teknoloji dünyasında yeni ufuklara yelken açalım! 🚀 📍 Mekan: Doğuş Üniversitesi Kampüsü 📅 Tarih: 7.10.2025 ⏰ Saat: 10:00 Unutmayın, teknolojiye dair sorularınızı ve projelerinizi bizimle paylaşabileceğiniz bu etkinlikte, takımımızla tanışma fırsatını kaçırmayın. Bize katılın, geleceği birlikte şekillendirelim! 💡✨ Sizi standımızda görmek için sabırsızlanıyoruz!"
+    "tr": "🎉 Katılımın ve etkileşimin doruk noktasına ulaşacağı \"GDG on Campus Doğuş: Kulüp Tanıtım Standı\" etkinliğimize davetlisiniz! 🌟 Doğuş Üniversitesi'nin en heyecan verici etkinliği olan kulüp tanıtım günlerinde yer alacak olan standımızda, teknoloji tutkunlarıyla tanışma ve GDG on Campus 'ün sunduğu olanaklar hakkında bilgi edinme fırsatını kaçırmayın. İnovasyon ve yaratıcılık dolu bir dünya sizi bekliyor. Gelin, birlikte büyüyelim ve teknoloji dünyasında yeni ufuklara yelken açalım! 🚀 📍 Mekan: Doğuş Üniversitesi Kampüsü 📅 Tarih: 7.10.2025 ⏰ Saat: 10:00 Unutmayın, teknolojiye dair sorularınızı ve projelerinizi bizimle paylaşabileceğiniz bu etkinlikte, takımımızla tanışma fırsatını kaçırmayın. Bize katılın, geleceği birlikte şekillendirelim! 💡✨ Sizi standımızda görmek için sabırsızlanıyoruz!",
+    "en": "🎉 You are invited to our \"GDG on Campus Doğuş: Club Fair Stand\"! 🌟 Visit us during the club fair, one of the liveliest events at Doğuş University, to meet fellow technology enthusiasts and learn about the opportunities GDG on Campus offers. A world full of innovation and creativity awaits. Let's grow together and explore new horizons in technology! 🚀 📍 Venue: Doğuş University Campus 📅 Date: 7 October 2025 ⏰ Time: 10:00 It is also a chance to meet our team and share your questions and projects. Join us and let's shape the future together! 💡✨ We can't wait to see you at our stand!"
   },
   "location": {
-    "tr": "Doğuş Üniversitesi, 265 Nato Yolu Caddesi, Ümraniye"
+    "tr": "Doğuş Üniversitesi, 265 Nato Yolu Caddesi, Ümraniye",
+    "en": "Doğuş University, 265 Nato Yolu Caddesi, Ümraniye"
   },
   "speakers": [],
   "agenda": [],

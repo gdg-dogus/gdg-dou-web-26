@@ -21,7 +21,6 @@ const apiEventSchema = z.looseObject({
   end_date: nullableString,
   description: nullableString,
   description_short: nullableString,
-  event_type_title: nullableString,
   cropped_picture_url: nullableString,
   cropped_banner_url: nullableString,
   url: nullableString,
@@ -86,20 +85,35 @@ function istanbulParts(iso: string) {
   };
 }
 
-function mapCategory(e: ApiEvent): EventCategory {
-  const title = e.title.toLocaleLowerCase("tr-TR");
-  if (/gezi|trip|tour/.test(title)) return "trip";
-  const type = (e.event_type_title ?? "").toLowerCase();
-  if (type.includes("conference")) return "summit";
-  if (type.includes("workshop") || type.includes("study")) return "workshop";
-  if (type.includes("info")) return "info_session";
-  return "tech_talk";
+/** Başlıktaki anahtar kelimeden kategoriye; sıra önemli, ilk uyan kural geçerli. */
+const categoryRules: [RegExp, EventCategory][] = [
+  [/gezi|ziyaret|fuarı|\b(trip|tour|visit|career fair)\b/, "trip"],
+  [/zirve|konferans|\b(summit|conference)\b/, "summit"],
+  [/tanıtım|tanışma|\binfo session\b/, "info_session"],
+  [/atölye|\b(workshop|bootcamp|study|bit ?to ?byte)\b/, "workshop"],
+];
+
+/**
+ * API'nin `event_type_title` alanı etkinlik türünü değil kayıt biçimini ("Free registration")
+ * döndürdüğü için kategori başlıktan bulunur. Hiçbiri uymazsa "tech_talk".
+ */
+function mapCategory(rawTitle: string): EventCategory {
+  // Türkçe ve İngilizce küçük harfe çevirme "I" harfinde ayrılır (ı / i); ikisi de denenir.
+  const titles = [rawTitle.toLocaleLowerCase("tr-TR"), rawTitle.toLowerCase()];
+  const rule = categoryRules.find(([pattern]) => titles.some((title) => pattern.test(title)));
+  return rule?.[1] ?? "tech_talk";
+}
+
+/** API başlıklarının sonuna bazen eklenen " | Google Developer Groups" kısmını atar. */
+function cleanTitle(title: string) {
+  return title.replace(/\s*\|\s*Google Developer Groups\s*$/i, "").trim() || title;
 }
 
 function normalize(e: ApiEvent): CommunityEvent {
+  const title = cleanTitle(e.title);
   const start = istanbulParts(e.start_date);
   const end = e.end_date ? istanbulParts(e.end_date) : undefined;
-  const description = toPlainText(e.description) || toPlainText(e.description_short) || e.title;
+  const description = toPlainText(e.description) || toPlainText(e.description_short) || title;
   const summary = toPlainText(e.description_short) || description;
   const location =
     [e.venue_name, e.venue_address, e.venue_city].map(toPlainText).filter(Boolean).join(", ") ||
@@ -112,11 +126,11 @@ function normalize(e: ApiEvent): CommunityEvent {
     event: {
       slug: `gdg-${e.id}`,
       gdgId: String(e.id),
-      category: mapCategory(e),
+      category: mapCategory(title),
       date: start.date,
       startTime: start.time,
       endTime: end && end.date === start.date ? end.time : undefined,
-      title: { tr: e.title },
+      title: { tr: title },
       summary: { tr: summary },
       description: { tr: description },
       location: { tr: location },
