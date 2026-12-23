@@ -61,7 +61,7 @@ export default async function EventPage({ params }: Props) {
 
       <Link
         href="/events"
-        className="group inline-flex items-center gap-2 text-muted-foreground text-sm hover:text-foreground"
+        className="group -my-3 inline-flex items-center gap-2 py-3 text-muted-foreground text-sm hover:text-foreground"
       >
         <ArrowLeft
           className="size-4 transition-transform group-hover:-translate-x-0.5"

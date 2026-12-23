@@ -58,7 +58,7 @@ export function EventBrowser({ events }: { events: EventView[] }) {
             setCategory(null);
           }}
         >
-          <TabsList>
+          <TabsList className="max-sm:h-11!">
             <TabsTrigger value="upcoming">
               {t("tabs.upcoming")}{" "}
               <span className="text-muted-foreground tabular-nums">{upcoming.length}</span>

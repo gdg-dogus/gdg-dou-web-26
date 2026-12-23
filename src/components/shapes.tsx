@@ -34,16 +34,13 @@ export function SpinningShape({
   duration?: number;
 }) {
   return (
-    <MotionConfig reducedMotion="user">
-      <motion.div
-        aria-hidden
-        className={className}
-        animate={{ rotate: 360 }}
-        transition={{ duration, ease: "linear", repeat: Number.POSITIVE_INFINITY }}
-      >
-        <Shape kind={kind} className="size-full fill-current" />
-      </motion.div>
-    </MotionConfig>
+    <div
+      aria-hidden
+      className={cn("animate-spin", className)}
+      style={{ animationDuration: `${duration}s` }}
+    >
+      <Shape kind={kind} className="size-full fill-current" />
+    </div>
   );
 }
 
@@ -77,31 +74,19 @@ export function ShapeCluster({ className }: { className?: string }) {
         {cluster.map((s, i) => (
           <motion.div
             key={s.kind}
-            className={cn("absolute", s.className)}
+            className={cn("absolute animate-float", s.className)}
+            style={{ animationDuration: `${4 + i * 0.7}s`, animationDelay: `${0.8 + i * 0.3}s` }}
             initial={{ scale: 0, rotate: (s.rotate ?? 0) - 40 }}
-            animate={{ scale: 1, rotate: s.rotate ?? 0, y: [0, -10, 0] }}
+            animate={{ scale: 1, rotate: s.rotate ?? 0 }}
             transition={{
               scale: { type: "spring", stiffness: 260, damping: 16, delay: 0.1 + i * 0.12 },
               rotate: { type: "spring", stiffness: 120, damping: 14, delay: 0.1 + i * 0.12 },
-              y: {
-                duration: 4 + i * 0.7,
-                ease: "easeInOut",
-                repeat: Number.POSITIVE_INFINITY,
-                delay: 0.8 + i * 0.3,
-              },
             }}
           >
             {s.spin ? (
-              <motion.div
-                animate={{ rotate: 360 }}
-                transition={{
-                  duration: 26 + i * 6,
-                  ease: "linear",
-                  repeat: Number.POSITIVE_INFINITY,
-                }}
-              >
+              <div className="animate-spin" style={{ animationDuration: `${26 + i * 6}s` }}>
                 <Shape kind={s.kind} className={s.color} />
-              </motion.div>
+              </div>
             ) : (
               <Shape kind={s.kind} className={s.color} />
             )}

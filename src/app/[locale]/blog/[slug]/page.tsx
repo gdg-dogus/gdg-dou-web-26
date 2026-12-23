@@ -68,7 +68,7 @@ export default async function BlogPostPage({ params }: Props) {
 
       <Link
         href="/blog"
-        className="group inline-flex items-center gap-2 rounded-sm text-muted-foreground text-sm hover:text-foreground"
+        className="group -my-3 inline-flex items-center gap-2 py-3 rounded-sm text-muted-foreground text-sm hover:text-foreground"
       >
         <ArrowLeft
           aria-hidden
