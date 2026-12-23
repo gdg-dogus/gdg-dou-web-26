@@ -10,7 +10,7 @@ import { offerCategoryStyles } from "../category";
  * Logolar 144×44'lük alana kendi oranlarıyla sığar ve sola yaslanır; geniş logolar (ör. Azure)
  * yatayda uzar. width/height bu alanla aynı olmalı, yoksa next/image boyut uyarısı verir.
  */
-const logo = { width: 144, height: 44, className: "h-11 w-36 object-contain object-left" };
+const logo = { width: 144, height: 44, className: "h-11 w-36 min-w-0 object-contain object-left" };
 
 export function OfferCard({ offer }: { offer: OfferView }) {
   const t = useTranslations("offers");

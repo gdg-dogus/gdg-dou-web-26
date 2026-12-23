@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { getFormatter, getTranslations } from "next-intl/server";
+import { linkClass } from "@/features/home/components/section-heading";
 import { Link } from "@/i18n/navigation";
 import { asset, cn } from "@/lib/utils";
 import { type Post, plainExcerpt } from "../data";
@@ -37,10 +38,7 @@ export async function LatestPosts({ posts }: { posts: Post[] }) {
               </h2>
               <p className="mt-3 text-muted-foreground">{t("body")}</p>
             </div>
-            <Link
-              href="/blog"
-              className="inline-flex items-center gap-1.5 rounded-sm font-medium text-primary text-sm hover:underline hover:underline-offset-4"
-            >
+            <Link href="/blog" className={linkClass}>
               {t("all")}
               <ArrowRight aria-hidden className="size-4" />
             </Link>
