@@ -3,7 +3,7 @@
   "name": "Spotify Premium Student",
   "category": "lifestyle",
   "url": "https://www.spotify.com/us/student/",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg",
+  "logo": "/images/offers/spotify.svg",
   "order": 11,
   "summary": {
     "tr": "Her anında müzik yanında. Öğrencilere özel Spotify Premium'da %50 indirim.",

@@ -3,7 +3,7 @@
   "name": "Unity Student",
   "category": "developer_tools",
   "url": "https://unity.com/products/unity-student",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Unity_Logo_Black.svg",
+  "logo": "/images/offers/unity-student.svg",
   "logoDark": "/images/offers/unity-white.svg",
   "order": 7,
   "summary": {

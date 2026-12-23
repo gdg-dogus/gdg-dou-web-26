@@ -3,7 +3,7 @@
   "name": "Office 365 Education",
   "category": "productivity",
   "url": "https://www.microsoft.com/education/products/office",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Microsoft_365_%282022%29.svg",
+  "logo": "/images/offers/office-365-education.svg",
   "order": 8,
   "summary": {
     "tr": "Okul e-postanla Word, Excel, PowerPoint, OneNote ve Teams ücretsiz.",
