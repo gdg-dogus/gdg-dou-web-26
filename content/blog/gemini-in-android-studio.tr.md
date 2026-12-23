@@ -1,12 +1,17 @@
 ---
-title: "Gemini in Android Studio Yeni Başlayanların Android Uygulama Geliştirmesine Nasıl Yardımcı Olur?"
+title: Gemini in Android Studio Yeni Başlayanların Android Uygulama Geliştirmesine Nasıl Yardımcı Olur?
 date: 2026-05-03
-author: "Dora Dikmen"
+author: Dora Dikmen
 category: ai
-tags: ["Google", "Gemini", "Android"]
+tags:
+  - Google
+  - Gemini
+  - Android
+  - Android Studio
 cover: /images/blog/gemini-in-android-studio.webp
-excerpt: "Android geliştirme, yeni başlayanlar için biraz göz korkutucu olabilir. Aynı anda **Kotlin**, **Jetpack Compose**, **Gradle**, uygulama mimarisi, debugging, emu…"
+excerpt: Android geliştirme, yeni başlayanlar için biraz göz korkutucu olabilir. Aynı anda **Kotlin**, **Jetpack Compose**, **Gradle**, uygulama mimarisi, debugging, emu…
 ---
+
 Android geliştirme, yeni başlayanlar için biraz göz korkutucu olabilir. Aynı anda **Kotlin**, **Jetpack Compose**, **Gradle**, uygulama mimarisi, debugging, emulator, izinler, layout yapıları, testler ve yayınlama süreçlerini öğrenmeniz gerekebilir.
 
 Bu yüzden **Gemini in Android Studio** oldukça kullanışlı olabilir. Google’ın AI destekli kodlama yardımını doğrudan Android Studio içine getirir. Böylece geliştiriciler IDE’den çıkmadan soru sorabilir, kod üretebilir, hataları çözebilir ve Android kavramlarını öğrenebilir.

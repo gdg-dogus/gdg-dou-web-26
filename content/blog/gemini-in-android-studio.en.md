@@ -1,12 +1,16 @@
 ---
-title: "How Gemini in Android Studio Helps Beginners Build Android Apps"
+title: How Gemini in Android Studio Helps Beginners Build Android Apps
 date: 2026-05-03
-author: "Dora Dikmen"
+author: Dora Dikmen
 category: ai
-tags: ["Google", "Gemini", "Android"]
+tags:
+  - Google
+  - Gemini
+  - Android
 cover: /images/blog/gemini-in-android-studio.webp
-excerpt: "Android development can feel intimidating when you are just starting. You may need to learn **Kotlin**, **Jetpack Compose**, **Gradle**, app architecture, debug…"
+excerpt: Android development can feel intimidating when you are just starting. You may need to learn **Kotlin**, **Jetpack Compose**, **Gradle**, app architecture, debug…
 ---
+
 Android development can feel intimidating when you are just starting. You may need to learn **Kotlin**, **Jetpack Compose**, **Gradle**, app architecture, debugging, emulators, permissions, layouts, testing, and publishing—all at the same time.
 
 That is why **Gemini in Android Studio** can be useful. It brings Google’s AI coding assistance directly into the Android development environment, so developers can ask questions, generate code, troubleshoot errors, and learn Android concepts without constantly leaving the IDE.
