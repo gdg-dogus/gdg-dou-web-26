@@ -13,15 +13,25 @@
     "offers": "Student offers",
     "about": "About",
     "menu": "Open menu",
+    "close": "Close menu",
     "skip": "Skip to content",
     "main": "Main menu"
   },
   "theme": {
-    "toggle": "Toggle theme"
+    "toggle": "Toggle theme",
+    "label": "Theme",
+    "light": "Light theme",
+    "dark": "Dark theme",
+    "system": "Match device theme"
   },
   "locale": {
     "switch": "Türkçeye geç",
-    "short": "TR"
+    "short": "TR",
+    "label": "Language",
+    "names": {
+      "tr": "Türkçe",
+      "en": "English"
+    }
   },
   "footer": {
     "headline": "Start with curiosity.",
@@ -46,10 +56,6 @@
     "trip": "Company visit",
     "info_session": "Info session",
     "design": "Design"
-  },
-  "placeholder": {
-    "title": "This page is under construction",
-    "body": "The data is ready; the design and components come next. The list below is here to show the data loads correctly."
   },
   "notFound": {
     "title": "Page not found",

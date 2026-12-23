@@ -39,6 +39,8 @@ jobs:
         env:
           # Proje sayfasında "/repo-adı", özel alan adında boş gelir.
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          # "https://hesap.github.io" ya da özel alan adı; paylaşım görselleri ve sitemap için.
+          PAGES_ORIGIN: ${{ steps.pages.outputs.origin }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: out

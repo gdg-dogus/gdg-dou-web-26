@@ -1,6 +1,7 @@
 import { ArrowRight, CalendarDays, Clock, MapPin } from "lucide-react";
 import Image from "next/image";
 import { useFormatter, useTranslations } from "next-intl";
+import { ExternalAnchor } from "@/components/external-anchor";
 import { SpinningShape } from "@/components/shapes";
 import { TiltCard } from "@/components/tilt-card";
 import { Button } from "@/components/ui/button";
@@ -34,7 +35,7 @@ export function EventSpotlight({ event }: { event: EventView }) {
       <SpinningShape
         kind="flower"
         duration={60}
-        className={cn("absolute -right-24 -bottom-28 -z-10 size-80 opacity-15", style.text)}
+        className={cn("absolute -right-24 -bottom-28 -z-10 size-80 opacity-15", style.decor)}
       />
 
       <div className="grid gap-10 md:grid-cols-[minmax(0,19rem)_1fr] md:items-center lg:gap-16">
@@ -42,7 +43,7 @@ export function EventSpotlight({ event }: { event: EventView }) {
           <SpinningShape
             kind="cookie"
             duration={40}
-            className={cn("absolute -inset-6 -z-10", style.text)}
+            className={cn("absolute -inset-6 -z-10", style.decor)}
           />
           <TiltCard>
             <div className="relative aspect-4/5 -rotate-3 overflow-hidden rounded-3xl shadow-2xl ring-4 ring-background transition-transform duration-500 hover:rotate-0">
@@ -66,8 +67,8 @@ export function EventSpotlight({ event }: { event: EventView }) {
           <div className="flex flex-wrap items-center gap-2">
             <span
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-medium text-sm text-white",
-                upcoming ? "bg-g-red" : "bg-foreground/70",
+                "inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-medium text-sm",
+                upcoming ? "bg-g-red-strong text-white" : "bg-foreground text-background",
               )}
             >
               {upcoming ? (
@@ -124,7 +125,9 @@ export function EventSpotlight({ event }: { event: EventView }) {
           <div className="mt-8 flex flex-wrap gap-3">
             {event.registrationUrl ? (
               <Button asChild size="lg">
-                <a href={event.registrationUrl}>{event.registrationLabel ?? td("register")}</a>
+                <ExternalAnchor href={event.registrationUrl}>
+                  {event.registrationLabel ?? td("register")}
+                </ExternalAnchor>
               </Button>
             ) : null}
             <Button

@@ -1,5 +1,6 @@
 import { CalendarDays, CalendarPlus, Clock, ExternalLink, MapPin } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { ExternalAnchor } from "@/components/external-anchor";
 import { Button } from "@/components/ui/button";
 import type { Locale } from "@/i18n/routing";
 import { localize } from "@/lib/localized";
@@ -73,7 +74,9 @@ export function EventInfoCard({ event }: { event: EventItem }) {
           </p>
           <div className="mt-3 grid grid-cols-2 gap-2">
             <Button asChild variant="outline" size="sm">
-              <a href={googleCalendarUrl(event, locale)}>{t("calendar.google")}</a>
+              <ExternalAnchor href={googleCalendarUrl(event, locale)}>
+                {t("calendar.google")}
+              </ExternalAnchor>
             </Button>
             <Button asChild variant="outline" size="sm">
               <a href={icsDataUri(event, locale)} download={`${event.slug}.ics`}>
@@ -85,13 +88,13 @@ export function EventInfoCard({ event }: { event: EventItem }) {
       ) : null}
 
       {event.communityUrl ? (
-        <a
+        <ExternalAnchor
           href={event.communityUrl}
           className="mt-5 inline-flex items-center gap-1.5 text-primary text-sm underline-offset-4 hover:underline"
         >
           {t("communityPage")}
           <ExternalLink className="size-3.5" aria-hidden />
-        </a>
+        </ExternalAnchor>
       ) : null}
     </div>
   );

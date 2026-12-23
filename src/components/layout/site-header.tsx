@@ -21,8 +21,10 @@ export function SiteHeader() {
           <NavLinks className="flex items-center gap-7 text-sm" />
         </nav>
         <div className="flex items-center gap-1">
-          <LocaleSwitcher />
-          <ThemeToggle />
+          <div className="hidden items-center gap-1 lg:flex">
+            <LocaleSwitcher />
+            <ThemeToggle />
+          </div>
           <MobileNav />
         </div>
       </div>

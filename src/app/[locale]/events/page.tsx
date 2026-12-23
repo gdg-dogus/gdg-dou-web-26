@@ -6,13 +6,19 @@ import { EventsHero } from "@/features/events/components/events-hero";
 import { StayUpdated } from "@/features/events/components/stay-updated";
 import { getEventStats, getEvents, toEventView } from "@/features/events/data";
 import type { Locale } from "@/i18n/routing";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: Locale }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "events.meta" });
-  return { title: t("title"), description: t("description") };
+  return pageMetadata({
+    locale,
+    path: "/events",
+    title: t("title"),
+    description: t("description"),
+  });
 }
 
 export default async function EventsPage({ params }: Props) {

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { LatestPosts } from "@/features/blog/components/latest-posts";
 import { getPosts } from "@/features/blog/data";
@@ -12,8 +13,17 @@ import { WhatWeDo } from "@/features/home/components/what-we-do";
 import { getTeams } from "@/features/team/data";
 import type { Locale } from "@/i18n/routing";
 import { localize } from "@/lib/localized";
+import { pageMetadata } from "@/lib/seo";
 
-export default async function HomePage({ params }: { params: Promise<{ locale: Locale }> }) {
+type Props = { params: Promise<{ locale: Locale }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "common.site" });
+  return pageMetadata({ locale, description: t("description") });
+}
+
+export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("home");
@@ -24,8 +34,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   const featured = events.filter((e) => e.status === "upcoming").at(-1) ?? events[0];
   const flow: FlowEvent[] = events.map((e) => ({
     slug: e.slug,
-    // API'den gelen başlıkların sonundaki " | Google Developer Groups" kısmı atılır.
-    title: localize(e.title, locale).split(" | ")[0],
+    title: localize(e.title, locale),
     category: e.category,
     dateLabel: format.dateTime(eventStart(e), { day: "numeric", month: "long", year: "numeric" }),
     image: e.image,

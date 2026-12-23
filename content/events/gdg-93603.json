@@ -6,13 +6,16 @@
   "startTime": "12:00",
   "endTime": "14:00",
   "title": {
-    "tr": "Girişimcilik Vakfı Teknik Gezi"
+    "tr": "Girişimcilik Vakfı Teknik Gezi",
+    "en": "Turkish Entrepreneurship Foundation Visit"
   },
   "summary": {
-    "tr": "Girişimcilik Vakfı Teknik Gezi"
+    "tr": "Girişimcilik Vakfı'na düzenlediğimiz teknik gezi.",
+    "en": "A company visit to the Turkish Entrepreneurship Foundation (Girişimcilik Vakfı)."
   },
   "description": {
-    "tr": "Girişimcilik Vakfı Teknik Gezi"
+    "tr": "Girişimcilik Vakfı'na düzenlediğimiz teknik gezi.",
+    "en": "A company visit to the Turkish Entrepreneurship Foundation (Girişimcilik Vakfı)."
   },
   "location": {
     "tr": "Türkiye Girişimcilik Vakfı, Türkiye Girişimcilik Vakfı, Esentepe, Şişli/İstanbul, Türkiye, Şişli"

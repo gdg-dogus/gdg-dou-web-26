@@ -230,6 +230,7 @@ collections:
           - { label: Tasarım, value: design }
           - { label: Bulut, value: cloud }
           - { label: Yaşam, value: lifestyle }
+          - { label: Yapay zekâ, value: ai }
       - { name: url, label: Teklif linki, widget: string }
       - { name: logo, label: Logo (URL ya da yükleme), widget: image }
       - { name: logoDark, label: Koyu tema logosu, widget: image, required: false }
@@ -243,6 +244,14 @@ collections:
       - name: description
         label: Açıklama
         widget: object
+        fields:
+          - { name: tr, label: Türkçe, widget: text }
+          - { name: en, label: İngilizce, widget: text, required: false }
+      - name: note
+        label: Uyarı
+        hint: "Kartta öne çıkan kısa not: son tarih, şart ya da sınır. Yoksa boş bırakın."
+        widget: object
+        required: false
         fields:
           - { name: tr, label: Türkçe, widget: text }
           - { name: en, label: İngilizce, widget: text, required: false }

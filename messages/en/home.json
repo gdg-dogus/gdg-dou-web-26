@@ -17,7 +17,9 @@
     "open": "Go to {title}",
     "details": "Event details",
     "prev": "Previous event",
-    "next": "Next event"
+    "next": "Next event",
+    "pause": "Pause automatic scrolling",
+    "play": "Resume automatic scrolling"
   },
   "what": {
     "title": "What we do",

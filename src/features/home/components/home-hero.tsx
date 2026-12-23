@@ -4,14 +4,15 @@ import { ArrowDown } from "lucide-react";
 import { MotionConfig, motion, useReducedMotion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { ExternalAnchor } from "@/components/external-anchor";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { DotField } from "./dot-field";
 
-/** Yazılan kelimelerin renkleri sırayla döner. Sarı açık zeminde okunmadığı için yok. */
-const wordColors = ["text-g-blue", "text-g-red", "text-g-green"] as const;
+/** Yazılan kelimelerin renkleri sırayla döner. Sarı, beyaz zeminde kahverengiye döndüğü için yok. */
+const wordColors = ["text-g-blue-ink", "text-g-red-ink", "text-g-green-ink"] as const;
 
 /**
  * Ana sayfanın açılışı: renkli noktalar uçuşup GDG logosundaki iki parantezi çizer (`DotField`),
@@ -60,7 +61,7 @@ export function HomeHero() {
             <Link href="/events">{t("primary")}</Link>
           </Button>
           <Button asChild size="lg" variant="outline">
-            <a href={siteConfig.socials.whatsapp}>{t("secondary")}</a>
+            <ExternalAnchor href={siteConfig.socials.whatsapp}>{t("secondary")}</ExternalAnchor>
           </Button>
         </div>
 

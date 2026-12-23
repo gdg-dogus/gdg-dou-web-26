@@ -6,13 +6,16 @@
   "startTime": "15:00",
   "endTime": "16:00",
   "title": {
-    "tr": "Podcast Of My Code - Can Kurtan -  Yurt Dışında Yazılımcı Olmak ve Algoritma Mühendisliği"
+    "tr": "Podcast Of My Code - Can Kurtan - Yurt Dışında Yazılımcı Olmak ve Algoritma Mühendisliği",
+    "en": "Podcast Of My Code - Can Kurtan - Being a Developer Abroad and Algorithm Engineering"
   },
   "summary": {
-    "tr": "🎙️ Herkese Merhaba! Yeni podcast serimize hoş geldiniz! Bu bölümde, özel konuğumuz Can Kurtan ile keyifli bir sohbet gerçekleştiriyoruz."
+    "tr": "🎙️ Herkese Merhaba! Yeni podcast serimize hoş geldiniz! Bu bölümde, özel konuğumuz Can Kurtan ile keyifli bir sohbet gerçekleştiriyoruz.",
+    "en": "🎙️ Hello everyone! Welcome to our new podcast series! In this episode we have an enjoyable chat with our special guest, Can Kurtan."
   },
   "description": {
-    "tr": "🎙️ Herkese Merhaba! Yeni podcast serimize hoş geldiniz! Bu bölümde, özel konuğumuz Can Kurtan ile keyifli bir sohbet gerçekleştiriyoruz. 🔔 Yeni bölümlerimizi kaçırmamak için kanala abone olmayı, videoyu beğenmeyi ve yorum yaparak görüşlerinizi bizimle paylaşmayı unutmayın! ✨ İyi seyirler!"
+    "tr": "🎙️ Herkese Merhaba! Yeni podcast serimize hoş geldiniz! Bu bölümde, özel konuğumuz Can Kurtan ile keyifli bir sohbet gerçekleştiriyoruz. 🔔 Yeni bölümlerimizi kaçırmamak için kanala abone olmayı, videoyu beğenmeyi ve yorum yaparak görüşlerinizi bizimle paylaşmayı unutmayın! ✨ İyi seyirler!",
+    "en": "🎙️ Hello everyone! Welcome to our new podcast series! In this episode we have an enjoyable chat with our special guest, Can Kurtan. 🔔 Subscribe to the channel so you don't miss new episodes, like the video and share your thoughts in the comments! ✨ Enjoy!"
   },
   "location": {
     "tr": "GDG Community"

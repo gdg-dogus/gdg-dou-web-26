@@ -1,7 +1,7 @@
 {
   "slug": "gdg-79811",
   "gdgId": "79811",
-  "category": "tech_talk",
+  "category": "workshop",
   "date": "2024-12-05",
   "startTime": "13:00",
   "endTime": "15:00",
@@ -9,13 +9,16 @@
     "tr": "Bit To Byte AI & ML"
   },
   "summary": {
-    "tr": "Bit To Byte AI & ML session"
+    "tr": "Bit To Byte serisinin yapay zekâ ve makine öğrenmesi oturumu.",
+    "en": "The AI and machine learning session of the Bit To Byte series."
   },
   "description": {
-    "tr": "Bit To Byte AI & ML session"
+    "tr": "Bit To Byte serisinin yapay zekâ ve makine öğrenmesi oturumu.",
+    "en": "The AI and machine learning session of the Bit To Byte series."
   },
   "location": {
-    "tr": "Doğuş Üniversitesi, 265 Nato Yolu Caddesi, Ümraniye"
+    "tr": "Doğuş Üniversitesi, 265 Nato Yolu Caddesi, Ümraniye",
+    "en": "Doğuş University, 265 Nato Yolu Caddesi, Ümraniye"
   },
   "speakers": [],
   "agenda": [],

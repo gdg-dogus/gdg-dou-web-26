@@ -13,15 +13,25 @@
     "offers": "Öğrenci teklifleri",
     "about": "Hakkımızda",
     "menu": "Menüyü aç",
+    "close": "Menüyü kapat",
     "skip": "İçeriğe geç",
     "main": "Ana menü"
   },
   "theme": {
-    "toggle": "Temayı değiştir"
+    "toggle": "Temayı değiştir",
+    "label": "Tema",
+    "light": "Açık tema",
+    "dark": "Koyu tema",
+    "system": "Cihazla aynı tema"
   },
   "locale": {
     "switch": "Switch to English",
-    "short": "EN"
+    "short": "EN",
+    "label": "Dil",
+    "names": {
+      "tr": "Türkçe",
+      "en": "English"
+    }
   },
   "footer": {
     "headline": "Merakla başlar.",
@@ -46,10 +56,6 @@
     "trip": "Teknik gezi",
     "info_session": "Tanışma oturumu",
     "design": "Tasarım"
-  },
-  "placeholder": {
-    "title": "Bu sayfa yapım aşamasında",
-    "body": "Veriler hazır, tasarımı ve bileşenleri bir sonraki adımda yapılacak. Aşağıdaki liste verilerin doğru okunduğunu göstermek için duruyor."
   },
   "notFound": {
     "title": "Bu sayfa bulunamadı",

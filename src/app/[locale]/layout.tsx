@@ -25,7 +25,6 @@ export async function generateMetadata({
     metadataBase: new URL(siteConfig.url),
     title: { default: t("name"), template: `%s | ${t("name")}` },
     description: t("description"),
-    openGraph: { siteName: t("name"), locale, type: "website" },
   };
 }
 

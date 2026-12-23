@@ -5,13 +5,19 @@ import { TeamMenu } from "@/features/projects/components/team-menu";
 import { TeamProjectSection } from "@/features/projects/components/team-project-section";
 import { getProjectSections } from "@/features/projects/data";
 import type { Locale } from "@/i18n/routing";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: Locale }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "projects.meta" });
-  return { title: t("title"), description: t("description") };
+  return pageMetadata({
+    locale,
+    path: "/projects",
+    title: t("title"),
+    description: t("description"),
+  });
 }
 
 export default async function ProjectsPage({ params }: Props) {

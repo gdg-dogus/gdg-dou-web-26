@@ -3,6 +3,8 @@
 @import "@fontsource-variable/google-sans-flex/rond.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
+/* Yan çevrilmiş telefon: geniş ama çok kısa ekran */
+@custom-variant landscape-short (@media (max-height: 35rem) and (orientation: landscape));
 
 /*
  * Tasarım değişkenleri (design tokens)
@@ -17,6 +19,21 @@
   --g-red: #ea4335;
   --g-yellow: #fbbc04;
   --g-green: #34a853;
+
+  /*
+   * Aynı renklerin yazıda okunan tonları (WCAG AA, en az 4,5:1). Ana renkler yazı için fazla açık;
+   * onları şekil, nokta ve dolgularda kullanın.
+   *   strong: iki temada da koyu. Üstüne beyaz yazı gelen zeminler (bg-g-blue-strong) ve
+   *           beyaz buton üstündeki yazı için.
+   *   ink:    yazı ve ikon rengi (text-g-blue-ink); koyu temada açılır.
+   */
+  --g-blue-strong: #1967d2;
+  --g-red-strong: #c5221f;
+  --g-green-strong: #137333;
+  --g-blue-ink: #1967d2;
+  --g-red-ink: #c5221f;
+  --g-yellow-ink: #945700;
+  --g-green-ink: #137333;
 
   --whatsapp: #25d366;
   --whatsapp-hover: #20bd5a;
@@ -39,7 +56,7 @@
   --footer: #eaf1fb;
   --popover: #ffffff;
   --popover-foreground: #202124;
-  --primary: #1a73e8;
+  --primary: #1967d2;
   --primary-foreground: #ffffff;
   --secondary: #e8f0fe;
   --secondary-foreground: #174ea6;
@@ -50,12 +67,17 @@
   --destructive: #d93025;
   --border: #dadce0;
   --input: #dadce0;
-  --ring: #1a73e8;
+  --ring: #1967d2;
 
   --radius: 1.25rem;
 }
 
 .dark {
+  --g-blue-ink: #8ab4f8;
+  --g-red-ink: #f28b82;
+  --g-yellow-ink: #fdd663;
+  --g-green-ink: #81c995;
+
   --background: #131314;
   --foreground: #e8eaed;
   --card: #1e1f20;
@@ -84,6 +106,13 @@
   --color-g-red: var(--g-red);
   --color-g-yellow: var(--g-yellow);
   --color-g-green: var(--g-green);
+  --color-g-blue-strong: var(--g-blue-strong);
+  --color-g-red-strong: var(--g-red-strong);
+  --color-g-green-strong: var(--g-green-strong);
+  --color-g-blue-ink: var(--g-blue-ink);
+  --color-g-red-ink: var(--g-red-ink);
+  --color-g-yellow-ink: var(--g-yellow-ink);
+  --color-g-green-ink: var(--g-green-ink);
   --color-whatsapp: var(--whatsapp);
   --color-whatsapp-hover: var(--whatsapp-hover);
   --color-whatsapp-foreground: var(--whatsapp-foreground);
@@ -127,6 +156,48 @@
   --text-headline: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
   --text-headline--line-height: 1.12;
   --text-headline--letter-spacing: -0.02em;
+
+  /* Mobil menü (mobile-nav.tsx): sağ üstteki düğmeden büyüyen daire, çarpıya dönen iki çizgi, dönen şekil */
+  --animate-menu-in: menu-open 480ms cubic-bezier(0.3, 0, 0.1, 1);
+  --animate-menu-out: menu-close 280ms cubic-bezier(0.4, 0, 0.6, 1) forwards;
+  --animate-menu-bar-top: menu-bar-top 320ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  --animate-menu-bar-bottom: menu-bar-bottom 320ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  --animate-menu-shape: menu-shape 900ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+
+  /* Adları farklı olmalı: Radix, kapanış animasyonunu adının değişmesinden anlayıp bitmesini bekler. */
+  @keyframes menu-open {
+    from {
+      clip-path: circle(0 at calc(100% - 2rem) 2rem);
+    }
+    to {
+      clip-path: circle(150% at calc(100% - 2rem) 2rem);
+    }
+  }
+  @keyframes menu-close {
+    from {
+      clip-path: circle(150% at calc(100% - 2rem) 2rem);
+    }
+    to {
+      clip-path: circle(0 at calc(100% - 2rem) 2rem);
+    }
+  }
+  @keyframes menu-bar-top {
+    from {
+      transform: translateY(-4px);
+      rotate: 0deg;
+    }
+  }
+  @keyframes menu-bar-bottom {
+    from {
+      transform: translateY(4px);
+      rotate: 0deg;
+    }
+  }
+  @keyframes menu-shape {
+    from {
+      transform: rotate(-120deg) scale(0.4);
+    }
+  }
 }
 
 @layer base {

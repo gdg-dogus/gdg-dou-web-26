@@ -7,6 +7,7 @@ import { getTeams } from "@/features/team/data";
 import { teamLook } from "@/features/team/look";
 import type { Locale } from "@/i18n/routing";
 import { localize } from "@/lib/localized";
+import { pageMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 type Props = { params: Promise<{ locale: Locale }> };
@@ -14,7 +15,12 @@ type Props = { params: Promise<{ locale: Locale }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "team.meta" });
-  return { title: t("title"), description: t("description") };
+  return pageMetadata({
+    locale,
+    path: "/team",
+    title: t("title"),
+    description: t("description"),
+  });
 }
 
 export default async function TeamPage({ params }: Props) {

@@ -17,7 +17,9 @@
     "open": "{title} etkinliğine git",
     "details": "Etkinlik detayı",
     "prev": "Önceki etkinlik",
-    "next": "Sonraki etkinlik"
+    "next": "Sonraki etkinlik",
+    "pause": "Otomatik geçişi durdur",
+    "play": "Otomatik geçişi başlat"
   },
   "what": {
     "title": "Neler yapıyoruz",
