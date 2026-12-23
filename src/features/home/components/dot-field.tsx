@@ -77,7 +77,8 @@ export function DotField({ around }: { around: RefObject<HTMLElement | null> }) 
     };
 
     const layout = () => {
-      const dpr = window.devicePixelRatio || 1;
+      // Telefonlarda 3 kat çözünürlük küçük yuvarlaklarda fark edilmez ama iki kat fazla piksel boyatır.
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = box.clientWidth;
       height = box.clientHeight;
       cv.width = width * dpr;
@@ -125,6 +126,8 @@ export function DotField({ around }: { around: RefObject<HTMLElement | null> }) 
 
     const draw = (time: number) => {
       ctx.clearRect(0, 0, width, height);
+      // Aynı renkteki noktalar tek seferde boyanır: yüzlerce çizim yerine en fazla sekiz.
+      const batches = new Map<string, { color: string; free: boolean; path: Path2D }>();
       for (const d of dots) {
         if (!reduce) {
           let tx = d.tx;
@@ -146,17 +149,26 @@ export function DotField({ around }: { around: RefObject<HTMLElement | null> }) 
           d.x += d.vx;
           d.y += d.vy;
         }
-        ctx.globalAlpha = d.free ? 0.5 : 1;
-        ctx.fillStyle = d.color;
-        ctx.beginPath();
-        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-        ctx.fill();
+        const key = `${d.color}${d.free}`;
+        let batch = batches.get(key);
+        if (!batch) {
+          batch = { color: d.color, free: d.free, path: new Path2D() };
+          batches.set(key, batch);
+        }
+        batch.path.moveTo(d.x + d.r, d.y);
+        batch.path.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      }
+      for (const { color, free, path } of batches.values()) {
+        ctx.globalAlpha = free ? 0.5 : 1;
+        ctx.fillStyle = color;
+        ctx.fill(path);
       }
       ctx.globalAlpha = 1;
     };
 
     layout();
     const resize = new ResizeObserver(() => {
+      if (box.clientWidth === width && box.clientHeight === height) return;
       layout();
       if (reduce) draw(0);
     });
@@ -167,19 +179,17 @@ export function DotField({ around }: { around: RefObject<HTMLElement | null> }) 
       return () => resize.disconnect();
     }
 
-    // Ekranda değilken çizimi durdur.
-    let visible = true;
-    const seen = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-    });
-    seen.observe(box);
-
     let frame = 0;
     const loop = (time: number) => {
-      if (visible) draw(time);
+      draw(time);
       frame = requestAnimationFrame(loop);
     };
-    frame = requestAnimationFrame(loop);
+    // Ekranda değilken döngü tamamen durur.
+    const seen = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      if (entry.isIntersecting) frame = requestAnimationFrame(loop);
+    });
+    seen.observe(box);
 
     const move = (e: PointerEvent) => {
       const rect = box.getBoundingClientRect();

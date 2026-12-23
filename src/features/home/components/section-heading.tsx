@@ -1,5 +1,6 @@
+/** -my/py: görünüşü değiştirmeden parmakla dokunulacak alanı 44 piksele çıkarır. */
 export const linkClass =
-  "inline-flex items-center gap-1.5 rounded-sm font-medium text-primary text-sm hover:underline hover:underline-offset-4";
+  "-my-3 inline-flex py-3 items-center gap-1.5 rounded-sm font-medium text-primary text-sm hover:underline hover:underline-offset-4";
 
 /** Ana sayfa bölüm başlığı: solda başlık ve açıklama, sağda "tümü" linki. */
 export function SectionHeading({
