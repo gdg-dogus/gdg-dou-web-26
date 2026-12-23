@@ -14,8 +14,8 @@
 [![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-statik-222222?style=flat-square&logo=githubpages&logoColor=white)](https://pages.github.com)
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-34a853?style=flat-square)](LICENSE)
 
-**[gdgoncampusdou.com.tr](https://gdgoncampusdou.com.tr)** ·
-[Etkinlikler](https://gdgoncampusdou.com.tr/tr/events/) ·
+**[gdg-dogus.github.io/gdg-dou-web-26](https://gdg-dogus.github.io/gdg-dou-web-26/)** ·
+[Etkinlikler](https://gdg-dogus.github.io/gdg-dou-web-26/tr/events/) ·
 [Katkı rehberi](CONTRIBUTING.md) ·
 [WhatsApp topluluğu](https://chat.whatsapp.com/JL2FcOdXFxgGb72P6BxvP9)
 
@@ -229,7 +229,8 @@ yeniden aç. Eklenen dosyaları normal PR akışıyla `main`'e taşı.
 1. Repo → **Settings → Pages → Source: GitHub Actions**
 2. `main`'e her merge'de `Deploy` workflow'u çalışır ve siteyi yayınlar.
 3. Özel alan adı Settings → Pages → Custom domain'den bağlanır; alt yol ayarı (`basePath`)
-   otomatik olarak kalkar.
+   otomatik olarak kalkar; paylaşım görselleri, takvim linkleri ve sitemap yeni adresi kullanır.
+   Bağladıktan sonra `src/config/site.ts` içindeki varsayılan `url` değerini de güncelle.
 
 ## Katkı
 

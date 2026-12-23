@@ -1,7 +1,8 @@
 import { siteConfig } from "@/config/site";
 import type { Locale } from "@/i18n/routing";
 import { localize } from "@/lib/localized";
-import { asset } from "@/lib/utils";
+import { pageUrl } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/utils";
 import { ONLINE_LOCATION } from "./community";
 import type { EventItem } from "./data";
 
@@ -11,11 +12,9 @@ import type { EventItem } from "./data";
  * Doğrulamak için: https://search.google.com/test/rich-results
  */
 export function eventJsonLd(e: EventItem, locale: Locale) {
-  const url = `${siteConfig.url}/${locale}/events/${e.slug}/`;
+  const url = pageUrl(locale, `/events/${e.slug}`);
   const online = e.location.tr === ONLINE_LOCATION;
-  const image = e.image
-    ? new URL(asset(e.image), siteConfig.url).toString()
-    : new URL(asset("/images/logo.webp"), siteConfig.url).toString();
+  const image = absoluteUrl(e.image ?? "/images/logo.webp");
 
   const data = {
     "@context": "https://schema.org",
@@ -38,7 +37,7 @@ export function eventJsonLd(e: EventItem, locale: Locale) {
     image: [image],
     url,
     inLanguage: locale,
-    organizer: { "@type": "Organization", name: "GDG on Campus DOU", url: siteConfig.url },
+    organizer: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
     performer: e.speakers.map((s) => ({ "@type": "Person", name: s.name })),
     offers: e.registration
       ? {

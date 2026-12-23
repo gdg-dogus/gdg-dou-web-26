@@ -1,6 +1,7 @@
 import { siteConfig } from "@/config/site";
 import type { Locale } from "@/i18n/routing";
-import { asset } from "@/lib/utils";
+import { pageUrl } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/utils";
 import { type Post, plainExcerpt } from "./data";
 
 /**
@@ -15,9 +16,9 @@ export function postJsonLd(post: Post, locale: Locale) {
     description: plainExcerpt(post),
     datePublished: post.date.toISOString().slice(0, 10),
     author: { "@type": "Person", name: post.author },
-    publisher: { "@type": "Organization", name: "GDG on Campus DOU", url: siteConfig.url },
-    image: post.cover ? [new URL(asset(post.cover), siteConfig.url).toString()] : undefined,
-    url: `${siteConfig.url}/${locale}/blog/${post.slug}/`,
+    publisher: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
+    image: post.cover ? [absoluteUrl(post.cover)] : undefined,
+    url: pageUrl(locale, `/blog/${post.slug}`),
     inLanguage: post.locale,
     keywords: post.tags.length > 0 ? post.tags.join(", ") : undefined,
   };
