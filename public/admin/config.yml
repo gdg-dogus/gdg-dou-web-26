@@ -218,6 +218,8 @@ collections:
     identifier_field: id
     slug: "{{fields.id}}"
     summary: "{{name}}"
+    media_folder: /public/images/offers
+    public_folder: /images/offers
     fields:
       - { name: id, label: Kısa ad, widget: string, pattern: ["^[a-z0-9-]+$", "Küçük harf, rakam ve tire"] }
       - { name: name, label: Ad, widget: string }
@@ -232,7 +234,7 @@ collections:
           - { label: Yaşam, value: lifestyle }
           - { label: Yapay zekâ, value: ai }
       - { name: url, label: Teklif linki, widget: string }
-      - { name: logo, label: Logo (URL ya da yükleme), widget: image }
+      - { name: logo, label: Logo, widget: image, hint: "SVG ya da PNG yükleyin; başka siteden link vermeyin, yüklenmeyebiliyor" }
       - { name: logoDark, label: Koyu tema logosu, widget: image, required: false }
       - { name: order, label: Sıra, widget: number, value_type: int, default: 100 }
       - name: summary

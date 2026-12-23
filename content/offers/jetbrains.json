@@ -3,7 +3,7 @@
   "name": "JetBrains Educational Pack",
   "category": "developer_tools",
   "url": "https://www.jetbrains.com/community/education/#students",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/e/e6/JetBrains_logo.jpg",
+  "logo": "/images/offers/jetbrains.jpg",
   "order": 3,
   "summary": {
     "tr": "JetBrains profesyonel masaüstü IDE'leri öğrencilere ve akademisyenlere bedava.",

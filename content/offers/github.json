@@ -3,8 +3,8 @@
   "name": "GitHub Student Pack",
   "category": "developer_tools",
   "url": "https://education.github.com/pack",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/9/91/Octicons-mark-github.svg",
-  "logoDark": "https://upload.wikimedia.org/wikipedia/commons/2/24/Github_logo_svg.svg",
+  "logo": "/images/offers/github.svg",
+  "logoDark": "/images/offers/github-white.svg",
   "order": 0,
   "summary": {
     "tr": "GitHub Student Pack ile onlarca geliştirici aracına ücretsiz eriş.",

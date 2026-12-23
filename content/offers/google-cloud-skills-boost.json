@@ -3,7 +3,7 @@
   "name": "Google Cloud Skills Boost",
   "category": "cloud",
   "url": "https://cloud.google.com/edu/students",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/1/14/Google_Cloud_icon_%282026%29.svg",
+  "logo": "/images/offers/google-cloud-skills-boost.svg",
   "order": 2,
   "summary": {
     "tr": "Google Cloud labları için 200 ücretsiz kredi. Program artık Google Skills adıyla sürüyor.",

@@ -3,7 +3,7 @@
   "name": "Figma for Education",
   "category": "design",
   "url": "https://www.figma.com/education/",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/3/33/Figma-logo.svg",
+  "logo": "/images/offers/figma.svg",
   "order": 5,
   "summary": {
     "tr": "İşbirliği için arayüz tasarım aracı. Profesyonel plan öğrenciler için ücretsiz.",

@@ -3,7 +3,7 @@
   "name": "Autodesk Education",
   "category": "design",
   "url": "https://www.autodesk.com/education/edu-software/overview",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Autodesk_Logo_A_only.svg",
+  "logo": "/images/offers/autodesk-education.svg",
   "order": 10,
   "summary": {
     "tr": "AutoCAD, Fusion ve diğer Autodesk yazılımları öğrencilere 1 yıl ücretsiz.",

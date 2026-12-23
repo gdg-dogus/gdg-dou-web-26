@@ -3,7 +3,7 @@
   "name": "Google AI Plus",
   "category": "ai",
   "url": "https://gemini.google/tr/students/",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Google_Gemini_icon_2025.svg",
+  "logo": "/images/offers/google-ai-plus.svg",
   "order": 1,
   "summary": {
     "tr": "Gemini'nin gelişmiş özelliklerini içeren Google AI Plus planı öğrencilere 1 yıl ücretsiz.",
