@@ -202,6 +202,8 @@ tasarlamadan önce ona bak.
 - Görsel yolu: `src={asset("/images/...")}` — GitHub Pages alt yolunu ekler. Doğrudan "/images/..." yazma.
 - `next/image` kullan; dekoratif görsellerde `alt=""`, bilgi taşıyanlarda açıklayıcı alt metin.
 - Etkinlik afişleri 4:5 oranındadır (1080×1350). Görselleri WebP olarak, en fazla ~300 KB ekle.
+- Telefonlar için küçük kopyaları `pnpm build` üretir (`scripts/resize-images.ts`), elle ekleme. Doğru
+  kopyanın seçilmesi için `fill` kullanılan görsellere kutunun gerçek genişliğini `sizes` ile yaz.
 
 ### 6. Erişilebilirlik
 

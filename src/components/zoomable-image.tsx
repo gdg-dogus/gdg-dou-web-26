@@ -60,7 +60,8 @@ export function ZoomableImage({
           alt={alt}
           width={1080}
           height={1350}
-          sizes="92vw"
+          // Yakından bakmak için açılıyor: küçük kopya değil, asıl dosya.
+          unoptimized
           className="h-auto max-h-[88dvh] w-auto rounded-2xl object-contain"
         />
         <DialogClose className="absolute -top-3 -right-3 inline-flex size-10 items-center justify-center rounded-full bg-background text-foreground shadow-lg outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">

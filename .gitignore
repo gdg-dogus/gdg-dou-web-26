@@ -43,6 +43,9 @@ next-env.d.ts
 # build çıktısı
 /out
 
+# görsellerin küçük kopyaları (pnpm build üretir)
+/public/image-copies/
+
 # AI asistanı dosyaları (yerelde kalır, next dev yeniden oluşturur)
 /AGENTS.md
 /CLAUDE.md
